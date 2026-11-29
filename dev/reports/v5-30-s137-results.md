@@ -1,6 +1,6 @@
 # The 500-seed study's results: health financing, the price channel and what the results depend on
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Oct 13, 2026 (the paid study on a rented server). This report gives the results of the study the outside audit shaped (`dev/reports/v5-29-outside-audit.md`), framed as that audit's "fix later, E" asks. No engine code changed; the page does not change. The choices made while reading the results are in `dev/DECISIONS.md`, Sessions 2f and 2g.
 

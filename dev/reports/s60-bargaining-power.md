@@ -1,6 +1,6 @@
 # Bargaining power: does a Basic Unit let workers bargain higher wages?
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Nov 13, 2026. Pilot: seeds 1-100, 500 adults, 20 years, three environments, engine `69f69f5`. A pilot is a mechanism check, not a result; the frozen 500-seed batch decides. Preregistered before the build and before any run (research-update `prereg/2026-11-s60-bargaining-power.md`, with one dated amendment before the pilot). Tables: `dev/runs/s60-bargain/tables.md`. Per-seed files: compassionism-sim-results `s60-bargain-69f69f5`.
 

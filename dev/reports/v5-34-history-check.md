@@ -1,6 +1,6 @@
 # The history check: the model through 2008-2012 and 2020
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Oct 14, 2026; 500-seed figures added the same day. **The figures below are from 500 seeds** (seeds 1-500, engine commit 5bf5bcc, clean tree), run on the study pod as one piece of the s165 study; the file is `dev/runs/history/history-check.json` (also in BetterToBest/compassionism-sim-results, folder `s165-5bf5bcc`). They replace the 20-seed smoke figures run first; the verdicts are copied exactly as the file gives them. The comparisons and their pass bands were fixed in `dev/plans/s146-history-check.md` (sections 4 and 8) and committed before the tool first ran.
 
