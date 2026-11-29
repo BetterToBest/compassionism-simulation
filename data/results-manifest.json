@@ -25,11 +25,7 @@
    "doi": "10.5281/zenodo.24636474",
    "url": "https://doi.org/10.5281/zenodo.24636474",
    "host": "zenodo",
-   "status": "draft, not yet published (Nov 29, 2026)",
-   "title": "Compassionism Simulation: study results (recovered folders, engine v5.9.23 release and earlier runs), version 2",
-   "concept_doi": "10.5281/zenodo.24615618",
-   "previous_version": "24615619",
-   "note": "A new version of the published record: adds the recovered release folders, the visual suite, the small table folders and the older studies (in bundles, because Zenodo allows 100 files per record). The 60 files of the first version are kept."
+   "status": "draft, not yet published (Nov 29, 2026)"
   }
  },
  "folders": {
@@ -7449,6 +7445,81 @@
    "run_date": null,
    "status": "NO SHA256SUMS",
    "record": "24636474"
+  },
+  "s171-cfc3322": {
+   "folder": "s171-cfc3322",
+   "archive": "s171-cfc3322.tar.gz",
+   "archive_sha256": "3487504935dfcfa7c2cb3ba48aad7efe7a2ac47ebff63505164cc6d27775163d",
+   "archive_bytes": 1440907,
+   "files": {
+    "python-reference-500.json": "a012359a7a852a4d0846f570d9eee578243a631ffbc7c3c0e9931864e50297a0",
+    "release-panel-40-adv.json": "15aea6d72543cd32c621e84c3f61174f2e468d24e491b691c37ef112e8ab7216",
+    "release-panel-40-adv.part0.json": "261c69ddc9b92c0f43084c8dd9c3f879577f2e5f0094cb9cf595e192dd8ba114",
+    "release-panel-40-adv.part1.json": "bae578da67bf3872c0c714b7f30da41417124ca2b293df51f4657844efa299ff",
+    "release-panel-40-adv.part2.json": "1e6bffefbd7f4fe5672e0e56e0041dae5c11fa4b0d3e912ef8257b4e1e03f2be",
+    "release-panel-40-adv.part3.json": "bdb5f37bef6079c3927502e9d9b83e6ebab0f25256a3587455ac911be0e85d34",
+    "release-panel-40-adv.part4.json": "e9f4a007d2335216da43528e53a28a2edd0cc1eb44bcc25be5909f5f69fdbb80",
+    "release-panel-40-adv.part5.json": "764a4f770f59620d60ecfd5c989bc089f8700791fd530181463ad6d9085e41e5",
+    "release-panel-40-ref.json": "d9b19aab3f58a5d88cbc8391724266a36c9ee1ff6fd00ed5ff5c5af4406382b9",
+    "release-panel-40-ref.part0.json": "cee780251bb04e39238032af70f0555a8ce160176b97162b763108fdd5f5a85b",
+    "release-panel-40-ref.part1.json": "0d3d27d11f490486ccccc257035066cbf6e4a5db2785fced5659bc9b105c5795",
+    "release-panel-40-ref.part2.json": "5148c05b2cd09c6c7e471b3619b26ed469406cf84b2f685ccf91c8d2dd52c05e",
+    "release-panel-40-ref.part3.json": "5cbb1c682b604c663cee3579b00c486dd8e7cf43fb04fb3e1b1682ab25224935",
+    "release-panel-40-ref.part4.json": "45cae8023fe7647476de1d2d1731856fbe4f5533ec81ed2d1f8d83f2d61b170e",
+    "release-panel-40-ref.part5.json": "d9c32a528545505c7f8a6e01fafd9eb28ac6a0fa7904424655fbe0c3984d9f94",
+    "release-panel-40-st.json": "639e24121226e2f6025757719280cf20a23c835b164c3fa64f8b6702623e257d",
+    "release-panel-40-st.part0.json": "74e7c22d02300291e6f5d2755ad1b7f8bfb11c0e34724d1f816eebc4d801c940",
+    "release-panel-40-st.part1.json": "b3ea61eb32a60e94a8008d12d400ea4fe92dd552e0b71281ae918759bce90cd2",
+    "release-panel-40-st.part2.json": "204ccec2482d2166859d9fd07a62593ec80e38d6bc8c97783e777aba8d1bce7f",
+    "release-panel-40-st.part3.json": "03906cd38677b83a1612ef46f4dfdf84461aa1a56c99be6c32992284ae392a91",
+    "release-panel-40-st.part4.json": "1d235f934880969818fcb180280b80ae3a139c06b665d5532a8e7d57403d8686",
+    "release-panel-40-st.part5.json": "4492ecebdb795fdcf1a80e5b5bf257fa96044beed22df1a9013cd942b2481bf4",
+    "release-panel-adv.json": "1003abd598f01c884058ff9ccd6bdd2b42946cd79070261cd90f502cefcffb39",
+    "release-panel-adv.part0.json": "42b606e6a42f1d5eaae7be02af032e6e244ee82b6b48c4eddac719d5badd4f29",
+    "release-panel-adv.part1.json": "8b40d74810b33510aac3b01528d5bc95ce25d26f78c874e4eab89ee8a1a97e69",
+    "release-panel-adv.part2.json": "85359cb6afffea760674c47cae513334af2c2ba51b960a7a8aa3e86e161a7110",
+    "release-panel-adv.part3.json": "b3c311fcb1414c02fc32dbe5d88399b9880108b9ce4a56ab60c5759077d49d89",
+    "release-panel-ref.json": "fb87dd814279b05e8c42787a3d17357cf3d38c1ebdab03cfd4be3e98c74b7605",
+    "release-panel-ref.part0.json": "99d819e8d332658e600b3b23e8fc3ed4f3978fedc88088df5ca5f63d1e064985",
+    "release-panel-ref.part1.json": "6683231fcac5fe5e5c74b868cd6cf9cf928561b284007e4d2dd9176b1c758d0f",
+    "release-panel-ref.part2.json": "f592b2c09e7ae35031bd58f381031a39bc35fac0380922173525f893f1f109f9",
+    "release-panel-ref.part3.json": "b01c5e2e8f76eb6e037321534d076abdecf4d0b1e9438939f4f9aeb2f10bb647",
+    "release-panel-st.json": "d6486ce35b3da960425a717cccede1ad892cd28cd4a5db13d5b2d8a83cbc5293",
+    "release-panel-st.part0.json": "49c147321ae9a8e766f6ad39bf45a6dce87dc445f4520335363fed41922fff08",
+    "release-panel-st.part1.json": "3686fbdd532bc91b4e44d89201b55a81f5e7da63b0efa84a92ee4f40048e4dde",
+    "release-panel-st.part2.json": "c03779e1861d5f8ac2b7d6abb6afd67fd24c99e4dda3ed8692c0ee51bec5e12e",
+    "release-panel-st.part3.json": "e4e7e98a26efa058fa934a7aae9705dab8dc2d22501b367a29dab5068ec95767",
+    "match-adv-20-money.txt": "f0acd0e63563ad2542c933cf3eded4673f4444b6be4268f9fe1c1b7624644346",
+    "match-adv-20-tax.txt": "71c9aa266ab4565d33692ff9eb4bb941dfc06c6bd0ce7700baea0ad034ee775f",
+    "match-adv-40-money.txt": "e52752125d22210c846e9bebf337229ba0e324a3c6ba91e2bc5fa4437245a3bc",
+    "match-adv-40-tax.txt": "d609cb8098a94673ecd07111a040d1aeb89175c3956e2763e11f20205b10f122",
+    "match-ref-20-money.txt": "e2e0accca8df87d1f8928a87bb99da6bdb8fc69e31c02a956051231bdfafe900",
+    "match-ref-20-tax.txt": "355c056df48304dd75a2c51a699c43fc61502f9d45b42713694083d07a27183d",
+    "match-ref-40-money.txt": "2e208847341ce5103dde7c02a36a82f4abc811237c10812d853a442f24a9ad71",
+    "match-ref-40-tax.txt": "8ae6debba984c6fa5c1e972b0382d407e1009c82b7ba3c51bc1842d4f6e3b086",
+    "match-st-20-money.txt": "c3e8c2bcbacba99e846c82ee3d3426e153e1df5034654313f2314416454ee43d",
+    "match-st-20-tax.txt": "3195fcdebd54e1b349b6fc6ead8e7fccda834567b39af25f005067ff3a4be3cf",
+    "match-st-40-money.txt": "4ca62b6607e4a28b48ba59eb0a759562bb2484860acd66c99c5f18a98dd5e7c6",
+    "match-st-40-tax.txt": "7a4a6b0f3c5f6e3337c980e716b6d236082b01793c18aa13f06c44e901c0f1bf",
+    "run.txt": "1cc7a293a39771931ff1a6ada347736ea12d2d6816aafda206e81548a01cda30",
+    "status.txt": "9d44dd85072e1e35838d9346fb10fe209e9730cd0e2f95cb1a7a39a365560633"
+   },
+   "sums_sha256": "a2b751b6a584a2e0dc61109135123712c1783505116e9c578410638978a2968a",
+   "run_txt_sha256": "1cc7a293a39771931ff1a6ada347736ea12d2d6816aafda206e81548a01cda30",
+   "engine_commit": "cfc33228015b7b1f016e9181486588c1d6867aa7",
+   "engine_short": "cfc3322",
+   "job": null,
+   "seeds": null,
+   "run_date": "2026-10-15T22:34:07Z",
+   "record": "24636474",
+   "known_differences": {
+    "status.txt": {
+     "listed_sha256": "9d44dd85072e1e35838d9346fb10fe209e9730cd0e2f95cb1a7a39a365560633",
+     "actual_sha256": "a545cd1bf12865cd4e5a4860ad49e36ed7ab65e1b8321f9eed26de2cb1b3338c",
+     "why": "the run's progress log, written after the checksums were made; every other listed file matches; nothing was edited"
+    }
+   },
+   "note": "Study of the six-design comparison and the 500-seed reference for the independent Python check (python-reference-500.json, sha256 a012359a7a852a4d0846f570d9eee578243a631ffbc7c3c0e9931864e50297a0). The folder lists only its data files in SHA256SUMS; the run logs are in the archive too."
   },
   "s33-bench-n10000-d33de07": {
    "folder": "s33-bench-n10000-d33de07",
@@ -14949,14 +15020,7 @@
    "record": "24636474"
   }
  },
- "cited_not_deposited": {
-  "s171-cfc3322": {
-   "cited_in": [
-    "compare.html"
-   ],
-   "note": "named in published text or data; the folder is not in a deposit"
-  }
- },
+ "cited_not_deposited": {},
  "code": {
   "runner": {
    "folder": "runner",
