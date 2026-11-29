@@ -4,7 +4,7 @@ These are the scripts that ran the simulation's 500-seed studies. Each one is a 
 
 ## Where they come from
 
-The scripts were first kept in a separate results repository, which GitHub disabled on November 26, 2026. They were recovered from a session clone and published in the study results record on Zenodo as `runner.tar.gz` (DOI 10.5281/zenodo.24615619, and every later version of that record). The files here are that archive unpacked, byte for byte: the archive's SHA-256 is `a20c12d6e2e9bb0931f9bd08e55b6564d0d9a90128d08537096247761389b799` (also in `data/results-manifest.json`, under `code`). They are the state of the scripts on November 23, 2026. Their comments still describe the old setup (paths such as `RESULTS/runner/jobs/...` and the workflow that ran them); the commands themselves are unchanged.
+The scripts were first kept in a separate results repository, which GitHub disabled on November 26, 2026. They were recovered from a session clone and published in the study results record on Zenodo as `runner.tar.gz` (DOI 10.5281/zenodo.24615619, and every later version of that record). The files here, except `vm/` (added later), are that archive unpacked, byte for byte: the archive's SHA-256 is `a20c12d6e2e9bb0931f9bd08e55b6564d0d9a90128d08537096247761389b799` (also in `data/results-manifest.json`, under `code`). They are the state of the scripts on November 23, 2026. Their comments still describe the old setup (paths such as `RESULTS/runner/jobs/...` and the workflow that ran them); the commands themselves are unchanged.
 
 ## How to run one
 
@@ -16,7 +16,7 @@ The scripts were first kept in a separate results repository, which GitHub disab
 
 4. Compare with the published shards, every row, key and seed, exactly: `node dev/tools/sample_compare.js check.json shard-0000.json.gz` (run from a checkout of this repository; it matches values by seed number, so a few seeds can be checked against a shard of many). `runner/compare-shards.js` compares two files that hold the same seeds.
 
-Studies run on the session machine or on a paid machine with a recorded cost decision. **None runs on GitHub Actions**, and this folder holds no workflow.
+Studies run on the session machine or on a paid machine with a recorded cost decision. **None runs on GitHub Actions**, and this folder holds no workflow. `vm/run-shards.sh` runs a whole study folder on any Linux machine (Node at the pinned version, a clean engine checkout, the shard checks, `run.txt` and `SHA256SUMS`); see `vm/README.md`.
 
 ## What is here
 
