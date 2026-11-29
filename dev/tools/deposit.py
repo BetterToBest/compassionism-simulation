@@ -12,6 +12,10 @@ Subcommands (run `python3 dev/tools/deposit.py <name> -h` for each):
   entry   ARCHIVE...             read each archive and print its manifest entry (no network)
   add     ARCHIVE... --record ID --doi DOI [--manifest FILE]
                                  merge the entries into the manifest
+  add-bundle BUNDLE.tar.gz --record ID --doi DOI [--contents F --sums F --sha256 H --bytes N]
+                                 merge one entry per folder of a bundle (an archive that holds many folders, each
+                                 intact, with BUNDLE-CONTENTS.tsv and BUNDLE-SHA256SUMS.txt at its root; used
+                                 when a record would exceed Zenodo's 100 files)
   upload  --deposition ID ARCHIVE...
                                  upload archives to an open Zenodo draft (token from ZENODO_TOKEN,
                                  or none where the proxy adds it)
@@ -148,6 +152,64 @@ def entry_from_archive(archive):
     return e
 
 
+def bundle_entries(bundle, archive_sha256, archive_bytes, contents_text, sums_text):
+    """Manifest entries for the folders of one bundle archive (one entry per folder).
+
+    `files` lists every file of the folder with its SHA-256 (from BUNDLE-SHA256SUMS.txt, paths `folder/file`),
+    so a folder without its own SHA256SUMS is covered too. `status` is the bundle's own note on the folder."""
+    per = {}
+    for line in sums_text.splitlines():
+        if line.strip():
+            h, n = line.split(None, 1)
+            n = n.lstrip('*').strip()
+            folder, _, rel = n.partition('/')
+            per.setdefault(folder, {})[rel] = h
+    rows = [l.split('\t') for l in contents_text.splitlines() if l.strip()]
+    head, rows = rows[0], rows[1:]
+    if head[:5] != ['folder', 'files', 'bytes', 'engine', 'status']:
+        raise SystemExit('unexpected BUNDLE-CONTENTS.tsv header: %r' % head)
+    out = {}
+    for folder, nfiles, nbytes, engine, status in (r[:5] for r in rows):
+        files = per.get(folder)
+        if not files or len(files) != int(nfiles):
+            raise SystemExit('%s: BUNDLE-CONTENTS lists %s files, BUNDLE-SHA256SUMS has %d' % (folder, nfiles, len(files or {})))
+        out[folder] = {'folder': folder, 'archive': bundle, 'in_bundle': True, 'archive_sha256': archive_sha256,
+                       'archive_bytes': archive_bytes, 'folder_bytes': int(nbytes), 'files': files,
+                       'sums_sha256': files.get('SHA256SUMS'), 'run_txt_sha256': files.get('run.txt'),
+                       'engine_commit': None, 'engine_short': engine, 'job': None, 'seeds': None, 'run_date': None,
+                       'status': status}
+    extra = set(per) - set(out)
+    if extra:
+        raise SystemExit('BUNDLE-SHA256SUMS names folders missing from BUNDLE-CONTENTS: %s' % sorted(extra)[:5])
+    return out
+
+
+def cmd_add_bundle(a):
+    base = os.path.basename(a.archive)
+    if not base.endswith('.tar.gz'):
+        raise SystemExit('not a .tar.gz: ' + a.archive)
+    if os.path.exists(a.archive):
+        sha, size = sha256_file(a.archive), os.path.getsize(a.archive)
+        with tarfile.open(a.archive, 'r:gz') as tar:
+            contents = tar.extractfile('BUNDLE-CONTENTS.tsv').read().decode('utf-8')
+            sums = tar.extractfile('BUNDLE-SHA256SUMS.txt').read().decode('utf-8')
+    else:
+        if not (a.contents and a.sums and a.sha256 and a.bytes):
+            raise SystemExit('archive not found: give --contents, --sums, --sha256 and --bytes (taken from the verified record)')
+        sha, size = a.sha256, a.bytes
+        contents, sums = open(a.contents, encoding='utf-8').read(), open(a.sums, encoding='utf-8').read()
+    m = load_manifest(a.manifest)
+    if a.record not in m['records']:
+        m['records'][a.record] = {'doi': a.doi, 'url': 'https://doi.org/' + a.doi, 'host': 'zenodo', 'status': a.status}
+    entries = bundle_entries(base, sha, size, contents, sums)
+    for name, e in entries.items():
+        e['record'] = a.record
+        m['folders'][name] = e
+        m['cited_not_deposited'].pop(name, None)
+    save_manifest(m, a.manifest)
+    print('%s: %d folders added; manifest now holds %d folders' % (base, len(entries), len(m['folders'])))
+
+
 def load_manifest(path):
     if os.path.exists(path):
         return json.load(open(path, encoding='utf-8'))
@@ -229,36 +291,50 @@ def cmd_readme(a):
     m = load_manifest(a.manifest)
     rec = m['records'][a.record]
     rows = sorted(m['folders'].values(), key=lambda e: e['folder'])
-    mb = sum(e['archive_bytes'] for e in rows) / 1e6
+    archives = {}
+    for e in rows:
+        archives[e['archive']] = e['archive_bytes']
+    gb = sum(archives.values()) / 1e9
+    bundles = sorted({e['archive'] for e in rows if e.get('in_bundle')})
     L = []
     L.append('# Compassionism Simulation: study results (recovered folders)\n')
-    L.append('Results of the Compassionism Simulation studies: one archive per results folder, each with the shard files, '
+    L.append('Results of the Compassionism Simulation studies. Each results folder holds the shard files, '
              '`run.txt` (the exact command, the engine commit, the machine and the date) and `SHA256SUMS` (the SHA-256 of every other file in the folder). '
+             'Most folders are one archive each; the older studies are grouped in bundle archives (see below). '
              'The simulation is at https://github.com/BetterToBest/compassionism-simulation (engine `index.html`, studies `harness.js`); '
              'the findings are at https://bettertobest.github.io/research-hub/.\n')
     L.append('## Where these files come from\n')
     L.append('The results were first published in the GitHub repository BetterToBest/compassionism-sim-results. GitHub disabled that repository on '
-             'Nov 26, 2026 (a terms-of-service matter; no reason was given). The files here were recovered from working copies kept by two earlier '
-             'working sessions and then checked: every results archive matches the SHA-256 listed in `SHA256SUMS` and `SHA256SUMS-*.txt` in this record (the hash of `runner.tar.gz` is in `results-manifest.json`), and every '
-             'folder inside matches its own `SHA256SUMS`. Nothing was edited. The studies are deterministic, so a folder not recovered can be rebuilt '
+             'Nov 26, 2026 (a terms-of-service matter; no reason was given). The files here were recovered from working copies kept by earlier '
+             'working sessions and then checked: every archive matches the SHA-256 listed in the `SHA256SUMS*` files of this record (the hash of `runner.tar.gz` is in `results-manifest.json`), and every '
+             'folder inside matches its own `SHA256SUMS`, or, for the older folders that had none, the per-file hashes in the bundle\'s `BUNDLE-SHA256SUMS.txt`. Nothing was edited. The studies are deterministic, so a folder not recovered can be rebuilt '
              'from its engine commit and the command in its `run.txt`.\n')
     L.append('## What is here\n')
-    L.append('%d results folders (%.0f MB compressed), listed in `results-manifest.json` with each file\'s SHA-256, the engine commit, the job and the seeds. '
+    L.append('%d results folders (%.1f GB compressed in %d archives), listed in `results-manifest.json` with each file\'s SHA-256 and the engine commit. '
              'Release-engine folders (suffix `-50bc51d`, version 5.9.23) are the data behind the current findings page; folders with other suffixes are earlier '
-             'runs kept for comparison. `runner.tar.gz` holds the job scripts (`runner/jobs/*.js`) and the shard checks that produced them.\n' % (len(rows), mb))
-    L.append('| Folder | Engine commit | Job | Seeds | Files | MB |')
+             'runs kept for comparison. `runner.tar.gz` holds the job scripts (`runner/jobs/*.js`) and the shard checks that produced them.\n' % (len(rows), gb, len(archives)))
+    if bundles:
+        L.append('**Bundles.** Zenodo allows 100 files per record, so the older studies (engines before the v5.9.23 release) are grouped in %d bundle archives (`bundle-*.tar.gz`). '
+                 'Each bundle holds every folder intact under its own name, plus `BUNDLE-CONTENTS.tsv` (folder, files, bytes, engine, whether the folder has its own `SHA256SUMS`) '
+                 'and `BUNDLE-SHA256SUMS.txt` (the SHA-256 of every file in the bundle).\n' % len(bundles))
+    L.append('| Folder | Archive | Engine commit | Job | Seeds | Files |')
     L.append('|---|---|---|---|---|---|')
     for e in rows:
         job = e['job'] if isinstance(e['job'], str) else ', '.join(e['job'] or [])
         seeds = ', '.join(e['seeds'] or [])
-        L.append('| `%s` | `%s` | %s | %s | %d | %.1f |' % (e['folder'], (e.get('engine_commit') or e.get('engine_short') or '')[:7], job, seeds, len(e['files']), e['archive_bytes'] / 1e6))
+        L.append('| `%s` | `%s` | `%s` | %s | %s | %d |' % (e['folder'], e['archive'], (e.get('engine_commit') or e.get('engine_short') or '')[:7], job, seeds, len(e['files'])))
     L.append('\n## What is not here\n')
-    L.append('%d further folder names are cited in the simulation\'s published pages and reports and are not in this record (`cited_not_deposited` in `results-manifest.json`): '
-             'older studies and the small table folders made from the large ones. They are listed so that a missing folder is visible. If one is recovered it will be added as a new version of this record.\n' % len(m['cited_not_deposited']))
+    L.append('%d further folder name(s) cited in the simulation\'s published pages and reports are not in this record (`cited_not_deposited` in `results-manifest.json`). '
+             'They are listed so that a missing folder is visible. If one is recovered or rebuilt it will be added as a new version of this record.\n' % len(m['cited_not_deposited']))
     L.append('## Checking a file\n')
-    L.append('```\nsha256sum -c SHA256SUMS            # the archives listed there\ntar -xzf <folder>.tar.gz && (cd <folder> && sha256sum -c SHA256SUMS)\n```\n')
+    L.append('```\nsha256sum -c SHA256SUMS*.txt      # the archives listed there (run in the folder holding the downloads)\n'
+             'tar -xzf <folder>.tar.gz && (cd <folder> && sha256sum -c SHA256SUMS)\n'
+             'tar -xzf bundle-<name>.tar.gz && sha256sum -c BUNDLE-SHA256SUMS.txt\n```\n')
     L.append('## Licence and citation\n')
-    L.append('Data: CC BY 4.0. Code in the linked repository has its own licence files. Cite this record by its DOI: https://doi.org/%s\n' % rec['doi'])
+    L.append('Data: CC BY 4.0. Code in the linked repository has its own licence files. Cite this record by its DOI: https://doi.org/%s' % rec['doi'])
+    if rec.get('concept_doi'):
+        L.append('(all versions: https://doi.org/%s)' % rec['concept_doi'])
+    L.append('')
     open(a.out, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', a.out)
 
@@ -319,6 +395,9 @@ def main():
     s = sp.add_parser('entry'); s.add_argument('archives', nargs='+')
     s = sp.add_parser('add'); s.add_argument('archives', nargs='+'); s.add_argument('--record', required=True)
     s.add_argument('--doi', required=True); s.add_argument('--status', default='draft'); s.add_argument('--manifest', default=MANIFEST)
+    s = sp.add_parser('add-bundle'); s.add_argument('archive'); s.add_argument('--record', required=True); s.add_argument('--doi', required=True)
+    s.add_argument('--status', default='draft, not yet published'); s.add_argument('--manifest', default=MANIFEST)
+    s.add_argument('--contents'); s.add_argument('--sums'); s.add_argument('--sha256'); s.add_argument('--bytes', type=int)
     s = sp.add_parser('upload'); s.add_argument('--deposition', required=True); s.add_argument('archives', nargs='+')
     s = sp.add_parser('newversion'); s.add_argument('--record', required=True)
     s = sp.add_parser('publish'); s.add_argument('--deposition', required=True); s.add_argument('--yes', action='store_true')
@@ -336,7 +415,7 @@ def main():
         for ar in a.archives:
             e = entry_from_archive(ar); e.pop('files', None); print(json.dumps(e, indent=1))
         return 0
-    return {'add': cmd_add, 'upload': cmd_upload, 'newversion': cmd_newversion, 'publish': cmd_publish,
+    return {'add': cmd_add, 'add-bundle': cmd_add_bundle, 'upload': cmd_upload, 'newversion': cmd_newversion, 'publish': cmd_publish,
             'scan': cmd_scan, 'readme': cmd_readme, 'check': cmd_check}[a.cmd](a) or 0
 
 
