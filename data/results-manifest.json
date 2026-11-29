@@ -7449,8 +7449,8 @@
   "s171-cfc3322": {
    "folder": "s171-cfc3322",
    "archive": "s171-cfc3322.tar.gz",
-   "archive_sha256": "3487504935dfcfa7c2cb3ba48aad7efe7a2ac47ebff63505164cc6d27775163d",
-   "archive_bytes": 1440907,
+   "archive_sha256": "41953c2962b9f3e9cc119baf8fa47b5985a20224ef35b69039df15bca8668afd",
+   "archive_bytes": 1331269,
    "files": {
     "python-reference-500.json": "a012359a7a852a4d0846f570d9eee578243a631ffbc7c3c0e9931864e50297a0",
     "release-panel-40-adv.json": "15aea6d72543cd32c621e84c3f61174f2e468d24e491b691c37ef112e8ab7216",
@@ -7519,7 +7519,7 @@
      "why": "the run's progress log, written after the checksums were made; every other listed file matches; nothing was edited"
     }
    },
-   "note": "Study of the six-design comparison and the 500-seed reference for the independent Python check (python-reference-500.json, sha256 a012359a7a852a4d0846f570d9eee578243a631ffbc7c3c0e9931864e50297a0). The folder lists only its data files in SHA256SUMS; the run logs are in the archive too."
+   "note": "Study of the six-design comparison and the 500-seed reference for the independent Python check (python-reference-500.json, sha256 a012359a7a852a4d0846f570d9eee578243a631ffbc7c3c0e9931864e50297a0). SHA256SUMS lists 51 of the 103 files (the data files); the run logs, README.md and DONE are in the archive but not listed."
   },
   "s33-bench-n10000-d33de07": {
    "folder": "s33-bench-n10000-d33de07",
