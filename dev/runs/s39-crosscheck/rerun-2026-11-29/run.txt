@@ -1,0 +1,19 @@
+The 1:1000 outside-engine runs repeated on another machine (Nov 29, 2026): a check of the published runs, not a new study.
+
+What: all 1,300 runs of the published folder s39-k1-ce8d030 (13 scenarios x seeds 1-100, 1:1000 population, 80 quarters), run again with the recovered
+job script runner/jobs/beforeit.js (unchanged), in 13 shards of 100 runs as published.
+Engine: ce8d030b8d16a752706c4ea2db71196e11e73831 (git archive of index.html harness.js package.json data dev/tools, runner/ beside it).
+Command per shard k = 0..12: node runner/jobs/beforeit.js --scale=1 --quarters=80 --reps=100 --seeds=(100k+1)-(100k+100) --out=shard-000k.json
+Julia 1.11.5 (the script's pinned tarball, checksum checked), BeforeIT 0.6.0 and every package from runner/jobs/beforeit/Manifest.toml.
+Machine: the Claude Code session machine, Intel Xeon (Sapphire Rapids), 4 cores; node 22. Julia was started with -C znver3 and OPENBLAS_CORETYPE=ZEN
+(compiled for AMD Zen 3, the processor family of the GitHub machines that made the published runs): with that, the 4-quarter dry run dry-s39-ce8d030
+equals the published one in all 832 values; compiled for this machine it differs from quarter 3. Over 80 quarters single runs still part from the
+published ones after quarter 5 to 13 (rounding differences, amplified by the model's discrete choices), so this repeat is compared by its estimates.
+Tables: python3 dev/tools/s39_crosscheck.py --engine s39-path-ce8d030 --full s39-full-ce8d030 --k1 <the 13 repeated shards> --out <this folder>
+(the engine side and the full-scale rows are the published folders, so only the 1:1000 rows are new; with the published shards in place of the
+repeated ones the same command reproduces dev/runs/s39-crosscheck/tables.md byte for byte).
+Result: all 44 estimates at 1:1000 (price level and pass-through, 11 scenarios, quarters 12 and 80) lie inside the published 95% intervals; one
+interval changes its reading (Stress amounts, quarter 80: the repeat's interval lies below zero). See the dated note in
+dev/reports/s39-outside-crosscheck.md.
+Raw shards: OSF project 7v5ur, folder checks-2026-11-29, s39-k1-rerun-2026-11-29.tar.gz
+(SHA-256 6de0481faf9f8a8ee5a0f1dddfdf3be4745bab28da51c317aedec2b329116337); each file's hash in SHARDS-SHA256SUMS.
