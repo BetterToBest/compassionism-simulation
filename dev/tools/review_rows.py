@@ -72,6 +72,8 @@ ROWS = [
      '`dev/runs/unsourced-constants-check.txt`',
      'Neither is used by any v5.9 row. Is a source known for either?'),
 ]
+# Hand-added note on the offline results repository (Nov 28, 2026): kept here so regenerating the checklist keeps it.
+NOTE = '> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.'
 INTRO = 'One page for an independent economist, rebuilt for v5.9 on Nov 17, 2026 (engine `104691f`). Each row names one thing to check, where it is in the repository, and what the model does today. Mark each row agree, disagree or cannot tell, with a line of why. You need not do every row. Rows about what the framework means (as opposed to how it is modelled) belong to its author, Duke Johnson; say so in a comment. The model in one page: [model-card.html](https://bettertobest.github.io/compassionism-simulation/model-card.html); in full: [ODD.md](ODD.md) and [MODEL_SPEC.md](MODEL_SPEC.md).'
 FIRST = '## First: the four assumptions the v5.9 results rest on'
 REST = '## Then: the rest of the model'
@@ -82,7 +84,7 @@ ATTRIB = ('The math and code of this simulation were engineered by Claude, an AI
 
 def md():
     head = ['| # | Check | Where | What the model does today | Agree / disagree / cannot tell, and why |', '|---|---|---|---|---|']
-    o = ['# Economist review checklist (v5.9)', '', INTRO, '', 'Send it by opening an issue with the "Economist review" template (Issues, New issue), or by a comment on the pull request or discussion where you found the model.', '']
+    o = ['# Economist review checklist (v5.9)', '', NOTE, '', INTRO, '', 'Send it by opening an issue with the "Economist review" template (Issues, New issue), or by a comment on the pull request or discussion where you found the model.', '']
     for i, (_, g, a, w, m) in enumerate(ROWS, 1):
         if i == 1: o += [FIRST, ''] + head
         if g == 'rest' and ROWS[i - 2][1] == 'first': o += ['', REST, ''] + head
