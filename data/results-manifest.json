@@ -25,7 +25,20 @@
    "doi": "10.5281/zenodo.24636474",
    "url": "https://doi.org/10.5281/zenodo.24636474",
    "host": "zenodo",
-   "status": "draft, not yet published (Nov 29, 2026)"
+   "status": "published (CC BY 4.0)",
+   "published": "2026-11-28",
+   "record_url": "https://zenodo.org/records/24636474",
+   "files": 100,
+   "copies": [
+    {
+     "host": "osf",
+     "project": "7v5ur",
+     "url": "https://osf.io/7v5ur/",
+     "folder": "recovered-results-2026-11-28",
+     "files": 242,
+     "note": "one tarball per recovered folder (not the bundles) with SHA256SUMS-osf-*.txt; each upload checked against OSF's own SHA-256"
+    }
+   ]
   }
  },
  "folders": {

@@ -1,6 +1,6 @@
 # A price rule that answers demand and capacity
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Nov 9, 2026 · Claude · preregistration: research-update `prereg/2026-11-s58-price-rule.md` (Amendment 1 before the pilot; Amendment 2 after a failed check, before any report) · engine `74ca1a8` (switch `PRICE_RULE`, row option `pr`; study option `mf`; both off by default) · pilot: seeds 1-100, 500 adults, 20 years, Reference, Adverse and Stress · tables `dev/runs/s58-price/tables.md`, every estimate `dev/runs/s58-price/estimates.csv` (tool `dev/tools/s58_table.py`), runs `dev/tools/s58_price.js`, results compassionism-sim-results `s58-price-74ca1a8`.
 

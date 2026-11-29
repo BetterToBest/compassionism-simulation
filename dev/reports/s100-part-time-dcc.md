@@ -1,6 +1,6 @@
 # Pay by household type and the child and dependent care credit in the "no programme" yardstick: what the model finds
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Nov 21, 2026 · engine `e50a3b3` · preregistered before the run (BetterToBest/research-update `prereg/2026-11-s100-part-time-dcc.md`) · Claude. How the question was read before the build: [the reading note](s100-part-time-reading.md).
 

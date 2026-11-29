@@ -1,6 +1,6 @@
 # Automation, output per hour and the backing the programme's own work produces: what the model finds
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Nov 20, 2026 · engine v5.9.21 (`503fa48`) · preregistered before any run (BetterToBest/research-update `prereg/2026-11-s85-output-per-hour.md`, with three amendments, the last written before any table was read) · Claude. How the design was read before the build: [the reading note](s85-output-reading.md).
 

@@ -1,6 +1,6 @@
 # The visual suite on v5.9 (Nov 16, 2026)
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 **What changed.** The visual suite page (`suite.html`: the BLEI ladder year by year, what the days of basic living are made of, who takes part, four poverty lines side by side, and the spread across runs and environments) now opens on v5.9: no programme, the full-coverage design, built to meet NEEC's criterion C2.2, and the opt-in design, 500 paired runs, Reference, Adverse and Stress, 20 and 40 years. v5.6's page is unchanged and one click away (the "Release" switch, or `suite.html?rel=1`).
 

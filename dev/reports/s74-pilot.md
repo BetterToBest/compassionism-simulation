@@ -1,6 +1,6 @@
 # The central bank in both runs: the 100-seed pilot
 
-> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24615619 (copied on OSF at osf.io/7v5ur); folders not in the archive are listed in `data/results-manifest.json`.
+> **Note (Nov 28, 2026).** The results repository named in this document, `BetterToBest/compassionism-sim-results`, is offline: GitHub disabled it. Every figure can be reproduced from the engine commit named beside it, with the commands in `REPRODUCE.md`. The results folders are deposited in an archive with a permanent identifier, DOI 10.5281/zenodo.24636474 (copied on OSF at osf.io/7v5ur); every folder and its file hashes are listed in `data/results-manifest.json`.
 
 Nov 15, 2026. A pilot, not the study's result: it checks that the mechanisms work and shows their size before the forward sweep and the full report (`dev/reports/s74-central-bank.md`). Preregistration: research-update `prereg/2026-11-s74-central-bank.md` and its Amendment 1 (written after the build and before this run). Engine `5f11ceb`. Results are in compassionism-sim-results `s74-cb-5f11ceb`, and the full tables are in `dev/runs/s74-pilot/tables.md` (`node dev/tools/s74_pilot.js ENV 100`, then `node dev/tools/s74_table.js`).
 
