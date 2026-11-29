@@ -1,6 +1,6 @@
 # How the job scripts were checked (Nov 29, 2026)
 
-Each script in this folder was run again on the engine commit of a published results folder, for a sample of seeds, with that folder's own command (from its `run.txt`). Its output was compared with the published shards, every row, key and seed, exactly (`dev/tools/sample_compare.js`). The published shards were made on GitHub's machines (AMD processors); these reruns ran on an Intel machine. The simulation engine gave identical digits on both.
+Each script in this folder was run again on the engine commit of a published results folder, for a sample of seeds, with that folder's own command (from its `run.txt`). Its output was compared with the published shards, every row, key and seed, exactly (`dev/tools/sample_compare.js`). The published shards were made on GitHub's machines (most likely AMD processors: a build for AMD Zen 3 reproduces their outside-engine digits); these reruns ran on an Intel machine. The simulation engine gave identical digits on both.
 
 **Result: every script reproduces its published values; none had to be rebuilt.** 79 folders were compared value by value, 4,903,877 values in all, and every one is equal. Two exceptions are listed at the end of the second table: the outside engine (BeforeIT, written in Julia), which does not repeat a run exactly on another processor and was checked by its estimates; and one early pilot whose engine is older than the script.
 
