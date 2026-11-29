@@ -10,3 +10,4 @@ The tables of the S82 batch (limits on supply, wages that follow prices in part,
 - Question 7 (the assumptions screen) is in `dev/runs/s82-screen/`.
 - The plain-words report: `dev/reports/s82-supply-indexing.md`.
 - **The ageing reading** (`ageing, AGE with lf.fl panel`) in `s82-q6-smaller*.md` is the rerun on the fixed engine (Nov 18, 2026, S91). The batch's own ageing rows measured a defect (wages counted prices twice; preregistration Amendment 6) and are superseded; they stay in `s82-tables-aa2a4e0/`, not quoted.
+- **Corrected (Nov 29, 2026):** `s82-q2-wages-40y-esp-corrected.md`, the 40-year wage table with a later engine fix backported (the ESP payroll pool in a year with no ESP wage); only the rows with half of programme inflation never made up, at backed shares 0, 0.25 and 0.5, change. The tables above stay as the record (report note of Nov 29).
