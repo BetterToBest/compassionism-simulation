@@ -7544,7 +7544,7 @@
    "folder": "s100-tables-e50a3b3",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 308417,
    "files": {
@@ -7567,7 +7567,7 @@
    "folder": "s137-a3582e2",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 110114381,
    "files": {
@@ -7880,7 +7880,7 @@
    "folder": "s137b-41f2361",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 4788307,
    "files": {
@@ -7937,7 +7937,7 @@
    "folder": "s165-5bf5bcc",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 10773798,
    "files": {
@@ -10706,7 +10706,7 @@
    "folder": "s82-tables-aa2a4e0",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 4197930,
    "files": {
@@ -10742,7 +10742,7 @@
    "folder": "s82-tables-ab11c05",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 4221204,
    "files": {
@@ -13801,7 +13801,7 @@
    "folder": "s85-tables-503fa48",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 3625997,
    "files": {
@@ -13864,7 +13864,7 @@
    "folder": "s85-tables2-503fa48",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 3644622,
    "files": {
@@ -13897,7 +13897,7 @@
    "folder": "s85-trace-503fa48",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 609929,
    "files": {
@@ -15418,7 +15418,7 @@
    "folder": "s90-tables-b8ccd8d",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 128096,
    "files": {
@@ -17085,7 +17085,7 @@
    "folder": "s94-tables-c5682f9",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 1585253,
    "files": {
@@ -17310,7 +17310,7 @@
    "folder": "x2-5b62481",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 2055785,
    "files": {
@@ -17386,7 +17386,7 @@
    "folder": "x3-6d095a1",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 1236972,
    "files": {
@@ -17462,7 +17462,7 @@
    "folder": "x4-a60bd3e",
    "archive": "bundle-tables-visual-older.tar.gz",
    "in_bundle": true,
-   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af'''.split('\\n')",
+   "archive_sha256": "da6e3a628183d1b8977a05f75c6a17fc2d4a9ff40a85aad27fa68a5d270586af",
    "archive_bytes": 45910356,
    "folder_bytes": 2425461,
    "files": {
