@@ -13,6 +13,7 @@ from scipy import stats
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRIMARY = {"bNAPy": -1, "fgt0PY": -1, "ppovA": -1, "wtMedE": 1, "endoAnn": -1}      # the direction that is better
 CHILDREN = {"hhCostKidPY": -1, "hhBleiKidPY": -1, "hhWlthKidEnd": -1}
+UNIT = {"endoAnn": 100}      # the engine gives inflation as a fraction; the plan and the published tables use points a year
 BETTER = {**PRIMARY, **CHILDREN}
 DESIGNS, PAYS, CASH, LET = ["c22", "rel"], ["a1", "a0.5", "a0", "tax"], ["ubi", "nit", "ubiF", "nitF"], "CFHZI"
 RNG = np.random.default_rng(6301)
@@ -34,7 +35,7 @@ def load(folder, n=500):
             print("incomplete, left out:", c, len(seeds), "seeds")
             continue
         P = [pieces[a]["rows"] for a in sorted(pieces)]
-        out[c] = {r: {k: np.array(sum((p[r][k] for p in P), []), float) for k in P[0][r]} for r in P[0]}
+        out[c] = {r: {k: np.array(sum((p[r][k] for p in P), []), float) * UNIT.get(k, 1) for k in P[0][r]} for r in P[0]}
     return out
 
 
