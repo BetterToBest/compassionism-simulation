@@ -2499,6 +2499,10 @@ function s100UnitSuite(){
     SNET = Object.assign({}, SNET_DEFAULTS, {cdc:true}); var a = snBen(h, 30000); SNET = Object.assign({}, SNET_DEFAULTS); var b = snBen(h, 30000);
     var ok = a.length === 4 && Math.abs(a[3] - 637.5) < 1e-9 && Math.abs(a[2] - 1700) < 1e-9 && b.length === 3 && Math.abs(b[2] - 1562.5) < 1e-9 && a[1] === b[1] && a[0] === b[0];
     return {pass:ok, detail:'with: ' + a.join(', ') + '; without: ' + b.join(', ')}; });
+  t('the 2021 child tax credit by hand (sn.ctc21): two children (3 and 8) and no earnings get $6,600 in 2021 dollars (today\'s credit: $0); at $170,000 of joint income (2021 dollars) the increase falls by $1,000; off = today\'s credit', function(){
+    var q = CFG.SN_CTC21.cpi, h = {nA:2, nK:2, k17:2, k6:1, k18:2, other:0, house:18502, care:0, old:false, okAge:true, takeS:false, takeT:true}, Y = 170000*q;
+    SNET = Object.assign({}, SNET_DEFAULTS, {ctc21:true}); var a = snBen(h, 0)[2], b = snBen(h, Y)[2], z = snBen(Object.assign({}, h, {k6:0, k18:0}), 30000)[2]; SNET = Object.assign({}, SNET_DEFAULTS); var c = snBen(h, 0)[2], d = snBen(h, 30000)[2];
+    return {pass:Math.abs(a - 6600*q) < 1e-6 && Math.abs(b - (5600*q - 4400)) < 1e-6 && c === 0 && z === d, detail:[a, b, c, z, d].join(', ')}; });
   t('S100: the care credit\'s limits by hand: a couple whose lower earner earns nothing gets none; a disabled partner is deemed to earn the cap; two children: 20% of $6,000 at $80,000', function(){
     SNET = Object.assign({}, SNET_DEFAULTS, {cdc:true});
     var h0 = {nA:2, nK:2, k17:2, other:0, house:18502, care:24551, old:false, okAge:true, takeS:false, takeT:true, n13:2, e2:0}, h1 = Object.assign({}, h0, {e2:6000}), h2 = Object.assign({}, h0, {e2:40000});
