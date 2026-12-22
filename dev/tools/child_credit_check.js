@@ -19,7 +19,7 @@ function kids(agents, lf){ const seen = new Set(), s = {kids: 0, money: 0}; Obje
     const O = C.SN_CTC, k17 = h.kids.filter(x => x < O.age).length, cr = Math.max(0, O.per*k17 - O.poR*Math.max(0, money - O.po[f])), res = money + ben - 0.0765*earn - Math.max(0, H.snIncTax(f, money) - cr), th = C.HH_FPL[nA + 'a' + Math.min(4, nK) + 'k'];
     s.kids += nK; if (money < th) s.money += nK; Object.keys(LINES).forEach(l => { if (res < th*LINES[l]) s[l] += nK; }); });
   const o = {}; ['money'].concat(Object.keys(LINES)).forEach(k => { o[k] = s[k]/s.kids*100; }); return o; }
-const sv = H.applyNR6(), sg = H.tbSetG(H.TB_PROFILE_G), out = {_meta: {what: 'the 2021 child tax credit test on the release no-programme run, Reference, second year; percent of children', seeds: N, manifest: H.runManifest(), command: 'node dev/tools/child_credit_check.js --seeds=' + N}, data: DATA, readings: {}};
+const REL = H.startRelease(), out = {_meta: {what: 'the 2021 child tax credit test on the release no-programme run, Reference, second year; percent of children', seeds: N, manifest: H.runManifest(), command: 'node dev/tools/child_credit_check.js --seeds=' + N}, data: DATA, readings: {}};
 try {
   const P = Object.assign({}, H.FULL_INTEGRATION, {years: 3, nAgents: 500});
   const run = sn => { const L = []; H.setRepHook((ag, yr, T, lf) => { if (yr === YR) L.push(kids(ag, lf)); }); let r;
@@ -29,7 +29,7 @@ try {
   [['main', {taxTake: 1}], ['asClaimed', {}]].forEach(([k, x]) => { const a = run(x), b = run(Object.assign({ctc21: true}, x)), m = f => a.L.reduce((q, _, j) => q + f(j), 0)/N, R = out.readings[k] = {creditPerAdult: [r3(a.ctc), r3(b.ctc)], employment: [r3(a.emp), r3(b.emp)], hours: [r3(a.hrs), r3(b.hrs)]};
     Object.keys(a.L[0]).forEach(l => { const d = a.L.map((v, j) => b.L[j][l] - v[l]), mu = d.reduce((q, v) => q + v, 0)/N, se = Math.sqrt(d.reduce((q, v) => q + (v - mu)**2, 0)/(N - 1)/N), l0 = m(j => a.L[j][l]);
       R[l] = {today: r3(l0), with2021: r3(m(j => b.L[j][l])), change: r3(mu), lo: r3(mu - 1.96*se), hi: r3(mu + 1.96*se), sharePct: l0 ? r3(-mu/l0*100) : null}; }); });
-} finally { H.tbSetG(sg); H.resetNR6(sv); }
+} finally { REL.restore(); }
 const M = out.readings.main.official, band = (x, d) => x <= 0 ? 'does not match' : x >= d/2 && x <= 2*d ? 'matches' : 'same direction, different size';
 out.comparisons = [{n: 1, what: 'The 2021 credit lowers child poverty', model: M.change, data: r3(-DATA.fall), verdict: M.hi < 0 ? 'matches' : 'does not match'},
   {n: 2, what: 'Size in points, between half and double', model: r3(-M.change), data: r3(DATA.fall), verdict: band(-M.change, DATA.fall)},

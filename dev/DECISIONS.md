@@ -1402,3 +1402,4 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Alternatives.** Change today's credit constants in place (cannot hold the two ages, the two phase-outs or full refundability). Compare levels (the population is built from 2022 data). Use 9.2% as the rate without the expansion (that is the rate with no credit at all).
 - **Why.** Neither event was used to build the model, so both are real tests.
 - **Where.** `dev/tools/history_check.js --row=release`, `dev/tools/child_credit_check.js`, `dev/reports/history-and-child-credit.md`.
+
