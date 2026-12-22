@@ -1388,3 +1388,10 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Known differences, recorded in the manifest.** `s171-cfc3322`: `status.txt` (the run's progress log) differs from its listed hash; three older folders had no `SHA256SUMS` of their own (the bundle's hash list covers them); eleven small table folders list their data files but not `run.txt`, `DONE` or `analysis.txt`.
 - **Not covered.** Anything pushed to the disabled repository after Nov 23, 12:41 (Pacific time) that no session read. The record of what could still be missing and how to carry on: `audits/2026-11-29-recovery-what-is-left.md` in research-update.
 - **Alternative.** A second Zenodo record for the older studies (two DOIs): rejected, since bundles keep one DOI and every folder stays checkable by its hashes.
+
+## Equal cost, the five parts, and children on the release engine (Dec 22, 2026)
+- **Question.** How is the design compared with a basic income and a negative income tax "at equal cost", when about three quarters of its gross cost is conversion of existing dollars?
+- **Choice.** Two sizes, always reported together: the cash design's cost equals the programme's whole cost, or equals its spending on Basic Units alone. The amounts come from a costs-only search on seeds 1-20. The cash designs are paid for by the same rule and the same backed share as the design they are compared with.
+- **Alternatives.** Full cost only (the earlier study's rule; it sets a basic income of about $81,000 per adult a year). Net new money only (needs a view on which conversion dollars are new). Endowments (millions of dollars per person at these costs; left out).
+- **Why.** Neither size alone is a fair test, and the choice would otherwise decide the answer.
+- **Where.** `runner/jobs/compare-parts.js`, `runner/kaggle/compare-parts/`; rules fixed before any result in research-update `prereg/2026-12-equal-cost-and-parts.md`. No engine change.
