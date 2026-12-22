@@ -1149,6 +1149,27 @@
     "prereg": "BetterToBest/research-update prereg/2026-11-s90-private-price-at-sale.md, Amendment 6 (addendum)",
     "why": "A reporting-only change (the household accounting check's scale); all six fingerprints equal v5.9.22's exactly. The published panels stay the record of their engine, as since v5.9.22."
    }
+  },
+  {
+   "from": "2c2cb9ed8bf9a2749a9b572f55028e14e5e9bd45d04ffe6bc638a5afafaaf0c9",
+   "to": "fe16603a954fb4d1ca5ae049d5ba21ad27a53ab5daf34c83e969fa6e59f06bed",
+   "date": "2026-12-22",
+   "change": "the 2021 child tax credit's rules (sn.ctc21), off by default",
+   "fingerprints": {
+    "r20-ref": "83fb8a114cf561f4",
+    "r20-adv": "4828ca71d7921660",
+    "r20-st": "63d1917c98a51733",
+    "r40-ref": "fb9ba7b90982834a",
+    "r40-adv": "e5a90e6cf6d0bd66",
+    "r40-st": "7f2eb8ea9479f7ab"
+   },
+   "equal": false,
+   "seconds": 154,
+   "record": {
+    "version": "v5.6",
+    "prereg": "BetterToBest/research-update prereg/2026-12-history-and-child-credit.md",
+    "why": "The 2021 child credit's rules sit behind a switch that is off by default; all six fingerprints equal v5.9.23's exactly. The published panels stay the record of their engine, as since v5.9.22."
+   }
   }
  ]
 }
