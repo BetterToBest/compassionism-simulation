@@ -15,14 +15,14 @@ The model's population is today's, so only changes are compared: a run through t
 | Poverty higher in 2009 and 2010 than in 2007 (points) | +1.95, +3.07 | +2.89, +4.90 | +1.8, +2.6 | matches |
 | Size of the rise at its peak (band 1.3 to 5.2 points) | +4.08 | +6.86 | +2.6 | matches (did not on v5.6) |
 | Year of the peak | 2012 | 2012 | 2010 | does not match |
-| Share of the rise the safety net absorbs by 2012 (band: within 20 points) | 0.2% | 0.5% | 73% | same direction, different size; in substance a miss |
+| Share of the rise the safety net absorbs by 2012 (band: within 20 points) | 0.3% | 0.5% | 73% | same direction, different size; in substance a miss |
 | 2020 higher than 2019, before benefits (points) | +0.98 | +1.53 | +1.0 | matches |
 | Size of the rise on the official poverty line | +1.72 | not run | +2.6 | matches |
-| Share absorbed by the safety net, official poverty line | 34% | not run | 73% | same direction, different size |
+| Share absorbed by the safety net, official poverty line | 31% | not run | 73% | same direction, different size |
 
 Two rows carry no verdict: recovery two years after the peak falls outside the window, and the 2020 fall in the supplemental rate (-2.6 points, model +0.99) came from payments the model does not have.
 
-The new rows answer a question the earlier report left open. The model's own line is the cost of living, far above the official line, and benefits of a few thousand dollars rarely lift a household over it. On the official line the same benefits absorb a third of the rise. So the high line explains part of the miss, not all of it. The rest is that the model's safety net is only food stamps and two tax credits, paid on last year's income. The data's figure also includes Social Security, unemployment insurance, housing aid and the tax system.
+The new rows answer a question the earlier report left open. The model's own line is the cost of living, far above the official line, and benefits of a few thousand dollars rarely lift a household over it. On the official line the same benefits absorb almost a third of the rise. So the high line explains part of the miss, not all of it. The rest is that the model's safety net is only food stamps and two tax credits, paid on last year's income. The data's figure also includes Social Security, unemployment insurance, housing aid and the tax system.
 
 ## The 2021 child tax credit
 In 2021 the credit rose to $3,600 for each child under 6 and $3,000 for each older child, and parents with no earnings could receive it. The model was given those rules, in today's dollars, in place of today's credit. Nothing in the model was built from this event.
@@ -43,6 +43,9 @@ In 2021 the credit rose to $3,600 for each child under 6 and $3,000 for each old
 **The benchmark.** Census reported that the credit lifted 2.9 million children above the line in 2021, 2.1 million of them because of the expansion. The often-quoted 9.2% is the child rate with no credit at all. The expansion alone accounts for about 2.9 points. Those counts come from Census's working paper through its published summary; the paper itself could not be opened for this check.
 
 **Work.** In the model, employment does not change. Child poverty on earnings alone, before benefits, rises by 1.03 points (0.92 to 1.15), because some parents earn a little less when the family receives more. The figures in the table are after that.
+
+## One correction during the check
+The first run's arm "without a safety net" still had one, because the release's no-programme row carries it. The error showed in the output, was recorded as a dated amendment, and the whole recession check was rerun. The figures above are the rerun's. No verdict changed.
 
 ## Limits
 - Changes only: the model's population is built from 2022 data, and it is not asked to reproduce any year's level.

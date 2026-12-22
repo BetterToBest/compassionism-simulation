@@ -6364,6 +6364,12 @@ CFG.SN_SNAP = {max:[298, 546, 785, 994, 1183, 1421, 1571, 1789], add:218, std:[2
 CFG.SN_EITC = [{inc:8490, max:649, ps:10620, pj:17730, es:19104, ej:26214}, {inc:12730, max:4328, ps:23350, pj:30470, es:50434, ej:57554},
   {inc:17880, max:7152, ps:23350, pj:30470, es:57310, ej:64430}, {inc:17880, max:8046, ps:23350, pj:30470, es:61555, ej:68675}];  /* none, one, two, three or more children */
 CFG.SN_CTC = {per:2200, ref:1700, thr:2500, rate:0.15, age:17, po:{s:200000, h:200000, j:400000}, poR:0.05};
+/* The 2021 child tax credit (American Rescue Plan Act, Pub. L. 117-2, sec. 9611; 26 U.S.C. 24(i)), read only with SNET.ctc21 (row option sn.ctc21; off by default, off = identical;
+ * research-update prereg/2026-12-history-and-child-credit.md): $3,600 for each child under 6 and $3,000 for each child aged 6 to 17, fully refundable, no earnings needed. The part above
+ * $2,000 a child falls by 5% of income over $75,000 (single), $112,500 (head of household) or $150,000 (joint), by at most 5% of the gap to the second threshold; the rest falls by 5% of
+ * income over $200,000 or $400,000. 2021 dollars, moved to the model's 2025 dollars by the CPI-U annual averages (321.943/270.97, sources/history). As with today's credit, the part of
+ * today's credit that only cancels income tax is not counted as cash, so the change is the whole gain over today's law. */
+CFG.SN_CTC21 = {y:3600, o:3000, base:2000, young:6, age:18, po1:{s:75000, h:112500, j:150000}, po2:{s:200000, h:200000, j:400000}, poR:0.05, cpi:321.943/270.97};
 CFG.SN_TAX = {std:{s:15750, j:31500, h:23625}, br:{s:[[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [Infinity, 0.32]],
   j:[[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [Infinity, 0.32]], h:[[17000, 0.10], [64850, 0.12], [103350, 0.22], [197300, 0.24], [Infinity, 0.32]]}};
 /* S100 (Nov 21, 2026; research-update prereg/2026-11-s100-part-time-dcc.md; dev/reports/s100-part-time-reading.md): the child and dependent care credit, tax year 2025
@@ -6396,6 +6402,9 @@ function snBen(h, earn, keep){  /* one household's yearly benefits in year-0 dol
     tx = snIncTax(f, Y); cdc = Math.max(0, Math.min(pct*ex, tx)); }
   if (E.ctc && h.takeT && h.k17 > 0){ var C = CFG.SN_CTC, cr = Math.max(0, C.per*h.k17 - C.poR*Math.max(0, Y - C.po[f]));
     ctc = Math.max(0, Math.min(C.ref*h.k17, C.rate*Math.max(0, earn - C.thr), cr - (tx === null ? snIncTax(f, Y) : tx - cdc))); }
+  if (E.ctc21 && h.takeT && h.k18 > 0){ var N = CFG.SN_CTC21, q = N.cpi, O = CFG.SN_CTC, cr0 = Math.max(0, O.per*h.k17 - O.poR*Math.max(0, Y - O.po[f])), m = q*(N.y*h.k6 + N.o*(h.k18 - h.k6)), up = m - q*N.base*h.k18;
+    m -= Math.min(up, N.poR*q*(N.po2[f] - N.po1[f]), N.poR*Math.max(0, Y - q*N.po1[f])); m = Math.max(0, m - N.poR*Math.max(0, Y - q*N.po2[f]));
+    ctc = Math.max(ctc, m - Math.min(cr0, tx === null ? snIncTax(f, Y) : tx - cdc)); }
   return E.cdc ? [snap, eitc, ctc, cdc] : [snap, eitc, ctc]; }
 function snAbClock(a, subject, gets){  /* session 7: one adult's work-rule clock for this year; returns the months of SNAP lost (a._snAbC: last year's countable months) */
   var pr = a._snAb || [0, 0], c = a._snAbC || 0, cr = subject && gets ? Math.min(c, Math.max(0, 3 - pr[0] - pr[1])) : 0; a._snAb = [cr, pr[0]]; return subject && gets ? c - cr : 0; }
@@ -6416,6 +6425,7 @@ function snYear(agents, yr, HHON, inflRate, oI){  /* S74: oI as in hlYear */
     u.kids.forEach(function(age){ if (age < CFG.SN_CTC.age) k17++; });
     var h = {nA:nA, nK:nK, k17:k17, other:other, house:u.H ? u.H.need.housing : CFG.LIVING_WAGE_ANNUAL*CFG.BASKET.housing, care:u.H ? (u.H.need.childcare || 0) : 0, old:old, okAge:okAge,
       takeS:hlU(S.seed, hd, 0, 31) < SNET.snapTake, takeT:hlU(S.seed, hd, 0, 32) < SNET.taxTake};
+    if (SNET.ctc21){ h.k6 = u.kids.filter(function(age){ return age < CFG.SN_CTC21.young; }).length; h.k18 = u.kids.filter(function(age){ return age < CFG.SN_CTC21.age; }).length; }
     if (SNET.cdc){ var n13 = u.kids.filter(function(age){ return age < CFG.HH_CARE_AGE; }).length, dm = n13 > 1 ? CFG.SN_CDC.deem2 : CFG.SN_CDC.deem1;  /* S100: a student or disabled spouse is deemed to earn the cap (26 U.S.C. 21(d)(2)) */
       h.n13 = SNET.cdc === 'all' || hlU(S.seed, hd, 0, 33) < CFG.SN_CDC.pay[nA > 1 ? 'ck' : 'sp'] ? n13 : 0; h.e2 = Math.min.apply(null, eA.map(function(x){ return x.d && nA > 1 ? Math.max(x.e, dm) : x.e; })); }
     var b0 = snBen(h, earn), b1 = snBen(h, earn + 1000, SNET.slope && b0[0] > 0);  /* session 9: with SNET.slope a household receiving SNAP keeps passing the gross test at +$1,000 (comment above) */

@@ -1395,3 +1395,10 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Alternatives.** Full cost only (the earlier study's rule; it sets a basic income of about $81,000 per adult a year). Net new money only (needs a view on which conversion dollars are new). Endowments (millions of dollars per person at these costs; left out).
 - **Why.** Neither size alone is a fair test, and the choice would otherwise decide the answer.
 - **Where.** `runner/jobs/compare-parts.js`, `runner/kaggle/compare-parts/`; rules fixed before any result in research-update `prereg/2026-12-equal-cost-and-parts.md`. No engine change.
+
+## The history check on the release, and the 2021 child tax credit (Dec 22, 2026)
+- **Question.** Does the release still respond too strongly to a recession, and does it get the effect of a real cash programme right?
+- **Choice.** The same seven comparisons on the release's no-programme row, two more on the official poverty line, and the 2021 credit's rules behind a switch (`sn.ctc21`, off by default, off = identical). Main reading: every eligible family receives the credit, as Census's estimate assumes. SNAP's work rule and the child care credit are off in both arms.
+- **Alternatives.** Change today's credit constants in place (cannot hold the two ages, the two phase-outs or full refundability). Compare levels (the population is built from 2022 data). Use 9.2% as the rate without the expansion (that is the rate with no credit at all).
+- **Why.** Neither event was used to build the model, so both are real tests.
+- **Where.** `dev/tools/history_check.js --row=release`, `dev/tools/child_credit_check.js`, `dev/reports/history-and-child-credit.md`.
