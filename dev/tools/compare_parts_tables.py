@@ -13,6 +13,7 @@ from scipy import stats
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRIMARY = {"bNAPy": -1, "fgt0PY": -1, "ppovA": -1, "wtMedE": 1, "endoAnn": -1}      # the direction that is better
 CHILDREN = {"hhCostKidPY": -1, "hhBleiKidPY": -1, "hhWlthKidEnd": -1}
+UNIT = {"endoAnn": 100}      # the engine gives inflation as a fraction; the plan and the published tables use points a year
 BETTER = {**PRIMARY, **CHILDREN}
 DESIGNS, PAYS, CASH, LET = ["c22", "rel"], ["a1", "a0.5", "a0", "tax"], ["ubi", "nit", "ubiF", "nitF"], "CFHZI"
 RNG = np.random.default_rng(6301)
@@ -34,7 +35,7 @@ def load(folder, n=500):
             print("incomplete, left out:", c, len(seeds), "seeds")
             continue
         P = [pieces[a]["rows"] for a in sorted(pieces)]
-        out[c] = {r: {k: np.array(sum((p[r][k] for p in P), []), float) for k in P[0][r]} for r in P[0]}
+        out[c] = {r: {k: np.array(sum((p[r][k] for p in P), []), float) * UNIT.get(k, 1) for k in P[0][r]} for r in P[0]}
     return out
 
 
@@ -97,7 +98,15 @@ def part_c(R):
         for q, t in fam.items():
             judge(t, q[3], none, ("better", "worse", "no material difference"))
         kids[y] = {"|".join(q): t for q, t in fam.items()}
-    return {"design minus cash": out, "children": kids}
+    # Amendment 1: the design at full backing against cash that is backed by half or not at all (its own Holm family per design)
+    uneven = {}
+    for d in DESIGNS:
+        fam = {(k, y, c): boot(R[d + ".a1.cco"][k] - R[f"{d}.{y}.{c}"][k]) for y in ("a0.5", "a0") for c in CASH for k in PRIMARY}
+        holm(list(fam.values()))
+        for (k, _, _), t in fam.items():
+            judge(t, k, R["none"], ("better", "worse", "no material difference"))
+        uneven[d] = {"|".join(q): t for q, t in fam.items()}
+    return {"design minus cash": out, "design at full backing minus cash at less": uneven, "children": kids}
 
 
 def part_p(R):
