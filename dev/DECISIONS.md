@@ -1403,3 +1403,7 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Why.** Neither event was used to build the model, so both are real tests.
 - **Where.** `dev/tools/history_check.js --row=release`, `dev/tools/child_credit_check.js`, `dev/reports/history-and-child-credit.md`.
 
+## The price rule's convergence condition, and the fee schedule as a policy setting (Dec 22, 2026)
+
+- **The condition.** Question: under the capacity price rule, for which response speeds does inflation settle at money growth? The report said any κ above zero. Chosen: state the full condition, 0 ≤ φ < 1 and 0 < κ < 2(1 + φ) (the roots of z² − (1 + φ − κ)z + φ lie inside the unit circle). Every value used is inside it, so no figure changes.
+- **The fee.** Question: on the example fee schedule, dollars kept per BU converted stop rising at a rate of 12.5; should the schedule change? Chosen: no. The author's answer (Dec 22): the fee is a policy decision for democratic choice, informed by research. MODEL_SPEC 6.6 now gives the turning point as a function of the settings. Alternative not taken: a lower progression that removes the turning point.
