@@ -31,7 +31,7 @@ Data, each file hashed in the output JSON:
 ## 2. The correction notes (item 1)
 
 Three dated notes, no figure changed (`dev/tools/no_figure_change.py`: the engine and every data file are identical; the 14 numbers that moved in the words are the notes' own dates, step labels and a file name):
-- the price-rule report, "In plain words" item 2: the one-for-one long-run pass-through is built into the capacity rule. Its state is a money-implied price level that prices close on, so with steady money growth, any response speed above zero and persistence below one, steady inflation equals money growth. It is an assumption shared with today's rule and supported by McCandless and Weber's cross-country evidence; it is not a result of the pilot.
+- the price-rule report, "In plain words" item 2: the one-for-one long-run pass-through is built into the capacity rule. Its state is a money-implied price level that prices close on, so with steady money growth, any response speed above zero and persistence below one, steady inflation equals money growth. It is an assumption shared with today's rule and supported by McCandless and Weber's cross-country evidence; it is not a result of the pilot. (Dec 22, 2026: the response speed must also be below 2(1 + φ); see section 3.)
 - the price-rule report, section 8: the proposed Hub sentence is withdrawn and a replacement is given that says "assumes".
 - the distribution report: "not because wealth is destroyed" is wrong for the holder of nominal savings; the model treats all wealth as dollars that do not reprice, which is an assumption.
 
@@ -42,7 +42,7 @@ Write φ = α + ρ (the share of last year's inflation carried forward by wages 
 π(t) = (1 + φ − κ) π(t−1) − φ π(t−2) + κ m.
 
 Three things follow without running anything:
-- Steady inflation is m for any κ > 0 and φ < 1. That is the built-in pass-through.
+- Steady inflation is m, and the path settles there, for 0 ≤ φ < 1 and 0 < κ < 2(1 + φ). That is the built-in pass-through. *Condition added (Dec 22, 2026): inflation settles at m only if κ is also below 2(1 + φ); above that the swings grow. Every κ in this report is at most 1, and 2(1 + φ) is at least 2 for φ ≥ 0, so every reading here meets it and no figure changes.*
 - In the steady state prices sit below the money by (1 − φ) m / κ. At the main values and the full-coverage design's money (m about 0.32) that is 0.156 in logs: a standing shortage of about 14% of demand, the order the price-rule study measured (on average over the run, 11.3% of demand beyond what output could stretch to).
 - When (1 + φ − κ)² < 4φ the path is a damped wave with yearly shrink factor √φ and period 2π / arccos((1 + φ − κ) / (2√φ)) years.
 
