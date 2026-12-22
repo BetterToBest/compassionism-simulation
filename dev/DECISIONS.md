@@ -1407,3 +1407,10 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 
 - **The condition.** Question: under the capacity price rule, for which response speeds does inflation settle at money growth? The report said any κ above zero. Chosen: state the full condition, 0 ≤ φ < 1 and 0 < κ < 2(1 + φ) (the roots of z² − (1 + φ − κ)z + φ lie inside the unit circle). Every value used is inside it, so no figure changes.
 - **The fee.** Question: on the example fee schedule, dollars kept per BU converted stop rising at a rate of 12.5; should the schedule change? Chosen: no. The author's answer (Dec 22): the fee is a policy decision for democratic choice, informed by research. MODEL_SPEC 6.6 now gives the turning point as a function of the settings. Alternative not taken: a lower progression that removes the turning point.
+
+## Conversion fee options on the release engine (Dec 22, 2026)
+- **Question.** The fee is a policy setting for each community to decide. How are the options compared fairly on the release engine?
+- **Choice.** Flat rates from 0 to 60%, rising and capped schedules, and schedules that raise the same revenue as the example (flat, steeper, capped at 25%, businesses only, people only). Four ways of paying at 20 years (backed share 1, 0.5 and 0; a contribution), two at 40. Every fee row lets the joining decision see the fee. The same-revenue rates come from a search that reads fee revenue only, on seeds 1-20.
+- **Alternatives.** Compare schedules without matching revenue (mixes how much is raised with how it is raised). Keep today's joining rule (a high fee could not put anyone off). Rerun the earlier levers study's whole list (it already covers the other levers).
+- **Why.** The earlier fee sweep ran on an older engine with nothing backed by new output, and its caps of 50 and 75% almost never applied.
+- **Where.** `runner/jobs/fee-options.js`, `runner/kaggle/fee-options/`; rules fixed before any result in research-update `prereg/2026-12-conversion-fee-options.md`. No engine change.
