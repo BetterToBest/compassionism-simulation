@@ -12,7 +12,7 @@
  * Arms: no safety net (Columbia's rate before taxes and transfers is the comparator; unemployment insurance stays in both arms, as in the engine) and
  * today's safety net (SNAP, EITC, refundable CTC; SNET.slope on, as in the s165 study; SNAP's work rule off: it was suspended nationwide in 2009-2010).
  * --row=release (Dec 22, 2026; research-update prereg/2026-12-history-and-child-credit.md): the same check on the release's no-programme main row, under the release's
- * settings, with two comparisons added on the official poverty line (8 and 9), read from the households each year. Comparisons 1 to 7 and their bands are unchanged.
+ * settings (its safety net replaced by each arm's: none; or SNAP with the work rule off, EITC and child credit), with two comparisons added on the official poverty line (8 and 9), read from the households each year. Comparisons 1 to 7 and their bands are unchanged.
  * Usage: node dev/tools/history_check.js [--row=release] [--seeds=500] [--engine=DIR] [--series=FILE] [--out=FILE]
  *   --engine: the directory whose harness.js runs (default this repository); it must have REC_SCRIPT (harness setRecScript).
  *   --out: default dev/runs/history/history-check.json (history-check-release.json with --row=release). Prints the comparison table with the verdicts. */
@@ -47,7 +47,7 @@ try {
   Object.keys(EPIS).forEach(k => {
     const e = EPIS[k], T = e.last - e.base + 1, P = Object.assign({}, H.FULL_INTEGRATION, {years: T, shock: true}), PR = H.tbPresets(P);
     const base = {sc: SC, so: H.REL_V52_STUDY, hh: H.REL_V53.hh, sg: true, g: H.ACCT_V53, em: true, fb: true, v54: H.REL_V54.v54};
-    const row = x => Object.assign({}, H.r2FreezePair(P, 'c22')[0], x), cfg = REL ? [row({}), row({sn: {slope: true}})] : [Object.assign({p: PR.baseline()}, base), Object.assign({p: PR.baseline()}, base, {sn: {slope: true}})], arms = ['noSN', 'SN'];
+    const row = x => Object.assign({}, H.r2FreezePair(P, 'c22')[0], x), cfg = REL ? [row({sn: null}), row({sn: {slope: true}})] : [Object.assign({p: PR.baseline()}, base), Object.assign({p: PR.baseline()}, base, {sn: {slope: true}})], arms = ['noSN', 'SN'];
     const o = REL ? H.r2MainStudy() : Object.assign({fin: 'tax', aT: 0, a: 0, X: 0}, H.REL_V52_STUDY, {sc: SC}), sc = script(e), R = {};
     sv0 = H.setRecScript(sc); R.shock = study(cfg, P, o);
     H.setRecScript([]); R.calm = study(cfg, P, o); H.setRecScript(sv0); sv0 = null;
