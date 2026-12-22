@@ -1,0 +1,950 @@
+{
+ "_meta": {
+  "what": "the history check: the release (round-2 main row) no-programme run at Reference, without and with today's safety net, through a scripted 2008-2012 recession and 2020-2021, each seed paired with the same run without a recession; figures are shock minus no shock, percentage points of adults below the cost-of-living basket",
+  "seeds": 500,
+  "command": "node dev/tools/history_check.js --row=release --out=/tmp/m/h2.json",
+  "series": "sources/history/history_series.json",
+  "engine": "/home/user/compassionism-simulation",
+  "manifest": {
+   "commit": "6782c2e74df687a10082637691657321ba7f52fc",
+   "dirty": false,
+   "node": "v22.24.0",
+   "harnessSha256": "8f7bfc239a5f76c36b5af0d37b9582d73cabae3a0091b70c099818aec7a99345",
+   "engineBlockSha256": "fe16603a954fb4d1ca5ae049d5ba21ad27a53ab5daf34c83e969fa6e59f06bed",
+   "indexSha256": "d8b42e1a37cee393dea2bd7cde258ef7ee63f53e32f2ac2b11dadd7f003b77a8",
+   "engineSha256": "68d3727690b75fab814d48ed8a4996e69f8c2d8f3fad2644f591db915bf3c02b"
+  },
+  "rule": "income multiplier = real median household income / base year; recession flag where below 1",
+  "seconds": 414
+ },
+ "episodes": {
+  "rec": {
+   "years": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "script": [
+    {
+     "active": false,
+     "incomeMultiplier": 1
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9659136479080337
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9596310653655928
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9371741745755915
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9232722898008288
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9232722898008288
+    }
+   ],
+   "model": {
+    "noSN": {
+     "basket": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.982,
+       "p5": -0.2,
+       "p95": 2
+      },
+      {
+       "mean": 1.941,
+       "p5": 0.6,
+       "p95": 3.6
+      },
+      {
+       "mean": 3.083,
+       "p5": 1.6,
+       "p95": 4.8
+      },
+      {
+       "mean": 3.861,
+       "p5": 2,
+       "p95": 5.8
+      },
+      {
+       "mean": 4.091,
+       "p5": 2.2,
+       "p95": 6.2
+      }
+     ],
+     "wealth": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.08,
+       "p5": 0,
+       "p95": 0.4
+      },
+      {
+       "mean": 0.152,
+       "p5": 0,
+       "p95": 0.6
+      },
+      {
+       "mean": 0.332,
+       "p5": 0,
+       "p95": 1
+      },
+      {
+       "mean": 0.527,
+       "p5": 0,
+       "p95": 1.2
+      },
+      {
+       "mean": 0.735,
+       "p5": 0,
+       "p95": 1.6
+      }
+     ],
+     "basketLevelCalm": [
+      39.93,
+      39.75,
+      39.33,
+      38.8,
+      38.27,
+      37.99
+     ],
+     "official": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.419,
+       "p5": 0,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.971,
+       "p5": 0.144,
+       "p95": 2.035
+      },
+      {
+       "mean": 1.418,
+       "p5": 0.294,
+       "p95": 2.762
+      },
+      {
+       "mean": 1.52,
+       "p5": 0.435,
+       "p95": 2.886
+      },
+      {
+       "mean": 1.65,
+       "p5": 0.437,
+       "p95": 3.07
+      }
+     ],
+     "withBenefits": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.419,
+       "p5": 0,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.971,
+       "p5": 0.144,
+       "p95": 2.035
+      },
+      {
+       "mean": 1.418,
+       "p5": 0.294,
+       "p95": 2.762
+      },
+      {
+       "mean": 1.52,
+       "p5": 0.435,
+       "p95": 2.886
+      },
+      {
+       "mean": 1.65,
+       "p5": 0.437,
+       "p95": 3.07
+      }
+     ],
+     "officialLevelCalm": [
+      9.96,
+      10.02,
+      9.82,
+      9.66,
+      9.61,
+      9.49
+     ]
+    },
+    "SN": {
+     "basket": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.988,
+       "p5": -0.2,
+       "p95": 2
+      },
+      {
+       "mean": 1.947,
+       "p5": 0.6,
+       "p95": 3.4
+      },
+      {
+       "mean": 3.071,
+       "p5": 1.6,
+       "p95": 4.8
+      },
+      {
+       "mean": 3.85,
+       "p5": 2,
+       "p95": 6
+      },
+      {
+       "mean": 4.078,
+       "p5": 2.2,
+       "p95": 6.2
+      }
+     ],
+     "wealth": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.079,
+       "p5": 0,
+       "p95": 0.4
+      },
+      {
+       "mean": 0.156,
+       "p5": 0,
+       "p95": 0.6
+      },
+      {
+       "mean": 0.339,
+       "p5": 0,
+       "p95": 1
+      },
+      {
+       "mean": 0.54,
+       "p5": 0,
+       "p95": 1.2
+      },
+      {
+       "mean": 0.728,
+       "p5": 0,
+       "p95": 1.6
+      }
+     ],
+     "basketLevelCalm": [
+      39.91,
+      39.65,
+      39.3,
+      38.76,
+      38.24,
+      37.95
+     ],
+     "official": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.427,
+       "p5": -0.289,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.955,
+       "p5": 0,
+       "p95": 2.19
+      },
+      {
+       "mean": 1.534,
+       "p5": 0.293,
+       "p95": 3.022
+      },
+      {
+       "mean": 1.662,
+       "p5": 0.426,
+       "p95": 3.235
+      },
+      {
+       "mean": 1.715,
+       "p5": 0.428,
+       "p95": 3.24
+      }
+     ],
+     "withBenefits": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.338,
+       "p5": 0,
+       "p95": 1.02
+      },
+      {
+       "mean": 0.825,
+       "p5": 0,
+       "p95": 1.903
+      },
+      {
+       "mean": 1.13,
+       "p5": 0.288,
+       "p95": 2.319
+      },
+      {
+       "mean": 1.155,
+       "p5": 0.287,
+       "p95": 2.336
+      },
+      {
+       "mean": 1.132,
+       "p5": 0.29,
+       "p95": 2.336
+      }
+     ],
+     "officialLevelCalm": [
+      11.91,
+      11.26,
+      11.26,
+      10.97,
+      10.89,
+      10.83
+     ]
+    }
+   },
+   "data": {
+    "2007": {
+     "official": 0,
+     "spmColumbia": 0,
+     "beforeTransfers": 0,
+     "spmCensus": null,
+     "unemployment": 4.6,
+     "incomeMultiplier": 1
+    },
+    "2008": {
+     "official": 0.7,
+     "spmColumbia": 0.34,
+     "beforeTransfers": 1.3,
+     "spmCensus": null,
+     "unemployment": 5.8,
+     "incomeMultiplier": 0.966
+    },
+    "2009": {
+     "official": 1.8,
+     "spmColumbia": 0.73,
+     "beforeTransfers": 5.03,
+     "spmCensus": null,
+     "unemployment": 9.3,
+     "incomeMultiplier": 0.96
+    },
+    "2010": {
+     "official": 2.6,
+     "spmColumbia": 1.52,
+     "beforeTransfers": 5.67,
+     "spmCensus": null,
+     "unemployment": 9.6,
+     "incomeMultiplier": 0.937
+    },
+    "2011": {
+     "official": 2.5,
+     "spmColumbia": 1.64,
+     "beforeTransfers": 5.67,
+     "spmCensus": null,
+     "unemployment": 8.9,
+     "incomeMultiplier": 0.923
+    },
+    "2012": {
+     "official": 2.5,
+     "spmColumbia": 1.56,
+     "beforeTransfers": 5.77,
+     "spmCensus": null,
+     "unemployment": 8.1,
+     "incomeMultiplier": 0.923
+    }
+   }
+  },
+  "c20": {
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "script": [
+    {
+     "active": false,
+     "incomeMultiplier": 1
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9797233942803563
+    },
+    {
+     "active": true,
+     "incomeMultiplier": 0.9759728082512893
+    }
+   ],
+   "model": {
+    "noSN": {
+     "basket": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.982,
+       "p5": -0.2,
+       "p95": 2
+      },
+      {
+       "mean": 1.941,
+       "p5": 0.6,
+       "p95": 3.6
+      }
+     ],
+     "wealth": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.08,
+       "p5": 0,
+       "p95": 0.4
+      },
+      {
+       "mean": 0.152,
+       "p5": 0,
+       "p95": 0.6
+      }
+     ],
+     "basketLevelCalm": [
+      39.93,
+      39.75,
+      39.33
+     ],
+     "official": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.419,
+       "p5": 0,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.971,
+       "p5": 0.144,
+       "p95": 2.035
+      }
+     ],
+     "withBenefits": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.419,
+       "p5": 0,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.971,
+       "p5": 0.144,
+       "p95": 2.035
+      }
+     ],
+     "officialLevelCalm": [
+      9.96,
+      10.02,
+      9.82
+     ]
+    },
+    "SN": {
+     "basket": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.988,
+       "p5": -0.2,
+       "p95": 2
+      },
+      {
+       "mean": 1.947,
+       "p5": 0.6,
+       "p95": 3.4
+      }
+     ],
+     "wealth": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.079,
+       "p5": 0,
+       "p95": 0.4
+      },
+      {
+       "mean": 0.156,
+       "p5": 0,
+       "p95": 0.6
+      }
+     ],
+     "basketLevelCalm": [
+      39.91,
+      39.65,
+      39.3
+     ],
+     "official": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.427,
+       "p5": -0.289,
+       "p95": 1.318
+      },
+      {
+       "mean": 0.955,
+       "p5": 0,
+       "p95": 2.19
+      }
+     ],
+     "withBenefits": [
+      {
+       "mean": 0,
+       "p5": 0,
+       "p95": 0
+      },
+      {
+       "mean": 0.338,
+       "p5": 0,
+       "p95": 1.02
+      },
+      {
+       "mean": 0.825,
+       "p5": 0,
+       "p95": 1.903
+      }
+     ],
+     "officialLevelCalm": [
+      11.91,
+      11.26,
+      11.26
+     ]
+    }
+   },
+   "data": {
+    "2019": {
+     "official": 0,
+     "spmColumbia": null,
+     "beforeTransfers": null,
+     "spmCensus": 0,
+     "unemployment": 3.7,
+     "incomeMultiplier": 1
+    },
+    "2020": {
+     "official": 1,
+     "spmColumbia": null,
+     "beforeTransfers": null,
+     "spmCensus": -2.6,
+     "unemployment": 8.1,
+     "incomeMultiplier": 0.98
+    },
+    "2021": {
+     "official": 1.1,
+     "spmColumbia": null,
+     "beforeTransfers": null,
+     "spmCensus": -4,
+     "unemployment": 5.3,
+     "incomeMultiplier": 0.976
+    }
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "n": 1,
+   "what": "Direction, recession: basket poverty with the safety net higher in 2009 and 2010 than in 2007",
+   "model": [
+    1.95,
+    3.07
+   ],
+   "data": [
+    1.8,
+    2.6
+   ],
+   "verdict": "matches"
+  },
+  {
+   "n": 2,
+   "what": "Size, recession: the rise at the model's peak between half and double the official rise at its 2010 peak (1.3 to 5.2 points)",
+   "model": 4.08,
+   "modelYear": 2012,
+   "data": 2.6,
+   "verdict": "matches"
+  },
+  {
+   "n": 3,
+   "what": "Timing: the model's peak within one year of 2010",
+   "model": 2012,
+   "data": 2010,
+   "verdict": "does not match"
+  },
+  {
+   "n": 4,
+   "what": "Recovery, two years after the peak: share of the rise gone (reported, no verdict)",
+   "model": null,
+   "modelNote": "the model's peak is less than two years before the end of the window (2012)",
+   "data": 3.85,
+   "verdict": "reported"
+  },
+  {
+   "n": 5,
+   "what": "How much the safety net absorbs, 2007 to 2012: (rise without - rise with) / rise without, %; band: within 20 points of the data",
+   "model": 0.32,
+   "modelRises": [
+    4.09,
+    4.08
+   ],
+   "data": 72.96,
+   "dataRises": [
+    5.77,
+    1.56
+   ],
+   "verdict": "same direction, different size",
+   "note": "the model's transfers are SNAP, EITC and the refundable CTC (unemployment insurance is in both arms); Columbia's \"before transfers\" also removes unemployment insurance, Social Security, housing aid and the tax system"
+  },
+  {
+   "n": 6,
+   "what": "2020, official-style measure (as amended before any run: basket poverty without SNAP and tax credits, which the official measure leaves out): higher in 2020 than in 2019",
+   "model": 0.98,
+   "data": 1,
+   "verdict": "matches"
+  },
+  {
+   "n": 7,
+   "what": "2020, supplemental measure (reported, no verdict: the data fell because of payments the engine does not have)",
+   "model": 0.99,
+   "data": -2.6,
+   "verdict": "reported"
+  },
+  {
+   "n": 8,
+   "what": "Size, recession, on the official poverty line and money income: the rise at the model's peak between half and double the official rise (1.3 to 5.2 points)",
+   "model": 1.72,
+   "modelYear": 2012,
+   "data": 2.6,
+   "verdict": "matches"
+  },
+  {
+   "n": 9,
+   "what": "How much the safety net absorbs on the official poverty line, 2007 to 2012, % (within 20 points of the data)",
+   "model": 31.39,
+   "modelRises": [
+    1.65,
+    1.13
+   ],
+   "data": 72.96,
+   "dataRises": [
+    5.77,
+    1.56
+   ],
+   "verdict": "same direction, different size"
+  }
+ ],
+ "_settings": {
+  "version": "5.9.23",
+  "engineSwitches": {
+   "AUTOMATION_SAMPLER_LEGACY": false,
+   "BU_ALLOCATIONS_PER_YEAR": 1,
+   "BU_SCOPE": "core",
+   "CCO_RELIEF_FLAT": false,
+   "CONVERSION_MODEL": "engine",
+   "D33_NOTE": "  (d33: the PTF/PTH inflation damping acts only on exogenous inflation, which is 0 here, so the damping-off rows equal the rows shown; checked by `unit`.)",
+   "DR_PL": 1,
+   "EDC_MEASURE": false,
+   "FBS_BU_ONCE": false,
+   "GATE_CURRENT": false,
+   "N7_BLEI": true,
+   "PAGE_ENGINE_BEGIN": "/* ==== RELEASE ENGINE: ported verbatim from harness.js by dev/tools/port_engine.py (plan step 10). Do not edit here. ==== */",
+   "PE_GIVEN": 0,
+   "PRICE_RULE": "qt",
+   "PTF_ACCESS": "members",
+   "PTF_MODE": "shipped",
+   "PTH_APPR_CONSERVE": false,
+   "RELIEF_PRICE_LEGACY": false,
+   "RISK_MEASURE": false,
+   "SPEND_FROZEN": 0.877,
+   "SPEND_SOURCED": 0.593,
+   "SURPLUS_CONSUMPTION_BASE": "cash",
+   "SURPLUS_CONSUMPTION_SHARE": 0.9,
+   "SURP_CUT_MARKUP": false,
+   "TB_ENDOW_THRESH": 25000,
+   "TB_GROC_PILOT": 0.005,
+   "TB_NIT_T": 0.5,
+   "THETA_GATE": "density"
+  },
+  "accounting": {
+   "SURPLUS_CONSUMPTION_SHARE": 0.9,
+   "SURPLUS_CONSUMPTION_BASE": "cash",
+   "THETA_GATE": "density",
+   "PTH_MODE": "housing",
+   "DISC_BASE": "pretax"
+  },
+  "testbedProfile": {
+   "FBS_BU_ONCE": false,
+   "PTH_APPR_CONSERVE": false,
+   "N7_BLEI": true,
+   "SURP_CUT_MARKUP": false
+  },
+  "tbRun": {
+   "wIdx": 1,
+   "labor": {
+    "rho": 0.16,
+    "rhoBU": 0.16,
+    "rhoR": 0,
+    "eps": 0.33,
+    "delta": 0
+   }
+  },
+  "laborDefaults": {
+   "rho": 0.16,
+   "rhoBU": 0.16,
+   "rhoR": 0,
+   "eps": 0.33,
+   "delta": 0
+  },
+  "fw": {
+   "bizRate": 3,
+   "bizCap": 1,
+   "directedShare": 1,
+   "octaveCapBase": 1000
+  },
+  "pathwayOff": {
+   "relief": false,
+   "conversion": false,
+   "octave": false,
+   "octaveWage": false,
+   "bleiWage": false,
+   "pthCost": false,
+   "pthEquity": false
+  },
+  "pmDefaults": {
+   "a": 0,
+   "lamG": 1,
+   "theta": {
+    "food": 0,
+    "housing": 0.6,
+    "medical": 0.5
+   },
+   "ptfCap": 0,
+   "pthUnmatched": true,
+   "floorUnmatched": false,
+   "aw": 1,
+   "awLevel": false,
+   "wIdx": 0,
+   "pgOnE": true,
+   "noDamp": false,
+   "essMatched": false,
+   "lines": "deflate",
+   "supply": "capacity",
+   "gS": 0
+  },
+  "spend": {
+   "SPEND_SOURCED": 0.593,
+   "SPEND_FROZEN": 0.877
+  },
+  "cfgScalars": {
+   "POVERTY_LINE": 25000,
+   "BLEI_CRISIS_MAX": 7,
+   "BLEI_PRECARIOUS_MAX": 30,
+   "BLEI_THRESHOLD_MAX": 120,
+   "BLEI_STABLE_MAX": 365,
+   "BLEI_SECURE_MAX": 730,
+   "BASE_DAILY_COST": 68.33,
+   "CCO_PTH_DAILY_COST": 31.67,
+   "WEALTH_INIT_MU": 10.5,
+   "WEALTH_INIT_SIGMA": 1.2,
+   "SZH_ALL_RESIDENTS": 0.06,
+   "SZH_PTF_BONUS": 0.05,
+   "SZH_THETA_THRESHOLD": 0.55,
+   "SZH_THETA_MAX_COH": 0.9,
+   "SZH_THETA_MAX": 0.25,
+   "EDC_BASELINE_LO": 0.62,
+   "EDC_BASELINE_HI": 0.72,
+   "EDC_PTH_CAP": 0.1,
+   "PROG_PIVOT": 3,
+   "PROG_RATE": 0.04,
+   "PROG_TAX_MAX": 0.75,
+   "SIM_COST_SCALE": 1500,
+   "WAGE_MEDIAN_SIU": 35,
+   "WEALTH_FLOOR": -10000,
+   "WAGE_BASE_GROWTH": 0.01,
+   "WAGE_BLEI_BONUS": 0.008,
+   "WAGE_OCTAVE_BONUS": 0.003,
+   "AI_DISPLACEMENT_YEAR_1": 5,
+   "AI_DISPLACEMENT_YEAR_2": 15,
+   "AI_DISPLACEMENT_RATE_1": 0.012,
+   "AI_DISPLACEMENT_RATE_2": 0.022,
+   "CCO_MIN_PARTICIPATION": 0.55,
+   "PTF_OPTIMAL_SHARE": 0.18,
+   "PTF_DISTORTION": 0.3,
+   "PHI_RATIO": 1.618,
+   "PHI_QUALITY_THRESH": 0.7,
+   "FBS_LAMBDA_LO": 0.0001654,
+   "FBS_LAMBDA_HI": 0.0013233,
+   "FBS_EDC_RESIDUAL_BASE": 0.12,
+   "FBS_EDC_RESIDUAL_PTH": 0.025,
+   "FBS_CIP_LAMBDA_BOOST": 0.2,
+   "BASELINE_CPI_RATE": 0.03,
+   "PTH_EQUITY_CONTRIB_SHARE": 0.25,
+   "PTH_LIQUID_SHARE_YEAR1": 0.15,
+   "PTH_LIQUID_SHARE_YEAR5PLUS": 0.85,
+   "PTH_LIQUID_SHARE_MATURE_YR": 5,
+   "PTF_BASS_Q": 0.05,
+   "WAGE_TO_USD": 100.52,
+   "LIVING_WAGE_ANNUAL": 49370,
+   "SS_ANCHOR_SSI_ANNUAL": 11928,
+   "SS_ANCHOR_SSDI_ANNUAL": 19560,
+   "SS_ANCHOR_RETIRE_ANNUAL": 24852,
+   "FED_POVERTY_LINE_1P": 15960,
+   "FED_POVERTY_LINE_YEAR": 2026,
+   "EP_Y0_RATE": 0.0022,
+   "EP_SMI_SHARE": 0.25,
+   "EP_VOL_SHARE": 0.02,
+   "EP_WZ_EFFECT": 0.5,
+   "CCO_RELIEF_AT_REF": 0.2,
+   "CCO_RELIEF_REF_BU": 1200,
+   "CCO_RELIEF_CAP": 0.5,
+   "STAB_HUB_MULT": 1.2,
+   "STAB_HUB_THRESH": 0.02,
+   "STAB_NEUTRAL_MULT": 1.35,
+   "STAB_NEUTRAL_K": 2.8,
+   "STAB_MULT_MAX": 4,
+   "STAB_EMERG_TAKEUP": 0.5,
+   "COLA_HUB_THRESH": 0.05,
+   "STAB_STUDY_SEEDS": 30,
+   "AUTO_HIGH_SHARE": 0.63,
+   "AUTO_HIGH_A": 6,
+   "AUTO_LOW_B": 6,
+   "FBS_HALF_SAT_LO": 523.801995435612,
+   "FBS_HALF_SAT_HI": 4190.732651511156,
+   "POVERTY_THRESHOLD_ONE": 16749,
+   "POVERTY_THRESHOLD_SENIOR": 15440,
+   "SCF_WAGE_WEALTH_RHO": 0.3585,
+   "SCF_WAGE_SIGMA": 0.8617,
+   "SCF_WAGE_MEDIAN": 54698,
+   "FO_RISK_WAGE_RHO": -0.5313,
+   "KENYA_ABSORB_PEAK": 0.16,
+   "KENYA_ABSORB_ROLLOUT": 0.12,
+   "US_UNDERUSE": 0.08,
+   "US_UNDERUSE_LOW": 0.069,
+   "MULT_NORMAL": 0.6,
+   "HOUSING_CAPTURE": 0.5,
+   "HOUSING_CAPTURE_HIGH": 1.41,
+   "REVIEW_AUDIT": 0.5,
+   "FED_STD_DED": 15750,
+   "SS_RETIRE_ANNUAL": 24180,
+   "RETIRE_AGE": 67,
+   "ENTRY_AGE": 25,
+   "CE_SPEND_ELAST": 0.5573,
+   "HH_CARE_AGE": 13,
+   "HH_ADULT_AGE": 18,
+   "HH_WEALTH_MONTHS": 6,
+   "EMPL_P": 0.0851,
+   "EMPL_P_REC": 0.1423,
+   "EMPL_PERM": 0.413,
+   "EMPL_PERM_REC": 0.621,
+   "EMPL_UI_RECIP": 0.273,
+   "EMPL_UI_RECIP_REC": 0.356,
+   "EMPL_UI_REPL": 0.322,
+   "EMPL_UI_WEEKS": 26,
+   "EMPL_W": 15.2,
+   "EMPL_W_REC": 24.5,
+   "PTHB_PR": 18.23,
+   "PTHB_LAND": 0.377,
+   "PTHB_UPK": 0.0231,
+   "PTHB_TAX": 0.0065,
+   "PTHB_G": 0.0172,
+   "PTHB_RREAL": 0.018,
+   "PTHB_EXIT_OWN": 0.019,
+   "PTFS_EPS_FOOD": 2.64,
+   "PTFS_EPS_FOOD_LOW": 1.65,
+   "PTFS_EPS_UTIL": 1.8,
+   "PTFS_LOW_DENS": 0.4,
+   "PTFS_UTIL": 0.12786810799982906,
+   "PO_JOBS": 0.02422891193678656,
+   "LEND_HAZ_MATURE": 0.044,
+   "LEND_ELEC": 0.5535089248182741,
+   "DIS_AID": 3092,
+   "DIS_APPR": 0.506,
+   "HL_HOSP": 1634.7,
+   "HL_AGE_NONE": 9154,
+   "HL_LEVEL": 1.2349561053471667,
+   "HL_DEBT_LINE": 250
+  },
+  "cfgSha256": "17f54132d18159b0495795c2517b67dd2a5ab281d4c0435517eeb3b06430bd0a",
+  "node": "v22.24.0",
+  "weights": {
+   "adults": 500,
+   "sum": 500.00000000000006,
+   "ess": 472.6076431624578,
+   "maxWeight": 3.4678956122112803,
+   "maxSharePct": 0.693579122442256,
+   "tailAdults": 18,
+   "tailBelowTenth": 13,
+   "tailAboveTwo": 4,
+   "tailWeightSharePct": 2.5748425999999993,
+   "others": 482,
+   "othersMin": 0.9936023037974683,
+   "othersMax": 1.1337340909090907
+  }
+ }
+}

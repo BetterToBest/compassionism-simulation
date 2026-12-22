@@ -1,0 +1,125 @@
+{
+ "_meta": {
+  "what": "the 2021 child tax credit test on the release no-programme run, Reference, second year; percent of children",
+  "seeds": 500,
+  "manifest": {
+   "commit": "c7e7920b14b5fa5e9963720584e08143e4d82ddb",
+   "dirty": false,
+   "node": "v22.24.0",
+   "harnessSha256": "8f7bfc239a5f76c36b5af0d37b9582d73cabae3a0091b70c099818aec7a99345",
+   "engineBlockSha256": "fe16603a954fb4d1ca5ae049d5ba21ad27a53ab5daf34c83e969fa6e59f06bed",
+   "indexSha256": "d8b42e1a37cee393dea2bd7cde258ef7ee63f53e32f2ac2b11dadd7f003b77a8",
+   "engineSha256": "68d3727690b75fab814d48ed8a4996e69f8c2d8f3fad2644f591db915bf3c02b"
+  },
+  "command": "node dev/tools/child_credit_check.js --seeds=500"
+ },
+ "data": {
+  "rate2021": 5.1,
+  "liftedByExpansionMillions": 2.1,
+  "liftedByCreditMillions": 2.9,
+  "creditPoints": 4,
+  "fall": 2.896551724137931,
+  "share": 36.22250970245796
+ },
+ "readings": {
+  "main": {
+   "creditPerAdult": [
+    126.185,
+    754.368
+   ],
+   "employment": [
+    82.562,
+    82.562
+   ],
+   "hours": [
+    -0.015,
+    -0.019
+   ],
+   "money": {
+    "today": 12.957,
+    "with2021": 13.991,
+    "change": 1.034,
+    "lo": 0.92,
+    "hi": 1.149,
+    "sharePct": -7.984
+   },
+   "official": {
+    "today": 5.706,
+    "with2021": 4.278,
+    "change": -1.429,
+    "lo": -1.55,
+    "hi": -1.307,
+    "sharePct": 25.038
+   },
+   "higher": {
+    "today": 8.139,
+    "with2021": 6.054,
+    "change": -2.085,
+    "lo": -2.232,
+    "hi": -1.938,
+    "sharePct": 25.614
+   }
+  },
+  "asClaimed": {
+   "creditPerAdult": [
+    101.743,
+    609.979
+   ],
+   "employment": [
+    82.562,
+    82.562
+   ],
+   "hours": [
+    -0.014,
+    -0.017
+   ],
+   "money": {
+    "today": 12.796,
+    "with2021": 13.621,
+    "change": 0.825,
+    "lo": 0.721,
+    "hi": 0.928,
+    "sharePct": -6.445
+   },
+   "official": {
+    "today": 6.269,
+    "with2021": 5.092,
+    "change": -1.177,
+    "lo": -1.288,
+    "hi": -1.066,
+    "sharePct": 18.774
+   },
+   "higher": {
+    "today": 8.868,
+    "with2021": 7.175,
+    "change": -1.693,
+    "lo": -1.827,
+    "hi": -1.56,
+    "sharePct": 19.094
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "n": 1,
+   "what": "The 2021 credit lowers child poverty",
+   "model": -1.429,
+   "data": -2.897,
+   "verdict": "matches"
+  },
+  {
+   "n": 2,
+   "what": "Size in points, between half and double",
+   "model": 1.429,
+   "data": 2.897,
+   "verdict": "same direction, different size"
+  },
+  {
+   "n": 3,
+   "what": "Size as a share of the rate without the expansion, %, between half and double",
+   "model": 25.038,
+   "data": 36.223,
+   "verdict": "matches"
+  }
+ ]
+}
