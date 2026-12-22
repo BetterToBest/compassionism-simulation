@@ -98,7 +98,15 @@ def part_c(R):
         for q, t in fam.items():
             judge(t, q[3], none, ("better", "worse", "no material difference"))
         kids[y] = {"|".join(q): t for q, t in fam.items()}
-    return {"design minus cash": out, "children": kids}
+    # Amendment 1: the design at full backing against cash that is backed by half or not at all (its own Holm family per design)
+    uneven = {}
+    for d in DESIGNS:
+        fam = {(k, y, c): boot(R[d + ".a1.cco"][k] - R[f"{d}.{y}.{c}"][k]) for y in ("a0.5", "a0") for c in CASH for k in PRIMARY}
+        holm(list(fam.values()))
+        for (k, _, _), t in fam.items():
+            judge(t, k, R["none"], ("better", "worse", "no material difference"))
+        uneven[d] = {"|".join(q): t for q, t in fam.items()}
+    return {"design minus cash": out, "design at full backing minus cash at less": uneven, "children": kids}
 
 
 def part_p(R):
