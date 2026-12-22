@@ -1,14 +1,15 @@
-"""manage.py RUNNER_COMMIT [--dry] [--collect DIR]: the equal-cost and parts study as private Kaggle notebooks, two at a time.
+"""manage.py RUNNER_COMMIT [--dry] [--max=N] [--collect DIR]: the equal-cost and parts study as private Kaggle notebooks, two at a time.
 
 Kaggle holds the state: twelve slices (part x environment x horizon), each a notebook named cparts-<part>-<env>-<years>-<first seed>[-r<n>],
 whose output holds one file per 50 seeds. Each call reads every slice, reports the pieces done, and starts the next unfinished slices while
-fewer than two notebooks run. A slice that ends with no new piece twice stops the study (exit 3). --collect downloads every output.
+fewer than two notebooks run (--max=1 leaves a slot to another study). A slice that ends with no new piece twice stops the study (exit 3). --collect downloads every output.
 The Kaggle credential is added by the session's proxy (no key in this file)."""
 import json, os, re, sys, time, urllib.error, urllib.request
 
 API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3", 2, 4
 SLICES = [(p, e, y) for y in ("20", "40") for e in ("ref", "adv", "str") for p in ("C", "P")]
 RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
+MAX_RUNNING = min([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")])
 COLLECT = sys.argv[sys.argv.index("--collect") + 1] if "--collect" in sys.argv else None
 assert re.fullmatch(r"[0-9a-f]{40}", RUNNER)
 
