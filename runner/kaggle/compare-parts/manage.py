@@ -2,9 +2,10 @@
 
 Kaggle holds the state: twelve slices (part x environment x horizon), each a notebook named cparts-<part>-<env>-<years>-<first seed>[-r<n>],
 whose output holds one file per 50 seeds. Each call reads every slice, reports the pieces done, and starts the next unfinished slices while
-fewer than two notebooks run (--max=1 leaves a slot to another study). A slice that ends with no new piece twice stops the study (exit 3). --collect downloads every output.
+fewer than two notebooks run (--max=1 leaves a slot to another study). A slice that ends with no new piece twice stops the study (exit 3). --collect downloads every output
+and, on later calls, asks Kaggle nothing about a slice whose ten files are already in DIR (its output calls are rate-limited).
 The Kaggle credential is added by the session's proxy (no key in this file)."""
-import json, os, re, sys, time, urllib.error, urllib.request
+import glob, json, os, re, sys, time, urllib.error, urllib.request
 
 API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3", 2, 4
 SLICES = [(p, e, y) for y in ("20", "40") for e in ("ref", "adv", "str") for p in ("C", "P")]
@@ -21,7 +22,7 @@ def call(path, body=None):
             return json.loads(urllib.request.urlopen(req, timeout=60).read())
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and i < 4 and body is None:
-                time.sleep(20 * (i + 1))
+                time.sleep(max(20 * (i + 1), int(e.headers.get("Retry-After") or 0) + 5))
                 continue
             raise
 
@@ -57,6 +58,10 @@ def push(p, e, y, first, slug):
 
 running, todo, halt, done_all = 0, [], [], 0
 for p, e, y in SLICES:
+    if COLLECT and len({os.path.basename(f) for f in glob.glob(os.path.join(COLLECT, f"cparts-{p.lower()}-{e}-{y}-*", f"{p}-{e}-{y}-*.json.gz"))}) == 10:
+        done_all += 10
+        print(f"{p} {e} {y}: 10/10 pieces, collected")
+        continue
     done, busy, first, empty = set(), False, 1, 0
     while True:   # follow the slice's notebooks in the order they were started: each begins at the first missing seed
         slug, st, r = "", None, 0
@@ -74,7 +79,9 @@ for p, e, y in SLICES:
                 d = os.path.join(COLLECT, slug)
                 os.makedirs(d, exist_ok=True)
                 for f in files:
-                    open(os.path.join(d, os.path.basename(f["fileName"])), "wb").write(urllib.request.urlopen(f["url"], timeout=300).read())
+                    name = os.path.join(d, os.path.basename(f["fileName"]))
+                    open(name + ".tmp", "wb").write(urllib.request.urlopen(f["url"], timeout=300).read())
+                    os.replace(name + ".tmp", name)
             if got:
                 done |= got
                 break
