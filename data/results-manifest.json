@@ -39,6 +39,14 @@
      "note": "one tarball per recovered folder (not the bundles) with SHA256SUMS-osf-*.txt; each upload checked against OSF's own SHA-256"
     }
    ]
+  },
+  "25543790": {
+   "doi": "10.5281/zenodo.25543790",
+   "url": "https://doi.org/10.5281/zenodo.25543790",
+   "host": "zenodo",
+   "status": "draft, not yet published",
+   "title": "Compassionism Simulation: audit reruns and checks",
+   "related": "10.5281/zenodo.24636474 (results record, version 2, full at 100 files)"
   }
  },
  "folders": {
@@ -7562,6 +7570,299 @@
    "run_date": null,
    "status": "own SHA256SUMS verified",
    "record": "24636474"
+  },
+  "s103-f116-125-adv-20-104691f": {
+   "folder": "s103-f116-125-adv-20-104691f",
+   "archive": "s103-f116-125-adv-20-104691f.tar.gz",
+   "archive_sha256": "df242f8c9bab86f0cb4e57f81f8702483f0571f36477838b416afdcdef3e7164",
+   "archive_bytes": 672794,
+   "files": {
+    "r2-f-adv-20-104691f.points116-125.esp.jsonl": "fa1170028eeae1dcaeaca76112628aa631d04e99e4197e57da39f939b6a5685a",
+    "r2-f-adv-20-104691f.points116-125.json": "e3270c8d2ff9964771f16cbb0a1927c694577ca33b7089e112dfbb0f5025d39a",
+    "run.txt": "5bcc175fb32b1c1750f91620fe2ac5c407fc50c4d2970c70fdfd9f3916d3cefc"
+   },
+   "sums_sha256": "2c28b4944ab68cf7fc3e3e0d398058bac969d23feff320d21dd253f8c2c20aa1",
+   "run_txt_sha256": "5bcc175fb32b1c1750f91620fe2ac5c407fc50c4d2970c70fdfd9f3916d3cefc",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-f116-125-adv-40-104691f": {
+   "folder": "s103-f116-125-adv-40-104691f",
+   "archive": "s103-f116-125-adv-40-104691f.tar.gz",
+   "archive_sha256": "aeb63cd89fb6a806194d22e3785d3fa3e5d2e5d505ba8cb6e2e321e6bf4a467e",
+   "archive_bytes": 1295776,
+   "files": {
+    "r2-f-adv-40-104691f.points116-125.esp.jsonl": "4d013db3e5bb42678f9135cf7d46d0cd719c1b8ec55185e0e71d045a206d03dc",
+    "r2-f-adv-40-104691f.points116-125.json": "a5e0daa94f313e0824918e8b572c3c267c6a5e1dd0b6636d5ba9ed43ee0682ba",
+    "run.txt": "495dabf48519444d56b7ac86cedb136520d35a8b6643ff4eb5980a655dda183f"
+   },
+   "sums_sha256": "86871cb8f5a3c9449adc1458c25bb5562b648dd67f5746287e1308d76badda5c",
+   "run_txt_sha256": "495dabf48519444d56b7ac86cedb136520d35a8b6643ff4eb5980a655dda183f",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-f116-125-ref-20-104691f": {
+   "folder": "s103-f116-125-ref-20-104691f",
+   "archive": "s103-f116-125-ref-20-104691f.tar.gz",
+   "archive_sha256": "85a2a34ba20be1195636963272be1b9d04f54803fa621579e0e6e79f9b5e30bc",
+   "archive_bytes": 654456,
+   "files": {
+    "r2-f-ref-20-104691f.points116-125.esp.jsonl": "52ff8de5a3abcc5078973b512cae19555e217d0a951637381f92984dc6c30331",
+    "r2-f-ref-20-104691f.points116-125.json": "c90b638d5ae00e863b2ea24f8533636b6e5532e9d1240702b9362a1fd3ce5912",
+    "run.txt": "7f008971420bf88de43eb3042478ae10c9185efb40ce3dc058cfc20f7734f73b"
+   },
+   "sums_sha256": "8bba7729a44d3e17c216acea329167e6e73de32a81111f2d0b5e82f88f0f44d8",
+   "run_txt_sha256": "7f008971420bf88de43eb3042478ae10c9185efb40ce3dc058cfc20f7734f73b",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-f116-125-ref-40-104691f": {
+   "folder": "s103-f116-125-ref-40-104691f",
+   "archive": "s103-f116-125-ref-40-104691f.tar.gz",
+   "archive_sha256": "27a835ab8276ae5689708d3c29c828d319aca99fe1cf82a9594821501d138381",
+   "archive_bytes": 1177924,
+   "files": {
+    "r2-f-ref-40-104691f.points116-125.esp.jsonl": "b828e4345ec6a5401a8c1946af2bf5d2949b86e84d1fcea7367ec7af73577bbb",
+    "r2-f-ref-40-104691f.points116-125.json": "1a7ec7e59a53cca44fc621d315b124847ef049fcc785e539ed6d20f3a2f46e74",
+    "run.txt": "41461868a3124cd2d00fe0455690d400074dffa85ea7aacf14d0889a97f40555"
+   },
+   "sums_sha256": "c1f9dc21a19be71838ca0eb70163a97f88ac03e08e09eabcfc88d19f1266c0cc",
+   "run_txt_sha256": "41461868a3124cd2d00fe0455690d400074dffa85ea7aacf14d0889a97f40555",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-f116-125-str-20-104691f": {
+   "folder": "s103-f116-125-str-20-104691f",
+   "archive": "s103-f116-125-str-20-104691f.tar.gz",
+   "archive_sha256": "10d0b33a3b46f0767fe3f4ce37a49e33452cb38adc57233bdf4a8d5e2c0b480b",
+   "archive_bytes": 673454,
+   "files": {
+    "r2-f-str-20-104691f.points116-125.esp.jsonl": "bdc81a7ed55baec587c92835ccf1c5cab96ef459b50939a83fdf45d8cac4df11",
+    "r2-f-str-20-104691f.points116-125.json": "4639884f62f5dbfd21cbc747e1451a85251665405a43482decadc46643201915",
+    "run.txt": "1253e4f1e23041628c5906ff3556cd1fd346f3b89d10cba8297b20aa50318915"
+   },
+   "sums_sha256": "a1e886b87b975c0f413d72664a62620a8cb2f3ddab2f83627bf7ba6c429923d9",
+   "run_txt_sha256": "1253e4f1e23041628c5906ff3556cd1fd346f3b89d10cba8297b20aa50318915",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-f116-125-str-40-104691f": {
+   "folder": "s103-f116-125-str-40-104691f",
+   "archive": "s103-f116-125-str-40-104691f.tar.gz",
+   "archive_sha256": "71da35fd34a9c07b069c4aa723b4edcab62dc9780c2474ec1498246b89e079e3",
+   "archive_bytes": 1049425,
+   "files": {
+    "r2-f-str-40-104691f.points116-125.esp.jsonl": "7295393e3dbc033d6c502d187d27785b6efa3efe3585264465a4f9199efdf0c6",
+    "r2-f-str-40-104691f.points116-125.json": "b6473bd1c60352d2ca55f7a7a7c30a1dfc7df03e694bda59d07910babc80565b",
+    "run.txt": "d838bc178cadd1bb3fd8eec236e7e6de284f282eb069a672d474ce30ba6a03ef"
+   },
+   "sums_sha256": "06e6a99843748c01225d62dd1ab8f30c6eb82e21248fc7c21e34d61d6bbf6468",
+   "run_txt_sha256": "d838bc178cadd1bb3fd8eec236e7e6de284f282eb069a672d474ce30ba6a03ef",
+   "engine_commit": null,
+   "engine_short": "104691f",
+   "job": "r2.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-adv-20-aa2a4e0": {
+   "folder": "s103-r47-51-adv-20-aa2a4e0",
+   "archive": "s103-r47-51-adv-20-aa2a4e0.tar.gz",
+   "archive_sha256": "7e9e34854ba35ef54f65f7a18caf820886de39ea51a6f6da600ba2c918f863ed",
+   "archive_bytes": 432815,
+   "files": {
+    "run.txt": "63e13beab06a4bc6e9911307ee061e11360992b1676351a835ff7743f23c8f7a",
+    "s82-v6-adv-20-aa2a4e0.rows47-51.json": "02a90737331e7c6282d73706de5f2019f41214cff9c655753dcf1e7009e07b05"
+   },
+   "sums_sha256": "355cb67b3cb58c0a48ffc744ef92e16911f49ea933e7edb293462b6a03dd8dac",
+   "run_txt_sha256": "63e13beab06a4bc6e9911307ee061e11360992b1676351a835ff7743f23c8f7a",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-adv-40-aa2a4e0": {
+   "folder": "s103-r47-51-adv-40-aa2a4e0",
+   "archive": "s103-r47-51-adv-40-aa2a4e0.tar.gz",
+   "archive_sha256": "6b74b34b5072d3dd4b2e7c70fe6941958783852f96986d862246b89ab0ae260f",
+   "archive_bytes": 487897,
+   "files": {
+    "run.txt": "e0b084e16986e115c6e17d5cef31e3cc679be5c95202060ce2f1b8efff5a1b8d",
+    "s82-v6-adv-40-aa2a4e0.rows47-51.esp.jsonl": "1ce6c716f7b15e34a66e0af8ea98433405ce95b5a09a6f6fe5f0aa95418004af",
+    "s82-v6-adv-40-aa2a4e0.rows47-51.json": "c5a9212ad421aa8307890d1781e5126d2b87c120d7b7deb747d37498b1710afc"
+   },
+   "sums_sha256": "33af089ccf4309e033015c1c3aa4eedbddcf2581755a74beb7be30d188a61b01",
+   "run_txt_sha256": "e0b084e16986e115c6e17d5cef31e3cc679be5c95202060ce2f1b8efff5a1b8d",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-ref-20-aa2a4e0": {
+   "folder": "s103-r47-51-ref-20-aa2a4e0",
+   "archive": "s103-r47-51-ref-20-aa2a4e0.tar.gz",
+   "archive_sha256": "92a129a36713d2abeef5d1514a70cf480f1706f4a78d26cb7c0307d7b0f06602",
+   "archive_bytes": 431654,
+   "files": {
+    "run.txt": "753490b2cd14a096dadf8dd3a36cf3127f7a8963189639b769f5ddaaa4613ed1",
+    "s82-v6-ref-20-aa2a4e0.rows47-51.json": "5073a3672d1ca4d6b00170fc424e3702b271b29ad9e6baf254cf7a1896c40b5f"
+   },
+   "sums_sha256": "fb40b29ac57583b943debd404e4e812aaebf4f76851cd19bf67938ffbf182990",
+   "run_txt_sha256": "753490b2cd14a096dadf8dd3a36cf3127f7a8963189639b769f5ddaaa4613ed1",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-ref-40-aa2a4e0": {
+   "folder": "s103-r47-51-ref-40-aa2a4e0",
+   "archive": "s103-r47-51-ref-40-aa2a4e0.tar.gz",
+   "archive_sha256": "691b28d9ce9ed082bd78e6a539b3e70784d476080efac5d4be2337f2d6455c43",
+   "archive_bytes": 481137,
+   "files": {
+    "run.txt": "bbf3bac4d79498b52d32d663dda7bc0bafdee35f891cd79ce4d7e6d4625f08a0",
+    "s82-v6-ref-40-aa2a4e0.rows47-51.esp.jsonl": "91362a2bf14415e37b081b6c059ddeb3cbf024cc48fe04df5952b4a58602bfac",
+    "s82-v6-ref-40-aa2a4e0.rows47-51.json": "739079b23633e9cd465c148dd4a82775bd88e8319fe044ecf8f28d1358c7f99b"
+   },
+   "sums_sha256": "867f75896bc62009b5c340bae53eeae91ed67ed9d7757abc340f4202ac70fc12",
+   "run_txt_sha256": "bbf3bac4d79498b52d32d663dda7bc0bafdee35f891cd79ce4d7e6d4625f08a0",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-str-20-aa2a4e0": {
+   "folder": "s103-r47-51-str-20-aa2a4e0",
+   "archive": "s103-r47-51-str-20-aa2a4e0.tar.gz",
+   "archive_sha256": "816205ef212118eefde3936189669809c663e387a0ad46a94603edf2fd60b6a7",
+   "archive_bytes": 434873,
+   "files": {
+    "run.txt": "6b9352d27fe5b37bd0f16cb9b59e3edeef4f2453ad40167eb4b91b1148317fdd",
+    "s82-v6-str-20-aa2a4e0.rows47-51.json": "986ecc89b551070954c228b1d4ae1e5eca10d9eb6ded3118b7952c2ec85ac4fe"
+   },
+   "sums_sha256": "70290f5bd0e1f4bedf2e0228972407cc0642e2943bbf105874c4396723c4f3db",
+   "run_txt_sha256": "6b9352d27fe5b37bd0f16cb9b59e3edeef4f2453ad40167eb4b91b1148317fdd",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s103-r47-51-str-40-aa2a4e0": {
+   "folder": "s103-r47-51-str-40-aa2a4e0",
+   "archive": "s103-r47-51-str-40-aa2a4e0.tar.gz",
+   "archive_sha256": "cf31783374324dfc3238e98ef5a7792677e5f6898eafa00db6d61d67de79b630",
+   "archive_bytes": 499748,
+   "files": {
+    "run.txt": "d8c403b3298e915595a69d577fac3dcbdb06f7c3b98f42bb6ac3483070b3d27b",
+    "s82-v6-str-40-aa2a4e0.rows47-51.esp.jsonl": "1161d435efc6ee1fbfd9baea6b1f1547ed8f04c7eb4c8b6a8992aa5528eadf10",
+    "s82-v6-str-40-aa2a4e0.rows47-51.json": "eca230142ad6dc4657cc7453abc674fdf2a41c3e5564f1e5fae5153d653f1a70"
+   },
+   "sums_sha256": "5d0e556b06d0b842bbd00b0fbca61374b7ed8b7f6670476b7b0b5fc853e190cd",
+   "run_txt_sha256": "d8c403b3298e915595a69d577fac3dcbdb06f7c3b98f42bb6ac3483070b3d27b",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s112-row59-adv-40-aa2a4e0": {
+   "folder": "s112-row59-adv-40-aa2a4e0",
+   "archive": "s112-row59-adv-40-aa2a4e0.tar.gz",
+   "archive_sha256": "e3ca451c57ef659d4bafc7c32aa1ef5e2843b0a579cca92dd878e2d87663f1d3",
+   "archive_bytes": 199220,
+   "files": {
+    "adv.row59.espfix.esp.jsonl": "b72ce7970db5cbe9c988fcc48a1d663719560125b3f76d7b6042f1ff17db6cf7",
+    "run.txt": "b266205ce94e868d1fe258b314521db2a6ea7abd2e0f4f3e761e4512450260ff",
+    "s82-v6-adv-40-aa2a4e0.row59.espfix.seeds1-500.json": "80fb0042ed2f9f0780b7122a62af232283d942d23ed03ee657885477397c53fe",
+    "s82-v6-adv-40-aa2a4e0.row59.nofix.seeds1-500.json": "88e5daa33609de258ae337c48806d211ee5b8e695d130bfa578ce28f81ff3d3c"
+   },
+   "sums_sha256": "991bba64af6b4c77821b44016cd21528bdbbe6cc94cb03913aca652f845985c5",
+   "run_txt_sha256": "b266205ce94e868d1fe258b314521db2a6ea7abd2e0f4f3e761e4512450260ff",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
+  },
+  "s112-row59-str-40-aa2a4e0": {
+   "folder": "s112-row59-str-40-aa2a4e0",
+   "archive": "s112-row59-str-40-aa2a4e0.tar.gz",
+   "archive_sha256": "b3230dac5f978c3e6a562b24ce10205df35d46c0b6b51b46a62c34b55c39f0e1",
+   "archive_bytes": 198864,
+   "files": {
+    "run.txt": "c4b3a8bafa0253d453a6c98c29cc39aca2583b20ebb15a374c3e217f55b9b4d6",
+    "s82-v6-str-40-aa2a4e0.row59.espfix.seeds1-500.json": "c7d1af4285f3dd08974fd9d638fddccab3c1f4425a63dda9a750b216393d28c0",
+    "s82-v6-str-40-aa2a4e0.row59.nofix.seeds1-500.json": "6ba552ebc70a3613129e7420da876410128f079d9344f3a4600b5a595933ed09",
+    "str.row59.espfix.esp.jsonl": "145f771ed996b232155e7a959f1d6e83c90ad1701909ce362b70bb4ebd188621"
+   },
+   "sums_sha256": "62539167ebeff84e0ec5bf00037d76c5ceb8461dc954773ac8ef47668dfe0c69",
+   "run_txt_sha256": "c4b3a8bafa0253d453a6c98c29cc39aca2583b20ebb15a374c3e217f55b9b4d6",
+   "engine_commit": null,
+   "engine_short": "aa2a4e0",
+   "job": "s82.js",
+   "seeds": [
+    "1-500"
+   ],
+   "run_date": null,
+   "record": "25543790"
   },
   "s137-a3582e2": {
    "folder": "s137-a3582e2",
