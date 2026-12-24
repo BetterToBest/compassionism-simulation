@@ -2,6 +2,13 @@
 
 Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (reserved; the record is waiting to be published).
 
+## Correction in progress (Dec 24, 2026): cash that is not fully backed
+**Do not use this study's comparisons with cash that is half backed or not backed.** The model raises prices by the year's unbacked new money divided by the year's cash income. That income counted wages, converted dollars and Social Security, but left out the basic income and the negative income tax payments. So the model made this cash look more inflationary than its own rule says, which lowered the real value of savings under it. A first check with the payments counted (20 paired runs, Reference environment, 20 years, basic income of the same total cost as the full-coverage design, half backed) brings its inflation down from 58 to 27 points a year, against 20 for the design. For the opt-in design the inflation advantage disappears.
+
+- **Affected:** every comparison with a basic income or a negative income tax paid for by new money that is half backed or not backed: inflation, wealth, poverty and children. This includes the comparison of the fully backed design with less-backed cash.
+- **Not affected:** comparisons where both sides are fully backed, those paid for by a contribution, every figure for the two designs themselves, and the five-parts results.
+- **Next:** the affected comparisons are being run again with the payments counted, all 500 runs, and will replace the ones below. The first figures will stay on record.
+
 ## In short
 - **Against cash with the same total cost, neither design is better overall.** Fully backed, the full-coverage design leaves the typical household with more wealth than a basic income does. The basic income leaves fewer people below the cost of living and fewer with too little wealth. Below 30 days of basic living there is no material difference.
 - **Against cash that costs only what the Basic Units cost, the full-coverage design does better.** This holds on every measure of poverty and wealth against a basic income, with full backing, in every environment and at both lengths. The design also moves far more money in this comparison, because its conversion is not counted.
@@ -51,16 +58,16 @@ Reference environment, 20 years, new money, fully backed:
 **Work, a secondary measure.** At the same total cost more people stay employed under the design: 79.0% in the Reference environment over 20 years, against 72.8% with the basic income and 67.9% with the negative income tax (82.5% with no programme).
 
 ## What each part adds
-Each part was switched on and off in all 32 combinations, fully backed.
+Each part was switched on and off in all 32 combinations, fully backed. The five are Basic Units and conversion (Creative Currency Octaves); Public Trust Foundations, community-owned, not-for-profit businesses that accept Basic Units; Public Trust Housing, community-owned housing; Social Zone Harmonization, which organises where the Foundations and the housing are placed; and the Citizens Internet Portal.
 
 - **Basic Units and conversion** carry nearly all of the gain on every measure.
-- **The citizens' portal** lowers the share below the cost of living by 1.2 points on its own (full table: Reference, 20 years). The gain is larger over 40 years (1.9 points). Added last to the opt-in design it still helps in the Adverse environment, and in the Stress environment over 40 years. Added last to the full-coverage design it adds nothing measurable, and over 20 years median wealth ends about $12,000 lower in the Reference and Adverse environments.
-- **Housing trusts** help children in the opt-in design. Added last, they lower the share of children below 30 days of basic living by 1.7 points (Reference) and about 2 points (Adverse).
-- **Pass-Through Funding and safe zones** have no measurable effect on the five main measures. In the opt-in design, Pass-Through Funding added last raises the share of children below the cost of living by 1.1 points in the Reference environment and 1.6 in the Adverse, over 20 years.
+- **The Citizens Internet Portal** lowers the share below the cost of living by 1.2 points on its own (full table: Reference, 20 years). The gain is larger over 40 years (1.9 points). Added last to the opt-in design it still helps in the Adverse environment, and in the Stress environment over 40 years. Added last to the full-coverage design it adds nothing measurable, and over 20 years median wealth ends about $12,000 lower in the Reference and Adverse environments.
+- **Public Trust Housing** helps children in the opt-in design. Added last, it lowers the share of children below 30 days of basic living by 1.7 points (Reference) and about 2 points (Adverse).
+- **Public Trust Foundations and Social Zone Harmonization** have no measurable effect on the five main measures. In the opt-in design, the Foundations added last raise the share of children below the cost of living by 1.1 points in the Reference environment and 1.6 in the Adverse, over 20 years.
 
-**One synergy, and several overlaps.** Basic Units and housing trusts together do more than the sum of the two for one outcome: children below 30 days of basic living, in the opt-in design, in the Reference and Adverse environments. No pair reinforces another on the five main measures. Basic Units and the citizens' portal overlap: each helps some of the same people, so together they do less than the sum. Basic Units and Pass-Through Funding overlap for children's cost of living in the opt-in design, over 20 years.
+**One synergy, and several overlaps.** Basic Units and Public Trust Housing together do more than the sum of the two for one outcome: children below 30 days of basic living, in the opt-in design, in the Reference and Adverse environments. No pair reinforces another on the five main measures. Basic Units and the Citizens Internet Portal overlap: each helps some of the same people, so together they do less than the sum. Basic Units and Public Trust Foundations overlap for children's cost of living in the opt-in design, over 20 years.
 
-**What this does not say.** "No measurable effect" is about this model. Safe zones serve people without homes, who are few among 500 simulated adults. Pass-Through Funding pays for community projects whose cultural and civic value the model does not count. The parts were measured on poverty, wealth and prices, not on everything they are meant to do.
+**What this does not say.** "No measurable effect" is about this model. It treats the Foundations as shops and utilities that charge every customer less, not as a source of wealth, and does not count the value of community ownership. It has no map, so Social Zone Harmonization is only a handful of settings: somewhat larger price cuts at the Foundations, slightly faster growth of housing equity and a lower daily cost of basic living. Its larger effect, a higher conversion rate for people who work at the Foundations, starts only when the Foundations make 55% of the sales in their sectors. The model stops their share from growing past 49%, a design parameter, so that effect never started in these runs. This study therefore did not test zones working at the scale the design describes. The parts were measured on poverty, wealth and prices, not on everything they are meant to do.
 
 ## Children
 Reference environment, 20 years, new money, fully backed:
@@ -78,6 +85,9 @@ Reference environment, 20 years, new money, fully backed:
 - Both designs keep more children above 30 days of basic living than every cash design, at both sizes, in every environment, at both lengths and for all four ways of paying (the one unmatched comparison aside).
 - On the cost of living a negative income tax of the same total cost does better in the Reference environment when both are fully backed.
 - Paid for by a contribution, the full-coverage design still helps children on all three measures. The opt-in design leaves more children below the cost of living than no programme does in three of the six (52.3% against 49.7% in the Reference environment over 20 years).
+
+## Correction (Dec 24, 2026)
+The first version of this report, its tables and the compare page misnamed two of the five parts. It called Public Trust Foundations "Pass-Through Funding" and Social Zone Harmonization "safe zones for the unhoused", and explained their small effects by those wrong names. The runs switched the right parts on and off, so no figure changes.
 
 ## Checks
 - The rows that both halves of the study share are identical, and the designs' averages equal the published release figures. The check compared 768 series and 120 published averages and found no difference.

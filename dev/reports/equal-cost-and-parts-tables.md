@@ -2,6 +2,8 @@
 
 Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-parts.md`. Six cells: three environments, 20 and 40 years. "Better" and "worse" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.
 
+**Correction in progress (Dec 24, 2026).** Do not use the rows in which cash is half backed or not backed: its inflation is overstated (the reason is at the top of `equal-cost-and-parts.md`).
+
 ## Against cash, all six cells: full-coverage design
 
 |Paid for by|Cash design|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation|
@@ -340,14 +342,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−19.37 (adds)|−32.87 (adds)|−19.33 (adds)|+$226,437 (adds)|+0.16|
 |Basic Units and conversion|added last|−18.83 (adds)|−31.47 (adds)|−18.40 (adds)|+$202,926 (adds)|+0.15|
-|Pass-Through Funding|alone|−0.06|−0.09|−0.06|+$69|0.00|
-|Pass-Through Funding|added last|+0.01|+0.06|+0.26|−$5,718|0.00|
-|housing trusts|alone|−0.05|−0.08|−0.03|−$273|0.00|
-|housing trusts|added last|−0.01|−0.15|−0.15|+$1,903|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|−0.05|−0.04|+$503|0.00|
-|citizens' portal|alone|−0.40|−1.17 (adds)|−0.40|+$7,246|+0.01|
-|citizens' portal|added last|+0.02|+0.12|+0.31|−$12,129 (takes away)|0.00|
+|Public Trust Foundations|alone|−0.06|−0.09|−0.06|+$69|0.00|
+|Public Trust Foundations|added last|+0.01|+0.06|+0.26|−$5,718|0.00|
+|Public Trust Housing|alone|−0.05|−0.08|−0.03|−$273|0.00|
+|Public Trust Housing|added last|−0.01|−0.15|−0.15|+$1,903|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|−0.05|−0.04|+$503|0.00|
+|Citizens Internet Portal|alone|−0.40|−1.17 (adds)|−0.40|+$7,246|+0.01|
+|Citizens Internet Portal|added last|+0.02|+0.12|+0.31|−$12,129 (takes away)|0.00|
 
 ## What each part adds, full-coverage design: Reference, 40 years
 
@@ -355,14 +357,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−19.68 (adds)|−31.17 (adds)|−20.69 (adds)|+$450,056 (adds)|+0.07|
 |Basic Units and conversion|added last|−18.60 (adds)|−29.09 (adds)|−19.54 (adds)|+$413,300 (adds)|+0.06|
-|Pass-Through Funding|alone|−0.08|−0.10|−0.07|+$160|0.00|
-|Pass-Through Funding|added last|0.00|0.00|+0.11|−$7,094|0.00|
-|housing trusts|alone|−0.07|−0.11|−0.07|−$790|0.00|
-|housing trusts|added last|−0.01|−0.12|−0.12|+$4,502|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|−0.04|−0.04|+$1,212|0.00|
-|citizens' portal|alone|−0.93|−1.90 (adds)|−0.86|+$28,570 (adds)|+0.01|
-|citizens' portal|added last|0.00|+0.07|+0.17|−$6,159|0.00|
+|Public Trust Foundations|alone|−0.08|−0.10|−0.07|+$160|0.00|
+|Public Trust Foundations|added last|0.00|0.00|+0.11|−$7,094|0.00|
+|Public Trust Housing|alone|−0.07|−0.11|−0.07|−$790|0.00|
+|Public Trust Housing|added last|−0.01|−0.12|−0.12|+$4,502|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|−0.04|−0.04|+$1,212|0.00|
+|Citizens Internet Portal|alone|−0.93|−1.90 (adds)|−0.86|+$28,570 (adds)|+0.01|
+|Citizens Internet Portal|added last|0.00|+0.07|+0.17|−$6,159|0.00|
 
 ## What each part adds, full-coverage design: Adverse, 20 years
 
@@ -370,14 +372,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−20.37 (adds)|−40.65 (adds)|−20.30 (adds)|+$214,678 (adds)|+0.19|
 |Basic Units and conversion|added last|−19.87 (adds)|−39.18 (adds)|−19.40 (adds)|+$193,248 (adds)|+0.19|
-|Pass-Through Funding|alone|−0.07|−0.06|−0.05|+$151|0.00|
-|Pass-Through Funding|added last|+0.01|+0.07|+0.28|−$4,954|0.00|
-|housing trusts|alone|−0.03|+0.02|−0.02|−$280|0.00|
-|housing trusts|added last|−0.01|−0.18|−0.15|+$1,713|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|−0.06|−0.04|+$446|0.00|
-|citizens' portal|alone|−0.37|−1.37 (adds)|−0.39|+$5,806|0.00|
-|citizens' portal|added last|+0.02|+0.13|+0.32|−$11,818 (takes away)|0.00|
+|Public Trust Foundations|alone|−0.07|−0.06|−0.05|+$151|0.00|
+|Public Trust Foundations|added last|+0.01|+0.07|+0.28|−$4,954|0.00|
+|Public Trust Housing|alone|−0.03|+0.02|−0.02|−$280|0.00|
+|Public Trust Housing|added last|−0.01|−0.18|−0.15|+$1,713|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|−0.06|−0.04|+$446|0.00|
+|Citizens Internet Portal|alone|−0.37|−1.37 (adds)|−0.39|+$5,806|0.00|
+|Citizens Internet Portal|added last|+0.02|+0.13|+0.32|−$11,818 (takes away)|0.00|
 
 ## What each part adds, full-coverage design: Adverse, 40 years
 
@@ -385,14 +387,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−23.40 (adds)|−45.67 (adds)|−24.15 (adds)|+$405,781 (adds)|+0.09|
 |Basic Units and conversion|added last|−22.50 (adds)|−43.23 (adds)|−23.08 (adds)|+$370,377 (adds)|+0.09|
-|Pass-Through Funding|alone|−0.07|−0.03|−0.06|+$345|0.00|
-|Pass-Through Funding|added last|−0.01|−0.01|+0.11|−$5,368|0.00|
-|housing trusts|alone|−0.02|+0.09|−0.02|−$555|0.00|
-|housing trusts|added last|−0.02|−0.17|−0.13|+$3,433|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|−0.06|−0.04|+$885|0.00|
-|citizens' portal|alone|−0.81|−2.57 (adds)|−0.82|+$20,418 (adds)|0.00|
-|citizens' portal|added last|0.00|+0.08|+0.18|−$13,213|0.00|
+|Public Trust Foundations|alone|−0.07|−0.03|−0.06|+$345|0.00|
+|Public Trust Foundations|added last|−0.01|−0.01|+0.11|−$5,368|0.00|
+|Public Trust Housing|alone|−0.02|+0.09|−0.02|−$555|0.00|
+|Public Trust Housing|added last|−0.02|−0.17|−0.13|+$3,433|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|−0.06|−0.04|+$885|0.00|
+|Citizens Internet Portal|alone|−0.81|−2.57 (adds)|−0.82|+$20,418 (adds)|0.00|
+|Citizens Internet Portal|added last|0.00|+0.08|+0.18|−$13,213|0.00|
 
 ## What each part adds, full-coverage design: Stress, 20 years
 
@@ -400,14 +402,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−20.37 (adds)|−40.28 (adds)|−19.64 (adds)|+$178,075 (adds)|+0.19|
 |Basic Units and conversion|added last|−20.13 (adds)|−39.44 (adds)|−19.10 (adds)|+$168,556 (adds)|+0.19|
-|Pass-Through Funding|alone|−0.03|−0.03|−0.02|+$81|0.00|
-|Pass-Through Funding|added last|+0.03|+0.25|+0.31|−$4,796|0.00|
-|housing trusts|alone|−0.01|+0.01|−0.01|−$133|0.00|
-|housing trusts|added last|−0.01|−0.14|−0.09|+$516|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|0.00|−0.04|−0.02|+$103|0.00|
-|citizens' portal|alone|−0.17|−0.64|−0.18|+$2,701|0.00|
-|citizens' portal|added last|0.00|+0.08|+0.12|−$2,413|0.00|
+|Public Trust Foundations|alone|−0.03|−0.03|−0.02|+$81|0.00|
+|Public Trust Foundations|added last|+0.03|+0.25|+0.31|−$4,796|0.00|
+|Public Trust Housing|alone|−0.01|+0.01|−0.01|−$133|0.00|
+|Public Trust Housing|added last|−0.01|−0.14|−0.09|+$516|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|0.00|−0.04|−0.02|+$103|0.00|
+|Citizens Internet Portal|alone|−0.17|−0.64|−0.18|+$2,701|0.00|
+|Citizens Internet Portal|added last|0.00|+0.08|+0.12|−$2,413|0.00|
 
 ## What each part adds, full-coverage design: Stress, 40 years
 
@@ -415,14 +417,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−23.40 (adds)|−44.97 (adds)|−23.57 (adds)|+$337,171 (adds)|+0.09|
 |Basic Units and conversion|added last|−22.98 (adds)|−43.83 (adds)|−22.99 (adds)|+$323,636 (adds)|+0.09|
-|Pass-Through Funding|alone|−0.03|−0.02|−0.03|+$171|0.00|
-|Pass-Through Funding|added last|+0.01|+0.08|+0.18|−$5,138|0.00|
-|housing trusts|alone|−0.01|+0.04|−0.02|−$272|0.00|
-|housing trusts|added last|−0.01|−0.14|−0.09|+$1,465|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|0.00|−0.05|−0.02|+$284|0.00|
-|citizens' portal|alone|−0.38|−1.19 (adds)|−0.38|+$9,333|0.00|
-|citizens' portal|added last|0.00|+0.04|+0.07|−$824|0.00|
+|Public Trust Foundations|alone|−0.03|−0.02|−0.03|+$171|0.00|
+|Public Trust Foundations|added last|+0.01|+0.08|+0.18|−$5,138|0.00|
+|Public Trust Housing|alone|−0.01|+0.04|−0.02|−$272|0.00|
+|Public Trust Housing|added last|−0.01|−0.14|−0.09|+$1,465|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|0.00|−0.05|−0.02|+$284|0.00|
+|Citizens Internet Portal|alone|−0.38|−1.19 (adds)|−0.38|+$9,333|0.00|
+|Citizens Internet Portal|added last|0.00|+0.04|+0.07|−$824|0.00|
 
 ## What each part adds, opt-in design: Reference, 20 years
 
@@ -430,14 +432,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−12.26 (adds)|−19.95 (adds)|−10.97 (adds)|+$100,962 (adds)|+0.12|
 |Basic Units and conversion|added last|−11.78 (adds)|−18.97 (adds)|−10.35 (adds)|+$92,706 (adds)|+0.11|
-|Pass-Through Funding|alone|−0.06|−0.09|−0.06|+$69|0.00|
-|Pass-Through Funding|added last|+0.27|+0.47|+0.46|−$4,395|0.00|
-|housing trusts|alone|−0.05|−0.08|−0.03|−$273|0.00|
-|housing trusts|added last|−0.16|−0.44|−0.17|+$166|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.05|−0.15|−0.05|+$44|0.00|
-|citizens' portal|alone|−0.40|−1.17 (adds)|−0.40|+$7,246|+0.01|
-|citizens' portal|added last|−0.18|−0.45|−0.17|+$3,376|0.00|
+|Public Trust Foundations|alone|−0.06|−0.09|−0.06|+$69|0.00|
+|Public Trust Foundations|added last|+0.27|+0.47|+0.46|−$4,395|0.00|
+|Public Trust Housing|alone|−0.05|−0.08|−0.03|−$273|0.00|
+|Public Trust Housing|added last|−0.16|−0.44|−0.17|+$166|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.05|−0.15|−0.05|+$44|0.00|
+|Citizens Internet Portal|alone|−0.40|−1.17 (adds)|−0.40|+$7,246|+0.01|
+|Citizens Internet Portal|added last|−0.18|−0.45|−0.17|+$3,376|0.00|
 
 ## What each part adds, opt-in design: Reference, 40 years
 
@@ -445,14 +447,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−13.06 (adds)|−18.62 (adds)|−12.46 (adds)|+$195,962 (adds)|+0.05|
 |Basic Units and conversion|added last|−12.41 (adds)|−17.37 (adds)|−11.72 (adds)|+$182,700 (adds)|+0.04|
-|Pass-Through Funding|alone|−0.08|−0.10|−0.07|+$160|0.00|
-|Pass-Through Funding|added last|+0.09|+0.23|+0.30|−$6,984|0.00|
-|housing trusts|alone|−0.07|−0.11|−0.07|−$790|0.00|
-|housing trusts|added last|−0.18|−0.45|−0.22|+$747|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.07|−0.15|−0.08|+$8|0.00|
-|citizens' portal|alone|−0.93|−1.90 (adds)|−0.86|+$28,570 (adds)|+0.01|
-|citizens' portal|added last|−0.36|−0.68|−0.37|+$21,987 (adds)|0.00|
+|Public Trust Foundations|alone|−0.08|−0.10|−0.07|+$160|0.00|
+|Public Trust Foundations|added last|+0.09|+0.23|+0.30|−$6,984|0.00|
+|Public Trust Housing|alone|−0.07|−0.11|−0.07|−$790|0.00|
+|Public Trust Housing|added last|−0.18|−0.45|−0.22|+$747|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.07|−0.15|−0.08|+$8|0.00|
+|Citizens Internet Portal|alone|−0.93|−1.90 (adds)|−0.86|+$28,570 (adds)|+0.01|
+|Citizens Internet Portal|added last|−0.36|−0.68|−0.37|+$21,987 (adds)|0.00|
 
 ## What each part adds, opt-in design: Adverse, 20 years
 
@@ -460,14 +462,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−10.45 (adds)|−17.56 (adds)|−9.45 (adds)|+$71,133 (adds)|+0.06|
 |Basic Units and conversion|added last|−10.06 (adds)|−16.72 (adds)|−8.99 (adds)|+$66,322 (adds)|+0.08|
-|Pass-Through Funding|alone|−0.07|−0.06|−0.05|+$151|0.00|
-|Pass-Through Funding|added last|+0.30|+0.72|+0.37|−$2,567|+0.01|
-|housing trusts|alone|−0.03|+0.02|−0.02|−$280|0.00|
-|housing trusts|added last|−0.13|−0.31|−0.12|−$38|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.05|−0.11|−0.04|−$63|0.00|
-|citizens' portal|alone|−0.37|−1.37 (adds)|−0.39|+$5,806|0.00|
-|citizens' portal|added last|−0.24|−1.02 (adds)|−0.23|+$3,800|+0.01|
+|Public Trust Foundations|alone|−0.07|−0.06|−0.05|+$151|0.00|
+|Public Trust Foundations|added last|+0.30|+0.72|+0.37|−$2,567|+0.01|
+|Public Trust Housing|alone|−0.03|+0.02|−0.02|−$280|0.00|
+|Public Trust Housing|added last|−0.13|−0.31|−0.12|−$38|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.05|−0.11|−0.04|−$63|0.00|
+|Citizens Internet Portal|alone|−0.37|−1.37 (adds)|−0.39|+$5,806|0.00|
+|Citizens Internet Portal|added last|−0.24|−1.02 (adds)|−0.23|+$3,800|+0.01|
 
 ## What each part adds, opt-in design: Adverse, 40 years
 
@@ -475,14 +477,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−10.30 (adds)|−13.96 (adds)|−9.83 (adds)|+$99,498 (adds)|0.00|
 |Basic Units and conversion|added last|−9.99 (adds)|−13.40 (adds)|−9.50 (adds)|+$93,312 (adds)|+0.01|
-|Pass-Through Funding|alone|−0.07|−0.03|−0.06|+$345|0.00|
-|Pass-Through Funding|added last|+0.10|+0.30|+0.16|−$1,607|0.00|
-|housing trusts|alone|−0.02|+0.09|−0.02|−$555|0.00|
-|housing trusts|added last|−0.13|−0.17|−0.13|−$188|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.06|−0.06|−0.06|−$73|0.00|
-|citizens' portal|alone|−0.81|−2.57 (adds)|−0.82|+$20,418 (adds)|0.00|
-|citizens' portal|added last|−0.58|−2.21 (adds)|−0.60|+$15,225 (adds)|+0.01|
+|Public Trust Foundations|alone|−0.07|−0.03|−0.06|+$345|0.00|
+|Public Trust Foundations|added last|+0.10|+0.30|+0.16|−$1,607|0.00|
+|Public Trust Housing|alone|−0.02|+0.09|−0.02|−$555|0.00|
+|Public Trust Housing|added last|−0.13|−0.17|−0.13|−$188|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.06|−0.06|−0.06|−$73|0.00|
+|Citizens Internet Portal|alone|−0.81|−2.57 (adds)|−0.82|+$20,418 (adds)|0.00|
+|Citizens Internet Portal|added last|−0.58|−2.21 (adds)|−0.60|+$15,225 (adds)|+0.01|
 
 ## What each part adds, opt-in design: Stress, 20 years
 
@@ -490,14 +492,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−4.07 (adds)|−6.83 (adds)|−3.64 (adds)|+$27,064 (adds)|+0.01|
 |Basic Units and conversion|added last|−4.03 (adds)|−6.72 (adds)|−3.59 (adds)|+$26,299 (adds)|+0.01|
-|Pass-Through Funding|alone|−0.03|−0.03|−0.02|+$81|0.00|
-|Pass-Through Funding|added last|+0.02|+0.10|+0.03|−$624|0.00|
-|housing trusts|alone|−0.01|+0.01|−0.01|−$133|0.00|
-|housing trusts|added last|−0.03|−0.04|−0.02|−$11|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|−0.01|0.00|+$3|0.00|
-|citizens' portal|alone|−0.17|−0.64|−0.18|+$2,701|0.00|
-|citizens' portal|added last|−0.17|−0.61|−0.18|+$2,598|0.00|
+|Public Trust Foundations|alone|−0.03|−0.03|−0.02|+$81|0.00|
+|Public Trust Foundations|added last|+0.02|+0.10|+0.03|−$624|0.00|
+|Public Trust Housing|alone|−0.01|+0.01|−0.01|−$133|0.00|
+|Public Trust Housing|added last|−0.03|−0.04|−0.02|−$11|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|−0.01|0.00|+$3|0.00|
+|Citizens Internet Portal|alone|−0.17|−0.64|−0.18|+$2,701|0.00|
+|Citizens Internet Portal|added last|−0.17|−0.61|−0.18|+$2,598|0.00|
 
 ## What each part adds, opt-in design: Stress, 40 years
 
@@ -505,14 +507,14 @@ Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-
 |---|---|---|---|---|---|---|
 |Basic Units and conversion|alone|−4.06 (adds)|−5.46 (adds)|−3.84 (adds)|+$38,819 (adds)|0.00|
 |Basic Units and conversion|added last|−4.02 (adds)|−5.28 (adds)|−3.79 (adds)|+$36,753 (adds)|0.00|
-|Pass-Through Funding|alone|−0.03|−0.02|−0.03|+$171|0.00|
-|Pass-Through Funding|added last|0.00|+0.17|+0.02|−$1,194|0.00|
-|housing trusts|alone|−0.01|+0.04|−0.02|−$272|0.00|
-|housing trusts|added last|−0.03|0.00|−0.02|−$288|0.00|
-|safe zones for the unhoused|alone|0.00|0.00|0.00|$0|0.00|
-|safe zones for the unhoused|added last|−0.01|0.00|−0.01|−$39|0.00|
-|citizens' portal|alone|−0.38|−1.19 (adds)|−0.38|+$9,333|0.00|
-|citizens' portal|added last|−0.36|−1.19 (adds)|−0.37|+$8,681|0.00|
+|Public Trust Foundations|alone|−0.03|−0.02|−0.03|+$171|0.00|
+|Public Trust Foundations|added last|0.00|+0.17|+0.02|−$1,194|0.00|
+|Public Trust Housing|alone|−0.01|+0.04|−0.02|−$272|0.00|
+|Public Trust Housing|added last|−0.03|0.00|−0.02|−$288|0.00|
+|Social Zone Harmonization|alone|0.00|0.00|0.00|$0|0.00|
+|Social Zone Harmonization|added last|−0.01|0.00|−0.01|−$39|0.00|
+|Citizens Internet Portal|alone|−0.38|−1.19 (adds)|−0.38|+$9,333|0.00|
+|Citizens Internet Portal|added last|−0.36|−1.19 (adds)|−0.37|+$8,681|0.00|
 
 ## Children, paid for by new money, fully backed: Reference, 20 years
 
