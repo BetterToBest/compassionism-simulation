@@ -8,6 +8,12 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 24, 2026): the same money spent differently, and the findings page's study tables
+
+The engine is unchanged and no earlier figure changes.
+- **The compare page opens with the current release.** Both designs stand beside a basic income and a negative income tax of the same cost, at two sizes, for four ways of paying, with what each of the five parts adds and what happens to children (`dev/reports/equal-cost-and-parts.md`; plan fixed beforehand in research-update). The page also shows the two checks against real events. The six-design tables below it are now labelled as release v5.6.
+- **A defect fixed on the findings page.** The lists under "Every preregistered study, every estimate" printed the study files' columns as rows, so the tables and their CSV downloads were unreadable. The data files, the charts and the figures in the text were not affected. The page test now reads every study file.
+
 ## v5.9.22 Release Notes
 
 Released Nov 21, 2026: **the release engine. The private businesses' lower BU price is set at the sale, and the main row's no-programme yardstick pays by household type and includes the child and dependent care credit.** Stored figures change by design; the figures published before stay as the record, reproducible from their engine commits. Preregistration: BetterToBest/research-update `prereg/2026-11-s90-private-price-at-sale.md`, Amendments 2 and 3.

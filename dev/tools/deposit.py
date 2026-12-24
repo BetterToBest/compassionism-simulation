@@ -34,7 +34,7 @@ MANIFEST = os.path.join(ROOT, 'data', 'results-manifest.json')
 ZENODO = 'https://zenodo.org/api'
 
 # A results folder name: study id, optional env/horizon parts, then the engine commit (7 hex digits).
-FOLDER_RE = re.compile(r'\b((?:r2|r2dry|s\d{2,3}[a-z]*|pilot|prog|dry|m|x\d|age|lend)(?:-[a-z0-9.]+)*-[0-9a-f]{7})\b')
+FOLDER_RE = re.compile(r'\b((?:r2|r2dry|s\d{2,3}[a-z]*|pilot|prog|dry|m|x\d|age|lend|cparts)(?:-[a-z0-9.]+)*-[0-9a-f]{7})\b')
 # Where published figures and their sources are named (reader-visible text and data).
 SCAN_GLOBS = ['data/**/*.json', 'dev/reports/*.md', 'REPRODUCE.md', 'README.md', 'CHANGELOG.md', 'ODD.md',
               'MODEL_SPEC.md', 'TESTBED_SPEC.md', 'ECONOMIST-REVIEW.md', '*.html', 'site/**/*.js', 'site/**/*.html']

@@ -10,6 +10,10 @@
     ['r2-financed', 'v5.9: paid for by a contribution instead ', 'Shown, never led with: the contribution needed, debt and the effects. Fragile across readings.'],
     ['r2-distribution', 'v5.9: who gains ', 'Wealth and income shares, percentiles, families in debt, mobility and labour’s share.'],
     ['r2-work', 'v5.9: work ', 'Employment, hours, participation, leaving the labour force.'],
+    ['cp-cost', 'v5.9: against cash of the same cost ', 'Each design minus a basic income and a negative income tax, at the same total cost and at the cost of the Basic Units only, for four ways of paying. Giving cash the same backing is an assumption.'],
+    ['cp-parts', 'v5.9: what each of the five parts adds ', 'Alone, added last, the average over all orders, and every pair, from all 32 combinations.'],
+    ['cp-children', 'v5.9: children, beside cash of the same cost ', 'Three measures for children under each design and each cash design.'],
+    ['cp-means', 'v5.9: averages behind the equal-cost and parts study ', 'Every row and every recorded outcome, with each cash design’s matched payment and realised cost.'],
     ['s36-synergy', 'Synergy of the design’s five parts', 'Shapley shares and interactions, with 95% intervals; a synergy is claimed only where the interaction’s interval excludes zero.'],
     ['s38-layer', 'What the community and zone layer change', 'The layer on against off, and its interactions with the other parts.'],
     ['s5-participation', 'Participation threshold', 'Outcomes at each participation level and each level’s departure from a straight line.'],
@@ -29,11 +33,12 @@
   function fmt(v) { if (v === null || v === undefined) return ''; if (typeof v !== 'number') return v === 'C2.2' ? 'full coverage' : v === 'release design' ? 'opt-in design' : String(v); var a = Math.abs(v); return a >= 100 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : a === 0 ? '0' : v.toPrecision(3); }
   function csv(cols, rows) { var q = function (x) { x = x === null ? '' : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }; return [cols.map(q).join(',')].concat(rows.map(function (r) { return r.map(q).join(','); })).join('\n') + '\n'; }
   function render(host, id, d) {
-    var cols = d.columns, rows = d.data, m = d.meta, flt = {}, page = 0;
-    var cat = cols.map(function (c, j) { var s = {}; rows.forEach(function (r) { s[r[j]] = 1; if (Object.keys(s).length > 40) return; }); var k = Object.keys(s); return typeof rows[0][j] === 'number' || k.length > 40 || k.length < 2 ? null : k; });
+    var cols = d.columns, m = d.meta, flt = {}, page = 0;
+    var rows = d.data.length === cols.length && d.data[0].length === m.n ? d.data[0].map(function (_, i) { return d.data.map(function (c) { return c[i]; }); }) : d.data;   /* the files store one list per column */
+    var cat = cols.map(function (c, j) { if (typeof rows[0][j] === 'number') return null; var s = {}, k = 0; for (var i = 0; i < rows.length && k <= 40; i++) if (!s['k' + rows[i][j]]) { s['k' + rows[i][j]] = 1; k++; } return k > 40 || k < 2 ? null : Object.keys(s).map(function (x) { return x.slice(1); }); });
     var box = document.createElement('div'); host.appendChild(box);
     box.innerHTML = '<p class="fx-note">Preregistration <code>' + esc(m.prereg) + '</code>; report <code>' + esc(m.report) + '</code>; engine <code>' + esc(String(m.engine).slice(0, 7)) + '</code>; ' +
-      (m.seeds ? esc(String(m.seeds)) + ' seeds; ' : '') + esc(m.rows) + '. Results folder: <code>' + esc(m.resultsFolders) + '</code> in compassionism-sim-results (offline since GitHub disabled it; deposited with DOI 10.5281/zenodo.24636474; every figure reproducible from the engine commit with the commands in <code>REPRODUCE.md</code>). Outcome keys are explained in the report.</p>';
+      (m.seeds ? esc(String(m.seeds)) + ' seeds; ' : '') + esc(m.rows) + '. Results folder: <code>' + esc(m.resultsFolders) + '</code> ' + (m.deposit ? '(' + esc(m.deposit) : 'in compassionism-sim-results (offline since GitHub disabled it; deposited with DOI 10.5281/zenodo.24636474') + '; every figure reproducible from the engine commit with the commands in <code>REPRODUCE.md</code>). Outcome keys are explained in the report.</p>';
     var bar = document.createElement('div'); bar.className = 'fx-strip-bar'; box.appendChild(bar);
     cols.forEach(function (c, j) { if (!cat[j]) return; var l = document.createElement('label'); l.className = 'fx-note'; l.textContent = c + ' ';
       var s = document.createElement('select'); s.innerHTML = '<option value="">all</option>' + cat[j].map(function (k) { return '<option value="' + esc(k) + '">' + esc(fmt(k)) + '</option>'; }).join('');

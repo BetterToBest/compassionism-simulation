@@ -1370,6 +1370,17 @@ function phase17(done) {
     const g = require('child_process').spawnSync('python3', [path.join(ROOT17, 'dev', 'tools', 'reader_codes.py'), '--check'], { encoding: 'utf8' });
     check('S80: python3 dev/tools/reader_codes.py --check: no internal code in the static pages, site/*.js prose, README, CONTRIBUTING, REPRODUCE, the manifest\'s summaries or the glossary',
       g.status === 0, (g.stdout || g.stderr || '').trim().split('\n').slice(-3).join(' | '));
-    done();
+    {   /* Dec 24, 2026: the study files store one list per column; the findings page had printed those lists as rows */
+      const J = f => JSON.parse(fs.readFileSync(path.join(ROOT17, 'data', 'studies', f + '.json'), 'utf8')), w = new JSDOM('<div id="h"></div>', { runScripts: 'outside-only' }).window, bad = [];
+      let n = 0; w.CSF = { esc: x => String(x), download: () => {}, fetchJSON: u => Promise.resolve(J(u.split('/').pop().replace('.json', ''))) };
+      w.eval(fs.readFileSync(path.join(ROOT17, 'site', 'studies.js'), 'utf8')); w.CSS_STUDIES.mount(w.document.getElementById('h'));
+      [...w.document.querySelectorAll('details')].forEach(d => { d.open = true; d.dispatchEvent(new w.Event('toggle')); });
+      setTimeout(() => {
+        [...w.document.querySelectorAll('details')].forEach(d => { const j = J(d.id.replace('study-', '')); if (j.envs && !j.data) return; n++;
+          const note = [...d.querySelectorAll('.fx-note')].map(x => x.textContent).find(x => / of \d+ rows$/.test(x)), cells = d.querySelectorAll('tbody tr:first-child td').length;
+          if (note !== j.meta.n + ' of ' + j.meta.n + ' rows' || cells !== j.columns.length) bad.push(d.id + ': ' + note); });
+        check('the findings page prints every study file one estimate a row (as many rows as the file has estimates, one cell a column)', n > 0 && !bad.length, bad.length ? bad.slice(0, 4).join('; ') : n + ' study files');
+        done(); }, 300);
+    }
   }).catch(e => { check('S80: the reader-facing wording check runs', false, String(e && e.stack || e).slice(0, 300)); done(); });
 }
