@@ -5,7 +5,8 @@
 
 DIR holds the pieces the Kaggle notebooks saved ({part}-{env}-{years}-{seed}.json.gz, any subfolder) and amounts-{env}-{years}.json.
 Paired differences over seeds 1-500; intervals by paired bootstrap (2,000 resamples, seed 6301); two-sided paired t p-values, Holm within the families the preregistration names. Rule 6 is checked
-first: the rows the two parts share must be equal, and the main effects must equal data/studies/r2-effects.json; otherwise it stops."""
+first: the rows the two parts share must be equal, and the main effects must equal data/studies/r2-effects.json; otherwise it stops.
+A cash design whose cost is not within 0.3% of its target (the preregistration's tolerance) is listed as not matched and gets no verdict."""
 import glob, gzip, itertools, json, math, os, re, sys
 import numpy as np
 from scipy import stats
@@ -17,6 +18,24 @@ UNIT = {"endoAnn": 100}      # the engine gives inflation as a fraction; the pla
 BETTER = {**PRIMARY, **CHILDREN}
 DESIGNS, PAYS, CASH, LET = ["c22", "rel"], ["a1", "a0.5", "a0", "tax"], ["ubi", "nit", "ubiF", "nitF"], "CFHZI"
 RNG = np.random.default_rng(6301)
+TOL = 0.003      # as in runner/jobs/compare-parts.js
+
+
+def unmatched(folder):
+    """{(env, years): {row: cost / target}} for the cash designs whose amount search did not reach the tolerance"""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(folder, "**", "amounts-*.json"), recursive=True)):
+        costs = json.load(open(f))["cost"]
+        for name, cost in costs.items():
+            env, years, rest = name.split(".", 2)
+            row, arm = rest.rsplit(".", 1)
+            if arm == "cco":
+                continue
+            target = costs[f"{env}.{years}.{row}.cco"]["bu" if arm.endswith("F") else "all"]
+            miss = out.setdefault((env, int(years)), {})
+            if abs(cost - target) > TOL * target:
+                miss[rest] = cost / target
+    return out
 
 
 def load(folder, n=500):
@@ -73,8 +92,13 @@ def judge(t, key, none, words):
     t["verdict"] = words[2] if not sure else words[0] if t["est"] * BETTER[key] > 0 else words[1]
 
 
-def part_c(R):
+def part_c(R, miss):
+    """miss: the cash rows that were not matched. They stay in their Holm families, so the families keep the size the plan gives them"""
     out = {}
+
+    def strike(t, row):
+        if row in miss:
+            t["verdict"] = "not matched, no verdict"
     for d in DESIGNS:
         for y in PAYS:
             none = R["none.tax" if y == "tax" else "none"]
@@ -83,6 +107,7 @@ def part_c(R):
             holm(list(fam.values()))
             for (k, c), t in fam.items():
                 judge(t, k, none, ("better", "worse", "no material difference"))
+                strike(t, base + c)
             out[base[:-1]] = {c: {k: fam[k, c] for k in PRIMARY} for c in CASH}
     kids = {}
     for y in PAYS:
@@ -97,14 +122,16 @@ def part_c(R):
         holm(list(fam.values()))
         for q, t in fam.items():
             judge(t, q[3], none, ("better", "worse", "no material difference"))
+            strike(t, f"{q[0]}.{y}.{q[1]}")
         kids[y] = {"|".join(q): t for q, t in fam.items()}
     # Amendment 1: the design at full backing against cash that is backed by half or not at all (its own Holm family per design)
     uneven = {}
     for d in DESIGNS:
         fam = {(k, y, c): boot(R[d + ".a1.cco"][k] - R[f"{d}.{y}.{c}"][k]) for y in ("a0.5", "a0") for c in CASH for k in PRIMARY}
         holm(list(fam.values()))
-        for (k, _, _), t in fam.items():
+        for (k, y, c), t in fam.items():
             judge(t, k, R["none"], ("better", "worse", "no material difference"))
+            strike(t, f"{d}.{y}.{c}")
         uneven[d] = {"|".join(q): t for q, t in fam.items()}
     return {"design minus cash": out, "design at full backing minus cash at less": uneven, "children": kids}
 
@@ -177,10 +204,19 @@ if __name__ == "__main__":
         sys.exit("rule 6: stopped")
     if len(cells) < 12 and "--partial" not in sys.argv:
         sys.exit(f"{len(cells)} of 12 cells complete; --partial checks what is there and writes no table")
+    miss = unmatched(folder)
+    for (part, env, y) in cells:
+        if part == "C" and (env, y) not in miss:
+            sys.exit(f"no amounts file for {env} {y}")
+    for q, rows in sorted(miss.items()):
+        for row, x in rows.items():
+            print(f"not matched, no verdict: {q[0]} {q[1]} {row}, cost {100 * (x - 1):+.1f}% from its target")
     res = {}
     for (part, env, y), R in sorted(cells.items()):
         t = {"means": {r: {k: float(v.mean()) for k, v in R[r].items()} for r in R}}
-        t.update(part_c(R) if part == "C" else part_p(R))
+        t.update(part_c(R, miss[env, y]) if part == "C" else part_p(R))
+        if part == "C":
+            t["not matched"] = miss[env, y]
         res[f"{part}-{env}-{y}"] = t
     if out and len(cells) == 12:
         json.dump(res, open(out, "w"), indent=1)
