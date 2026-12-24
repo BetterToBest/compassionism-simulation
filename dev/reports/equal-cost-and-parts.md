@@ -16,12 +16,27 @@ The first version of this report overstated the inflation of cash that is half b
 
 What changed:
 - **The full-coverage design still raises prices less than cash of the same total cost, but by far less than first reported:** 7 points a year in the row above, not 38. It keeps its lead in median wealth in all six settings at half backing, and in three of six with no backing (first reported: all six).
-- **The opt-in design has no inflation advantage over cash of the same total cost.** It is level or worse in every setting. Its lead in median wealth is gone too, in all but one comparison at half backing.
+- **The opt-in design has no inflation advantage over cash of the same total cost under the published rule.** It is level or worse in every setting. The second reading below points the other way, so this result is not settled. Its lead in median wealth is gone too, in all but one comparison at half backing.
 - **Cash of the same total cost now does better on the share with too little wealth** in more settings than first reported.
 
 What did not change: the share below the cost of living, comparisons where both sides are fully backed or paid for by a contribution, every figure for the designs themselves, the five parts, and the result for children below 30 days of basic living, which holds in every rerun comparison. For adults below 30 days of basic living, two of the 96 verdicts move, both slightly in the designs' favour. The first figures are kept in `data/studies/cp-means.json`, marked as superseded.
 
-**What still favours the designs in these rows.** In the designs, project work and reinvestment count as new output even in the rows called "not backed". Cash has no such term, so part of the remaining inflation gap comes from that assumption. There is also a rule that works against the designs: the Basic Units people spend are counted as new money but not as income. A second reading that counts every dollar of support as income on both sides is being run and will be added here.
+**What still favours the designs in these rows.** In the designs, project work and reinvestment count as new output even in the rows called "not backed". Cash has no such term, so part of the remaining inflation gap comes from that assumption. There is also a rule that works against the designs: the Basic Units people spend are counted as new money but not as income. The second reading below removes that rule.
+
+**A second reading: every dollar of support counted as income.** Both designs and all the cash rows were run again, 500 runs each, with the Basic Units people spend counted as income too, and the cash amounts matched again. This reading was planned as a check beside the results. It supplies no verdicts.
+
+| Reference, 20 years, same total cost, half backed | Inflation, published rule | Inflation, second reading |
+|---|---|---|
+| **Full-coverage design** | 20.0 points a year | 17.2 |
+| Basic income | 27.2 | 27.5 |
+| Negative income tax | 28.9 | 29.2 |
+| **Opt-in design** | 19.0 | 16.6 |
+| Basic income | 18.1 | 18.3 |
+| Negative income tax | 19.2 | 19.4 |
+
+- **The opt-in design's inflation result depends on this choice.** Under the published rule its inflation is level with cash of the same total cost or worse. In the second reading it is lower than under both cash designs in all six settings, by 0.6 to 3.0 points a year at half backing and by 1.0 to 5.3 with no backing. So the model does not settle whether the opt-in design raises prices less than cash of the same total cost.
+- **The full-coverage design's lower inflation does not depend on it.** Against cash of the same total cost its lead grows, to between 8.5 and 15.2 points a year at half backing.
+- **Nothing changes direction for children, or for adults below 30 days of basic living.** Of 768 comparisons, 24 change direction: 18 are the opt-in design's inflation. The other six are small differences: four in the opt-in design's median wealth and two in the share with too little wealth.
 
 ## In short
 - **Against cash with the same total cost, neither design is better overall.** Fully backed, the full-coverage design leaves the typical household with more wealth than a basic income does. The basic income leaves fewer people below the cost of living and fewer with too little wealth. Below 30 days of basic living there is no material difference.

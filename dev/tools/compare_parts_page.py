@@ -148,8 +148,9 @@ if __name__ == "__main__":
     R, amounts = json.load(open(args[0])), {}
     for f in glob.glob(os.path.join(args[1], "**", "amounts-*.json"), recursive=True):
         amounts.update(json.load(open(f))["amounts"])
-    if len(R) != 12 and "--draft" not in sys.argv:
-        sys.exit(f"{len(R)} of 12 cells")
+    cells = sum(k != "second reading" for k in R)
+    if cells != 12 and "--draft" not in sys.argv:
+        sys.exit(f"{cells} of 12 cells")
     bad = 0
     for name, text in build(R, amounts).items():
         path = os.path.join(ROOT, name)
