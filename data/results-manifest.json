@@ -44,9 +44,13 @@
    "doi": "10.5281/zenodo.25543790",
    "url": "https://doi.org/10.5281/zenodo.25543790",
    "host": "zenodo",
-   "status": "draft, not yet published",
+   "status": "published (CC BY 4.0)",
    "title": "Compassionism Simulation: audit reruns and checks",
-   "related": "10.5281/zenodo.24636474 (results record, version 2, full at 100 files)"
+   "related": "10.5281/zenodo.24636474 (results record, version 2, full at 100 files)",
+   "published": "2026-12-22",
+   "record_url": "https://zenodo.org/records/25543790",
+   "files": 16,
+   "concept_doi": "10.5281/zenodo.25543789"
   }
  },
  "folders": {
