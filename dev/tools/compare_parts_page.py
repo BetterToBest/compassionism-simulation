@@ -18,11 +18,11 @@ PART = {"C": "Basic Units and conversion", "F": "Public Trust Foundations", "H":
 OUT = {"bNAPy": "below 30 days of basic living (points)", "fgt0PY": "below the cost of living (points)", "ppovA": "too little wealth (points)", "wtMedE": "median real wealth (dollars)", "endoAnn": "inflation (points a year)"}
 KIDS = {"hhCostKidPY": "children below the cost of living (points)", "hhBleiKidPY": "children below 30 days of basic living (points)", "hhWlthKidEnd": "children in families with too little wealth, last year (points)"}
 KIND = {"alone": "alone", "last in": "added last", "shapley": "average over all orders", "interaction": "pair"}
-META = {"prereg": "prereg/2026-12-equal-cost-and-parts.md (research-update; Amendment 1)", "report": "dev/reports/equal-cost-and-parts.md", "engine": "50bc51d", "seeds": 500,
+META = {"prereg": "prereg/2026-12-equal-cost-and-parts.md (research-update; Amendments 1 and 2)", "report": "dev/reports/equal-cost-and-parts.md", "engine": "50bc51d", "seeds": 500,
         "rows": "three environments, 20 and 40 years", "resultsFolders": "cparts-<part>-<env>-<years>-50bc51d", "deposit": "deposit reserved as DOI 10.5281/zenodo.25592678",
         "command": "node runner/jobs/compare-parts.js, then python3 dev/tools/compare_parts_tables.py DIR --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
-        "limit": "giving cash and the programme the same backed share is an assumption made so that they can be compared, not a finding; so is the programme's own backing. CORRECTION IN PROGRESS (Dec 24, 2026): do not use rows in which the cash design is half backed or not backed; its payments were left out of the income that new money is divided by, so its inflation is overstated"}
+        "limit": "giving cash and the programme the same backed share is an assumption made so that they can be compared, not a finding; so is the programme's own backing; rows with cash half backed or not backed were run again on Dec 24, 2026 with the payments counted as income (Amendment 2), and the first ones are kept in cp-means as 'equal cost, first published (superseded)'"}
 
 
 def num(k, v):
@@ -55,6 +55,7 @@ def tally(ts):
 def build(R, amounts):
     C = {c: R[f"C-{c[0]}-{c[1]}"] for c in CELLS if f"C-{c[0]}-{c[1]}" in R}
     P = {c: R[f"P-{c[0]}-{c[1]}"] for c in CELLS if f"P-{c[0]}-{c[1]}" in R}
+    S = {c: R["second reading"][f"{c[0]}-{c[1]}"] for c in CELLS if "second reading" in R}      # Amendment 2, item 5
     files, head = {}, ["environment", "years"]
     tail = ["difference", "lo95", "hi95", "adjusted p", "verdict"]
     rows = [[ENV[e], y, DESIGN[d], PAY[p], PAY[p], CASH[c], OUT[k]] + est(t) for (e, y), r in C.items() for d in DESIGN for p in PAY for c in CASH for k in OUT for t in [r["design minus cash"][f"{d}.{p}"][c][k]]]
@@ -75,6 +76,12 @@ def build(R, amounts):
         for (e, y), r in cells.items():
             for name, m in r["means"].items():
                 rows.append([part, ENV[e], y, name, amounts.get(f"{e}.{y}.{name}")] + [float(f"{m[k]:.7g}") if k in m and m[k] == m[k] else None for k in keys])
+    for (e, y), r in C.items():
+        for name, m in r.get("superseded", {}).items():
+            rows.append(["equal cost, first published (superseded)", ENV[e], y, name, None] + [float(f"{m[k]:.7g}") if k in m and m[k] == m[k] else None for k in keys])
+    for (e, y), r in S.items():
+        for name, m in r["means"].items():
+            rows.append(["equal cost, all support counted as income (second reading)", ENV[e], y, name, None] + [float(f"{m[k]:.7g}") if k in m and m[k] == m[k] else None for k in keys])
     files["data/studies/cp-means.json"] = columns("cp-means", "The mean of every row and every outcome recorded", ["part", *head, "row", "payment per adult a year"] + keys, rows)
 
     # the tables, once as Markdown for the report and once as HTML for the page
@@ -98,6 +105,22 @@ def build(R, amounts):
                         x[2 + i] += {"better": " (design better)", "worse": " (cash better)", "not matched, no verdict": " (not matched)"}.get(v, "")
                     body.append(x)
                 T.append((f"{SHOWN[d]}, paid for by {PAY[p]}: {ENV[e]}, {y} years", False, ["", "Cost per adult a year"] + list(OUT.values()), body))
+    for (e, y), r in C.items():
+        if "superseded" not in r:
+            continue
+        m, old, two = r["means"], r["superseded"], S.get((e, y), {}).get("means")
+        body = []
+        for d in DESIGN:
+            for p in ("a0.5", "a0"):
+                g = m[f"{d}.{p}.cco"]
+                body.append([SHOWN[d], PAY[p].split(", ")[1], "", num("endoAnn", g["endoAnn"])] + ([num("endoAnn", two[f"{d}.{p}.cco"]["endoAnn"])] if two else []) + [num("ppovA", g["ppovA"]), num("fgt0PY", g["fgt0PY"]), "", num("wtMedE", g["wtMedE"])])
+                for c in CASH:
+                    o, n, v = old[f"{d}.{p}.{c}"], m[f"{d}.{p}.{c}"], r["design minus cash"][f"{d}.{p}"][c]
+                    mark = lambda k: {"better": " (design better)", "worse": " (cash better)", "not matched, no verdict": " (not matched)"}.get(v[k]["verdict"], "")
+                    body.append([CASH[c], PAY[p].split(", ")[1], num("endoAnn", o["endoAnn"]), num("endoAnn", n["endoAnn"]) + mark("endoAnn")] + ([num("endoAnn", two[f"{d}.{p}.{c}"]["endoAnn"])] if two else [])
+                                + [num("ppovA", n["ppovA"]) + mark("ppovA"), num("fgt0PY", n["fgt0PY"]) + mark("fgt0PY"), num("wtMedE", o["wtMedE"]), num("wtMedE", n["wtMedE"]) + mark("wtMedE")])
+        T.append((f"Half backed and not backed, corrected: {ENV[e]}, {y} years", False, ["", "Backing", "Inflation, first published (points a year)", "Inflation, corrected"] + (["Inflation, if Basic Units count as income too"] if two else [])
+                  + ["too little wealth (points)", "below the cost of living (points)", "Median real wealth, first published", "Median real wealth, corrected"], body))
     for d in DESIGN:
         for (e, y), r in P.items():
             T.append((f"What each part adds, {SHOWN[d].lower()}: {ENV[e]}, {y} years", False, ["Part", "Measure"] + list(OUT.values()),
@@ -107,7 +130,7 @@ def build(R, amounts):
         T.append((f"Children, paid for by new money, fully backed: {ENV[e]}, {y} years", False, [""] + list(KIDS.values()),
                   [["No programme"] + [num(k, m["none"][k]) for k in KIDS]] + [[name] + [num(k, m[f"{d}.a1.{c}"][k]) for k in KIDS] for d in DESIGN for c, name in [("cco", SHOWN[d])] + [(c, CASH[c] + " as the " + SHOWN[d].lower()) for c in CASH]]))
     files["dev/reports/equal-cost-and-parts-tables.md"] = "# Tables of the equal-cost and parts study\n\nWritten by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-parts.md`. Six cells: three environments, 20 and 40 years. " \
-        "\"Better\" and \"worse\" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.\n\n**Correction in progress (Dec 24, 2026).** Do not use the rows in which cash is half backed or not backed: its inflation is overstated (the reason is at the top of `equal-cost-and-parts.md`).\n" \
+        "\"Better\" and \"worse\" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.\n\nRows in which cash is half backed or not backed are the corrected ones (Dec 24, 2026; the reason is in `equal-cost-and-parts.md`).\n" \
         + "".join(f"\n## {t}\n\n|{'|'.join(h)}|\n|{'---|' * len(h)}\n" + "".join(f"|{'|'.join(b)}|\n" for b in body) for t, _, h, body in T)
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
     html = "".join(f'<details{" open" if o else ""}><summary>{esc(t)}</summary><div class="fx-tw"><table class="fx-table"><thead><tr>' + "".join(f'<th scope="col">{esc(h)}</th>' for h in hs) + "</tr></thead><tbody>"

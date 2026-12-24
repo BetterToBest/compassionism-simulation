@@ -797,6 +797,16 @@ function tbUnitSuite(){
     var b = tbRun(PR.baseline(), 1, o, S).res;
     return {pass:Math.abs(r1.endoAnn - b.endoAnn) < 1e-12 && r0.endoAnn > r5.endoAnn && r5.endoAnn > r1.endoAnn, detail:'endogenous inflation at aT 1 / 0.5 / 0: ' + [r1, r5, r0].map(function(r){ return (r.endoAnn*100).toFixed(2); }).join(' / ') + ' pt/yr (Baseline ' + (b.endoAnn*100).toFixed(2) + ')'};
   });
+  t("the income new money is divided by (yc, Dec 24, 2026): unset as released; 'cash' adds the design's cash, so year 1's price step is U/(Y + cash) by hand and inflation is lower; a run without cash and a fully backed one do not change; 'all' also adds the Basic Units spent; any other value is refused (seed 1)", function(){
+    var S = S1(FI, 1), g = {part:FI.partRate, pth:FI.pthUptake}, run = function(p, o){ return tbRun(p, 1, Object.assign({grp:g, aT:0}, o), S); }, m = {fin:'money', essMatched:true}, u = PR.ubi(6000), src = {fin:'source'}, bad = [];
+    var a = run(u, m), b = run(u, Object.assign({yc:'cash'}, m)), n = pyIncome('all', 100, {cash:10, bu:5}) === 115 && pyIncome('cash', 100, {cash:10, bu:5}) === 110 && pyIncome(undefined, 100, {cash:10, bu:5}) === 100;
+    if (!n) bad.push('the sum'); var p0 = a.path[0], q0 = b.path[0]; if (!(Math.abs(q0.Y - p0.Y - q0.U) < 1e-6*q0.Y)) bad.push('year 1 income: ' + p0.Y + ', ' + q0.Y + ', new money ' + q0.U);
+    if (!(Math.abs(b.path[1].PG - (1 + q0.U/q0.Y)) < 1e-12)) bad.push('the price step'); if (!(b.res.endoAnn < a.res.endoAnn)) bad.push('inflation');
+    if (run(u, Object.assign({}, m, {aT:1})).res.endoAnn !== run(u, Object.assign({}, m, {aT:1, yc:'cash'})).res.endoAnn) bad.push('fully backed');
+    var c = run(PR.cco(), src).res, d = run(PR.cco(), Object.assign({yc:'cash'}, src)).res, e = run(PR.cco(), Object.assign({yc:'all'}, src)).res; if (c.endoAnn !== d.endoAnn || c.f0 !== d.f0) bad.push('the design'); if (!(e.endoAnn < c.endoAnn)) bad.push("'all'");
+    var r = false; try { pyIncome('x', 1, {cash:0, bu:0}); } catch (x){ r = true; } if (!r) bad.push('refusal');
+    return {pass:!bad.length, detail:bad.join('; ') || 'UBI $6,000, not backed: ' + (a.res.endoAnn*100).toFixed(2) + ' points a year as released, ' + (b.res.endoAnn*100).toFixed(2) + ' with the cash counted'};
+  });
   t('cost ledger: a UBI costs its amount; an endowment costs W x eligible share / years; grocery at zero cover costs nothing and equals the Baseline (seed 1, fin none)', function(){
     var S = S1(FI, 1), o = {fin:'none', essMatched:true}, u = tbRun(PR.ubi(5000), 1, o, S).res, e = tbRun(PR.endow(20000), 1, o, S).res, g = tbRun(PR.groc(0, 0), 1, o, S).res, b = tbRun(PR.baseline(), 1, o, S).res;
     RNG = mulberry32(1 + 700003); var el = makeLatentPopulation(FI.nAgents).filter(function(l){ return l.wealth < TB_ENDOW_THRESH; }).length/FI.nAgents;
