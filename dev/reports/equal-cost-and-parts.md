@@ -2,6 +2,13 @@
 
 Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (reserved; the record is waiting to be published).
 
+## Correction in progress (Dec 24, 2026): cash that is not fully backed
+**Do not use this study's comparisons with cash that is half backed or not backed.** The model raises prices by the year's unbacked new money divided by the year's cash income. That income counted wages, converted dollars and Social Security, but left out the basic income and the negative income tax payments. So the model made this cash look more inflationary than its own rule says, which lowered the real value of savings under it. A first check with the payments counted (20 paired runs, Reference environment, 20 years, basic income of the same total cost as the full-coverage design, half backed) brings its inflation down from 58 to 27 points a year, against 20 for the design. For the opt-in design the inflation advantage disappears.
+
+- **Affected:** every comparison with a basic income or a negative income tax paid for by new money that is half backed or not backed: inflation, wealth, poverty and children. This includes the comparison of the fully backed design with less-backed cash.
+- **Not affected:** comparisons where both sides are fully backed, those paid for by a contribution, every figure for the two designs themselves, and the five-parts results.
+- **Next:** the affected comparisons are being run again with the payments counted, all 500 runs, and will replace the ones below. The first figures will stay on record.
+
 ## In short
 - **Against cash with the same total cost, neither design is better overall.** Fully backed, the full-coverage design leaves the typical household with more wealth than a basic income does. The basic income leaves fewer people below the cost of living and fewer with too little wealth. Below 30 days of basic living there is no material difference.
 - **Against cash that costs only what the Basic Units cost, the full-coverage design does better.** This holds on every measure of poverty and wealth against a basic income, with full backing, in every environment and at both lengths. The design also moves far more money in this comparison, because its conversion is not counted.

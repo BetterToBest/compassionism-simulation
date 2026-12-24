@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 24, 2026): cash payments missing from the income that prices respond to
+
+- **A defect in comparisons with cash that is not fully backed.** The price rule divides new money by the year's cash income, and that income left out a basic income and a negative income tax. Their inflation was overstated, and the savings kept under them understated, in the equal-cost study's half-backed and not-backed rows and in Part 1 of the compare page (release v5.6, money created). Notices are on both. Fully backed rows, rows paid for by a contribution and every figure for Compassionism itself are not affected. The affected rows are being run again.
+- **Two part names corrected** in the equal-cost results: Public Trust Foundations and Social Zone Harmonization. No figure changes.
+
 ## Between releases (Dec 24, 2026): the same money spent differently, and the findings page's study tables
 
 The engine is unchanged and no earlier figure changes.

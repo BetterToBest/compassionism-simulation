@@ -22,7 +22,7 @@ META = {"prereg": "prereg/2026-12-equal-cost-and-parts.md (research-update; Amen
         "rows": "three environments, 20 and 40 years", "resultsFolders": "cparts-<part>-<env>-<years>-50bc51d", "deposit": "deposit reserved as DOI 10.5281/zenodo.25592678",
         "command": "node runner/jobs/compare-parts.js, then python3 dev/tools/compare_parts_tables.py DIR --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
-        "limit": "giving cash and the programme the same backed share is an assumption made so that they can be compared, not a finding; so is the programme's own backing"}
+        "limit": "giving cash and the programme the same backed share is an assumption made so that they can be compared, not a finding; so is the programme's own backing. CORRECTION IN PROGRESS (Dec 24, 2026): do not use rows in which the cash design is half backed or not backed; its payments were left out of the income that new money is divided by, so its inflation is overstated"}
 
 
 def num(k, v):
@@ -107,7 +107,7 @@ def build(R, amounts):
         T.append((f"Children, paid for by new money, fully backed: {ENV[e]}, {y} years", False, [""] + list(KIDS.values()),
                   [["No programme"] + [num(k, m["none"][k]) for k in KIDS]] + [[name] + [num(k, m[f"{d}.a1.{c}"][k]) for k in KIDS] for d in DESIGN for c, name in [("cco", SHOWN[d])] + [(c, CASH[c] + " as the " + SHOWN[d].lower()) for c in CASH]]))
     files["dev/reports/equal-cost-and-parts-tables.md"] = "# Tables of the equal-cost and parts study\n\nWritten by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-parts.md`. Six cells: three environments, 20 and 40 years. " \
-        "\"Better\" and \"worse\" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.\n" \
+        "\"Better\" and \"worse\" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.\n\n**Correction in progress (Dec 24, 2026).** Do not use the rows in which cash is half backed or not backed: its inflation is overstated (the reason is at the top of `equal-cost-and-parts.md`).\n" \
         + "".join(f"\n## {t}\n\n|{'|'.join(h)}|\n|{'---|' * len(h)}\n" + "".join(f"|{'|'.join(b)}|\n" for b in body) for t, _, h, body in T)
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
     html = "".join(f'<details{" open" if o else ""}><summary>{esc(t)}</summary><div class="fx-tw"><table class="fx-table"><thead><tr>' + "".join(f'<th scope="col">{esc(h)}</th>' for h in hs) + "</tr></thead><tbody>"

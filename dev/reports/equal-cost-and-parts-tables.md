@@ -2,6 +2,8 @@
 
 Written by `dev/tools/compare_parts_page.py`; the reading is in `equal-cost-and-parts.md`. Six cells: three environments, 20 and 40 years. "Better" and "worse" are the design's, by the rule fixed beforehand (adjusted p below 0.05, the interval excludes zero, and the difference is material: 1 point, or 5% of the no-programme median wealth). Every estimate with its interval is in `data/studies/cp-*.json`.
 
+**Correction in progress (Dec 24, 2026).** Do not use the rows in which cash is half backed or not backed: its inflation is overstated (the reason is at the top of `equal-cost-and-parts.md`).
+
 ## Against cash, all six cells: full-coverage design
 
 |Paid for by|Cash design|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation|
