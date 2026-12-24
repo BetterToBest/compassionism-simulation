@@ -1,0 +1,91 @@
+# The same money spent differently, what each part adds, and children
+
+Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (reserved; the record is waiting to be published).
+
+## In short
+- **Against cash with the same total cost, neither design is better overall.** Fully backed, the full-coverage design leaves the typical household with more wealth than a basic income does. The basic income leaves fewer people below the cost of living and fewer with too little wealth. Below 30 days of basic living there is no material difference.
+- **Against cash that costs only what the Basic Units cost, the full-coverage design does better.** This holds on every measure of poverty and wealth against a basic income, with full backing, in every environment and at both lengths. The design also moves far more money in this comparison, because its conversion is not counted.
+- **The Basic Units and their conversion do almost all the work.** Of the five parts' combined effect on poverty and wealth, they carry 96% or more in the full-coverage design and 82% to 98% in the opt-in design. In this model the other four parts add little beyond them.
+- **Children gain a great deal under both designs when new money pays.** They also gain under cash. At keeping children above 30 days of basic living, both designs do better than every cash design tested, whichever way the money is raised.
+
+## An assumption behind every comparison
+The runs give cash the same backing as the programme: if the programme's money is fully matched by new output, so is the cash. **That is an assumption, made so that the two can be compared, and it is generous to cash.** In the framework the backing is supposed to come from how Basic Units work: conversion is tied to work and projects, spending is limited to essentials, there are safeguards, and communities take part. A basic income has none of these, and would most likely be introduced from the top down. A change in total output would not show that difference.
+
+The programme's own full backing is an assumption too. The model does not show that safeguards or participation produce the output. So both are also run at half backing and at none, and one table sets the fully backed design beside cash with less backing.
+
+**A difference of design, not a measured result.** Basic Units are received, but can be spent only on essentials. Converted dollars can be spent on anything, but are earned through project work. A basic income is neither limited nor earned. The model does not track what cash is spent on beyond the household's budget, so it says nothing about misuse, and nothing about what taxpayers would support.
+
+## Two sizes of "the same cost"
+About three quarters of the full-coverage design's cost is conversion, in which existing dollars are exchanged at face value. A basic income as large as the whole programme is about $81,000 per adult a year, which no one proposes. One as large as the Basic Units alone, about $17,000, leaves the conversion out. Neither is a complete test, so both are always shown.
+
+Reference environment, 20 years, new money, fully backed:
+
+| | Cost per adult a year | Below 30 days of basic living | Below the cost of living | Too little wealth | Median real wealth | Inflation a year |
+|---|---|---|---|---|---|---|
+| No programme | $0 | 20.3% | 36.4% | 25.1% | $224,185 | 0.0 points |
+| **Full-coverage design** | $80,835 | 1.0% | 3.5% | 6.2% | $434,102 | 0.2 |
+| Basic income, same total cost | $81,131 | 0.0% | 0.8% | 3.1% | $415,245 | 0.2 |
+| Negative income tax, same total cost | $81,014 | 0.0% | 0.4% | 2.2% | $392,613 | 0.2 |
+| Basic income, cost of the Basic Units only | $16,758 | 12.2% | 24.6% | 19.3% | $265,457 | 0.1 |
+| Negative income tax, cost of the Basic Units only | $16,648 | 1.7% | 18.2% | 17.8% | $260,271 | 0.1 |
+| **Opt-in design** | $38,267 | 8.0% | 16.0% | 14.3% | $323,882 | 0.1 |
+| Basic income, same total cost | $38,138 | 0.0% | 9.8% | 11.6% | $319,526 | 0.1 |
+| Negative income tax, same total cost | $38,013 | 0.0% | 3.2% | 7.8% | $303,054 | 0.2 |
+| Basic income, cost of the Basic Units only | $12,107 | 14.8% | 27.8% | 21.1% | $253,412 | 0.1 |
+| Negative income tax, cost of the Basic Units only | $12,070 | 6.2% | 26.0% | 20.4% | $249,731 | 0.1 |
+
+## What wins and what loses
+**Same total cost, new money.**
+- *Fully backed:* cash leaves fewer people below the cost of living and fewer with too little wealth; the full-coverage design leaves higher median wealth. Inflation is about the same.
+- *Half backed or not backed:* cash still wins on the cost of living, and the difference in the share with too little wealth mostly disappears. The full-coverage design wins on median wealth and by a wide margin on inflation. In the Reference environment over 20 years at half backing, prices rise by 20.0 points a year under the design and 57.9 under the basic income.
+- *The opt-in design* loses to cash of the same cost on both poverty lines in most of the six combinations of environment and length. People who do not join get nothing from it, and cash reaches everyone.
+
+**Same total cost, paid for by a contribution.** The order turns for the full-coverage design. It does better than a basic income on the cost of living and on median wealth in five of the six, on the share with too little wealth in all six, and worse on basic living in all six. A cash design this large needs a contribution that takes back much of what it pays. The opt-in design paid for this way has mixed results, and in the Reference environment over 20 years more people are below the cost of living with it (43.6%) than with no programme (37.0%).
+
+**Cost of the Basic Units only.** With new money, both designs do better than a basic income on both poverty lines and on the share with too little wealth, and on median wealth in nearly every case. Against a negative income tax the full-coverage design is better on the cost of living and both wealth measures, and level or better on basic living. The opt-in design is worse than it on basic living in the Reference environment. With less than full backing the designs raise prices more, because they create more money. Paid for by a contribution, the opt-in design leaves more people below the cost of living than cash of this size in four of the six.
+
+**When the design is fully backed and cash is not.** This is the reading closest to the framework's own claim. The designs then win clearly on inflation, and the full-coverage design on median wealth. Cash of the same total cost is still level or better on both poverty lines. So the poverty result does not rest on the equal-backing assumption, and the inflation result does.
+
+**Where "does better overall" is justified.** The plan allows that phrase only if a design wins at least one main measure and loses none, in all three environments and at both lengths. At the same total cost no comparison qualifies when both sides have the same backing. At the cost of the Basic Units only, these do: the full-coverage design against both kinds of cash, fully backed or paid for by a contribution, and the opt-in design against a basic income, fully backed.
+
+**Work, a secondary measure.** At the same total cost more people stay employed under the design: 79.0% in the Reference environment over 20 years, against 72.8% with the basic income and 67.9% with the negative income tax (82.5% with no programme).
+
+## What each part adds
+Each part was switched on and off in all 32 combinations, fully backed.
+
+- **Basic Units and conversion** carry nearly all of the gain on every measure.
+- **The citizens' portal** lowers the share below the cost of living by 1.2 points on its own (full table: Reference, 20 years). The gain is larger over 40 years (1.9 points). Added last to the opt-in design it still helps in the Adverse environment, and in the Stress environment over 40 years. Added last to the full-coverage design it adds nothing measurable, and over 20 years median wealth ends about $12,000 lower in the Reference and Adverse environments.
+- **Housing trusts** help children in the opt-in design. Added last, they lower the share of children below 30 days of basic living by 1.7 points (Reference) and about 2 points (Adverse).
+- **Pass-Through Funding and safe zones** have no measurable effect on the five main measures. In the opt-in design, Pass-Through Funding added last raises the share of children below the cost of living by 1.1 points in the Reference environment and 1.6 in the Adverse, over 20 years.
+
+**One synergy, and several overlaps.** Basic Units and housing trusts together do more than the sum of the two for one outcome: children below 30 days of basic living, in the opt-in design, in the Reference and Adverse environments. No pair reinforces another on the five main measures. Basic Units and the citizens' portal overlap: each helps some of the same people, so together they do less than the sum. Basic Units and Pass-Through Funding overlap for children's cost of living in the opt-in design, over 20 years.
+
+**What this does not say.** "No measurable effect" is about this model. Safe zones serve people without homes, who are few among 500 simulated adults. Pass-Through Funding pays for community projects whose cultural and civic value the model does not count. The parts were measured on poverty, wealth and prices, not on everything they are meant to do.
+
+## Children
+Reference environment, 20 years, new money, fully backed:
+
+| | Below the family's cost of living | Below 30 days of basic living | Family has too little wealth, last year |
+|---|---|---|---|
+| No programme | 47.6% | 28.0% | 35.0% |
+| Full-coverage design | 5.3% | 1.0% | 4.6% |
+| Basic income, same total cost | 5.5% | 5.5% | 6.1% |
+| Negative income tax, same total cost | 3.4% | 4.0% | 4.4% |
+| Opt-in design | 19.4% | 7.7% | 15.4% |
+| Basic income, same total cost | 20.8% | 14.2% | 17.5% |
+| Negative income tax, same total cost | 15.5% | 11.4% | 14.0% |
+
+- Both designs keep more children above 30 days of basic living than every cash design, at both sizes, in every environment, at both lengths and for all four ways of paying (the one unmatched comparison aside).
+- On the cost of living a negative income tax of the same total cost does better in the Reference environment when both are fully backed.
+- Paid for by a contribution, the full-coverage design still helps children on all three measures. The opt-in design leaves more children below the cost of living than no programme does in three of the six (52.3% against 49.7% in the Reference environment over 20 years).
+
+## Checks
+- The rows that both halves of the study share are identical, and the designs' averages equal the published release figures. The check compared 768 series and 120 published averages and found no difference.
+- **One comparison has no verdict.** In the Stress environment over 40 years, the negative income tax sized to the opt-in design's Basic Units at half backing cost 3.6% more than its target (the tolerance is 0.3%). The plan says such a cell gets no verdict. The search was not repeated to force a match.
+- Verdicts need an adjusted p-value below 0.05, an interval that excludes zero, and a difference of at least 1 point (or 5% of the no-programme median wealth).
+
+## Limits
+- Model results, not forecasts. No independent economist has reviewed the model.
+- The basic income and the negative income tax are simple versions, not any particular proposal.
+- Intervals cover the model's randomness, not doubt about its assumptions.
+- The model's version of today's safety net is weaker than the real one (see `history-and-child-credit.md`), so gains over "no programme" are likely overstated for every row, cash included.

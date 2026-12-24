@@ -1395,6 +1395,7 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Alternatives.** Full cost only (the earlier study's rule; it sets a basic income of about $81,000 per adult a year). Net new money only (needs a view on which conversion dollars are new). Endowments (millions of dollars per person at these costs; left out).
 - **Why.** Neither size alone is a fair test, and the choice would otherwise decide the answer.
 - **Where.** `runner/jobs/compare-parts.js`, `runner/kaggle/compare-parts/`; rules fixed before any result in research-update `prereg/2026-12-equal-cost-and-parts.md`. No engine change.
+- **Result (Dec 24).** Report `dev/reports/equal-cost-and-parts.md`; summary `dev/runs/equal-cost/`; page data `data/studies/cp-*.json`, written with `dev/tools/compare_parts_page.py`.
 - **A cell that could not be matched (Dec 24).** In the 40-year Stress run, one of 32 cash amounts missed its cost target (the negative income tax at Basic Unit cost beside the relief design, half backed: $5,404 a year against $5,217, 3.6% over; the tolerance is 0.3%). The preregistration says such a cell is reported as not matched and gives no verdict, but the runner stopped the whole job. The runner now goes on, and the tables mark the cell. The search itself was not changed, since its rule was fixed beforehand; no outcome had been read.
 
 ## The history check on the release, and the 2021 child tax credit (Dec 22, 2026)
