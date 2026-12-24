@@ -2,12 +2,26 @@
 
 Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (reserved; the record is waiting to be published).
 
-## Correction in progress (Dec 24, 2026): cash that is not fully backed
-**Do not use this study's comparisons with cash that is half backed or not backed.** The model raises prices by the year's unbacked new money divided by the year's cash income. That income counted wages, converted dollars and Social Security, but left out the basic income and the negative income tax payments. So the model made this cash look more inflationary than its own rule says, which lowered the real value of savings under it. A first check with the payments counted (20 paired runs, Reference environment, 20 years, basic income of the same total cost as the full-coverage design, half backed) brings its inflation down from 58 to 27 points a year, against 20 for the design. For the opt-in design the inflation advantage disappears.
+## Corrected (Dec 24, 2026): cash that is not fully backed
+The first version of this report overstated the inflation of cash that is half backed or not backed, and so overstated the designs' advantage over it. The model raises prices by the year's unbacked new money divided by the year's cash income, and that income left out the basic income and negative income tax payments themselves. All 96 affected comparisons were run again, 500 runs each, with the payments counted. The plan for the rerun was written down first (Amendment 2).
 
-- **Affected:** every comparison with a basic income or a negative income tax paid for by new money that is half backed or not backed: inflation, wealth, poverty and children. This includes the comparison of the fully backed design with less-backed cash.
-- **Not affected:** comparisons where both sides are fully backed, those paid for by a contribution, every figure for the two designs themselves, and the five-parts results.
-- **Next:** the affected comparisons are being run again with the payments counted, all 500 runs, and will replace the ones below. The first figures will stay on record.
+| Reference, 20 years, same total cost | Inflation, first published | Inflation, corrected | Median wealth, first published | Median wealth, corrected |
+|---|---|---|---|---|
+| **Full-coverage design**, half backed | 20.0 points a year | unchanged | $360,008 | unchanged |
+| Basic income, half backed | 57.9 | 27.2 | $297,646 | $329,890 |
+| Negative income tax, half backed | 65.7 | 28.9 | $288,786 | $317,993 |
+| **Opt-in design**, half backed | 19.0 | unchanged | $311,757 | unchanged |
+| Basic income, half backed | 28.2 | 18.1 | $295,132 | $309,399 |
+| Negative income tax, half backed | 30.9 | 19.2 | $287,479 | $301,071 |
+
+What changed:
+- **The full-coverage design still raises prices less than cash of the same total cost, but by far less than first reported:** 7 points a year in the row above, not 38. It keeps its lead in median wealth in all six settings at half backing, and in three of six with no backing (first reported: all six).
+- **The opt-in design has no inflation advantage over cash of the same total cost.** It is level or worse in every setting. Its lead in median wealth is gone too, in all but one comparison at half backing.
+- **Cash of the same total cost now does better on the share with too little wealth** in more settings than first reported.
+
+What did not change: the share below the cost of living, comparisons where both sides are fully backed or paid for by a contribution, every figure for the designs themselves, the five parts, and the result for children below 30 days of basic living, which holds in every rerun comparison. For adults below 30 days of basic living, two of the 96 verdicts move, both slightly in the designs' favour. The first figures are kept in `data/studies/cp-means.json`, marked as superseded.
+
+**What still favours the designs in these rows.** In the designs, project work and reinvestment count as new output even in the rows called "not backed". Cash has no such term, so part of the remaining inflation gap comes from that assumption. There is also a rule that works against the designs: the Basic Units people spend are counted as new money but not as income. A second reading that counts every dollar of support as income on both sides is being run and will be added here.
 
 ## In short
 - **Against cash with the same total cost, neither design is better overall.** Fully backed, the full-coverage design leaves the typical household with more wealth than a basic income does. The basic income leaves fewer people below the cost of living and fewer with too little wealth. Below 30 days of basic living there is no material difference.
@@ -44,12 +58,12 @@ Reference environment, 20 years, new money, fully backed:
 ## What wins and what loses
 **Same total cost, new money.**
 - *Fully backed:* cash leaves fewer people below the cost of living and fewer with too little wealth; the full-coverage design leaves higher median wealth. Inflation is about the same.
-- *Half backed or not backed:* cash still wins on the cost of living, and the difference in the share with too little wealth mostly disappears. The full-coverage design wins on median wealth and by a wide margin on inflation. In the Reference environment over 20 years at half backing, prices rise by 20.0 points a year under the design and 57.9 under the basic income.
+- *Half backed or not backed:* cash still leaves fewer people below the cost of living, and it is level or better on the share with too little wealth. The full-coverage design raises prices less than cash in every setting: in the Reference environment over 20 years at half backing, by 20.0 points a year, against 27.2 under the basic income. It leaves higher median wealth in all six settings at half backing and in three of six with no backing. The opt-in design raises prices as much as cash of the same cost, or more.
 - *The opt-in design* loses to cash of the same cost on both poverty lines in most of the six combinations of environment and length. People who do not join get nothing from it, and cash reaches everyone.
 
 **Same total cost, paid for by a contribution.** The order turns for the full-coverage design. It does better than a basic income on the cost of living and on median wealth in five of the six, on the share with too little wealth in all six, and worse on basic living in all six. A cash design this large needs a contribution that takes back much of what it pays. The opt-in design paid for this way has mixed results, and in the Reference environment over 20 years more people are below the cost of living with it (43.6%) than with no programme (37.0%).
 
-**Cost of the Basic Units only.** With new money, both designs do better than a basic income on both poverty lines and on the share with too little wealth, and on median wealth in nearly every case. Against a negative income tax the full-coverage design is better on the cost of living and both wealth measures, and level or better on basic living. The opt-in design is worse than it on basic living in the Reference environment. With less than full backing the designs raise prices more, because they create more money. Paid for by a contribution, the opt-in design leaves more people below the cost of living than cash of this size in four of the six.
+**Cost of the Basic Units only.** With new money, both designs do better than a basic income on both poverty lines and on the share with too little wealth, and on median wealth in most cases. Against a negative income tax the full-coverage design is better on the cost of living and both wealth measures, and level or better on basic living. The opt-in design is worse than it on basic living in the Reference environment. With less than full backing the designs raise prices more, because they create more money. Paid for by a contribution, the opt-in design leaves more people below the cost of living than cash of this size in four of the six.
 
 **When the design is fully backed and cash is not.** This is the reading closest to the framework's own claim. The designs then win clearly on inflation, and the full-coverage design on median wealth. Cash of the same total cost is still level or better on both poverty lines. So the poverty result does not rest on the equal-backing assumption, and the inflation result does.
 
@@ -82,7 +96,7 @@ Reference environment, 20 years, new money, fully backed:
 | Basic income, same total cost | 20.8% | 14.2% | 17.5% |
 | Negative income tax, same total cost | 15.5% | 11.4% | 14.0% |
 
-- Both designs keep more children above 30 days of basic living than every cash design, at both sizes, in every environment, at both lengths and for all four ways of paying (the one unmatched comparison aside).
+- Both designs keep more children above 30 days of basic living than every cash design, at both sizes, in every environment, at both lengths and for all four ways of paying.
 - On the cost of living a negative income tax of the same total cost does better in the Reference environment when both are fully backed.
 - Paid for by a contribution, the full-coverage design still helps children on all three measures. The opt-in design leaves more children below the cost of living than no programme does in three of the six (52.3% against 49.7% in the Reference environment over 20 years).
 
@@ -91,7 +105,8 @@ The first version of this report, its tables and the compare page misnamed two o
 
 ## Checks
 - The rows that both halves of the study share are identical, and the designs' averages equal the published release figures. The check compared 768 series and 120 published averages and found no difference.
-- **One comparison has no verdict.** In the Stress environment over 40 years, the negative income tax sized to the opt-in design's Basic Units at half backing cost 3.6% more than its target (the tolerance is 0.3%). The plan says such a cell gets no verdict. The search was not repeated to force a match.
+- **Every cash design is now matched on cost.** In the first runs one comparison (Stress, 40 years, the negative income tax sized to the opt-in design's Basic Units, half backed) cost 3.6% more than its target and had no verdict. In the rerun all 96 are within the 0.3% tolerance.
+- With the payments counted, the fully backed rows, the contribution rows and the designs' own rows give exactly the same values as before.
 - Verdicts need an adjusted p-value below 0.05, an interval that excludes zero, and a difference of at least 1 point (or 5% of the no-programme median wealth).
 
 ## Limits
