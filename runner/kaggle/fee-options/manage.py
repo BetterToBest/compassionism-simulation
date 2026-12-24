@@ -1,4 +1,4 @@
-"""manage.py RUNNER_COMMIT [--dry] [--max=N] --keep DIR: the conversion fee study as private Kaggle notebooks, one at a time unless --max=2.
+"""manage.py RUNNER_COMMIT [--dry] [--max=N] [--hold] --keep DIR: the conversion fee study as private Kaggle notebooks, one at a time unless --max=2.
 
 Kaggle holds the state: six slices (environment x horizon), each a notebook named cfee-<env>-<years>-<first seed>[-r<n>],
 whose output holds one file per 50 seeds. Each call reads every slice, reports the pieces done, and starts the next unfinished slices while
@@ -12,6 +12,7 @@ API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettert
 SLICES = [(e, y) for y in ("20", "40") for e in ("ref", "adv", "str")]
 RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
 MAX_RUNNING = min(2, max([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")]))
+HOLD = "--hold" in sys.argv      # make no output call at all (another study is using the account's allowance)
 KEEP = sys.argv[sys.argv.index("--keep") + 1]
 assert re.fullmatch(r"[0-9a-f]{40}", RUNNER)
 
@@ -52,6 +53,8 @@ def fetch(slug):
     """the names of a finished notebook's output files, downloaded into KEEP the first time; None where Kaggle refuses the listing"""
     d, mark = os.path.join(KEEP, slug), os.path.join(KEEP, slug, "FILES.json")
     if not os.path.exists(mark):
+        if HOLD:
+            return None
         try:
             files = outputs(slug)
         except urllib.error.HTTPError as e:
@@ -105,7 +108,7 @@ for e, y in SLICES:
         first = left[0]
     done_all += len(done)
     running += busy
-    print(f"{e} {y}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else f", {slug} finished; Kaggle refuses to list its output, try again in some hours" if refused else ""))
+    print(f"{e} {y}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else f", {slug} finished; its output is not listed yet (refused by Kaggle, or --hold)" if refused else ""))
     if empty >= 2:
         halt.append(f"{e} {y}: two notebooks from seed {first} saved nothing")
     elif len(done) < 10 and not busy and not refused:
