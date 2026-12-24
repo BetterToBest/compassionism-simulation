@@ -6931,6 +6931,13 @@ function pmOpts(o){ o = o || {}; var r = Object.assign({}, PM_DEFAULTS, o); r.th
 /* Pure price rules (tested by priceUnitSuite). */
 function pmEssLevel(D, S, cap, theta){ var s = S*(1 + cap); return s > 0 ? Math.max(0, 1 + theta*(D - s)/s) : 1; }
 function pmGenStep(PG, U, Y, lam){ return Y > 0 ? PG*(1 + lam*U/Y) : PG; }
+/* Dec 24, 2026 (research-update prereg/2026-12-equal-cost-and-parts.md, Amendment 2): THE INCOME NEW MONEY IS DIVIDED BY, row option o.yc of a study run.
+ *  unset   as released: wages, conversion income and Social Security. A design's cash (basic income, negative income tax) is left out although the rule's
+ *          text says aggregate cash income, so such a design's price rise is overstated whenever its new money is not fully backed.
+ *  'cash'  + the design's cash payments (tbAccount's C.cash, the same dollars that enter U; today's safety net stays out, as it does of U).
+ *  'all'   + the Basic Units spent as well (C.bu): every dollar of support that can be spent counts as income, in both kinds of design.
+ * No draw. A run without cash payments is bit-identical under 'cash'. */
+function pyIncome(yc, Y, C){ if (!yc) return Y; if (yc !== 'cash' && yc !== 'all') throw new Error("yc must be 'cash' or 'all'"); return Y + C.cash + (yc === 'all' ? C.bu : 0); }
 function pmBasketIdx(comp){ var b = 1; CFG.BASKET_KEYS.forEach(function(k){ b += CFG.BASKET[k]*(comp[k] - 1); }); return b; }  /* 1 + weighted deviations: exactly 1 when no price moved */
 function newPMAcc(){ return {n:0, essD:0, unmet:0, basketOwn:0, unmetN:0, Y:0, Yw:0, ptfN:0, conv:0, pthLiq:0, wageBonus:0, wageBonusNS:0}; }  /* v5.2 step 6: Yw, earned income (wages and Social Security) */
 /* S58 (Nov 9, 2026; research-update prereg/2026-11-s58-price-rule.md; dev/reports/s58-price-rule.md): THE CAPACITY PRICE RULE, behind PRICE_RULE
@@ -7715,7 +7722,8 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
       if ((FX && FX.fin) || ACCT){ L.yr = yr; U = finStep(L, o, C, A, need, U, extra, gRun, o.fin === 'source' ? bkP : 0, o.fin === 'source' ? bkU : 0, T, tauUsed); }  /* S68: the financing identity; fx.fin 'money' makes the capped contribution's gap new money */
       if (GVS) gvStep(GVS, o, C, need, agents, yr, T, recPath ? recPath[yr].incomeMultiplier : 1, tauUsed);  /* S72: the government account (fx.fin 'debt' borrows the unpaid part) */
       if (LVS) lvAcc(U, A.Yw, C.idx);  /* S54 */
-      if (MFS) mfYear(MFS, C, U, A.Y);  /* S58 (reporting only) */
+      var Yd = pyIncome(o.yc, A.Y, C);  /* the income new money is divided by (o.yc off: A.Y, unchanged) */
+      if (MFS) mfYear(MFS, C, U, Yd);  /* S58 (reporting only) */
       if (yr === 0){ L.need0 = need; L.base0 = C.base; if (C.Es){ L.Es0 = C.Es; L.xi0 = 1; } }  /* v5.2 step 7: year 0's earnings for the progressive schedule (its brackets are in year-0 terms) */
       if (MULT && MLS && MLS.y[yr] && MLS.y[yr].ntR) L.ntR += MLS.y[yr].ntR/C.idx;  /* v5.2 step 6: wages added by filling normal-times slack (year-0 $) */
       if (MULT && MLS) MLS.push = o.fin === 'source' ? Math.max(0, C.bu + C.conv + C.lo - C.ctax) : 0;  /* plan step 16: next year's push, the net Source payout */
@@ -7730,7 +7738,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
         if (o.taxBase === 'prog' && C.Es && L.Es0){ var pm = function(v){ return v.reduce(function(x, e){ return x + e[0]; }, 0)/Math.max(1, v.length); }; TB.pxi = pm(L.Es0) > 0 ? pm(C.Es)/pm(L.Es0) : 1; }  /* v5.2 step 7: the brackets move with mean earnings (as the Social Security wage base does), not with prices */
         TB.tau = C.base > 0 ? (o.taxBase === 'prog' ? progLam(C.Es, TB.pxi || 1, o.tauMax, need, LABOR ? LABOR.eps - LABOR.rho : 0) : GOV ? Math.min(TB.capE, gvTarget(need)/C.base) : Math.min(o.tauMax, need/C.base)) : 0; }  /* S72: with gv, the share sh of need (plus last year's interest under fx.fin 'debt', ip 'tax'), up to the effective cap */  /* v5.2 step 7: for the progressive tax, the multiplier on the schedule that raises need (its marginal rates are capped instead) */
       if (SLS) slStep(SLS, d, S ? S[yr] : d);  /* S82 (A): next year's cut from this year's gap (the essentials prices' timing) */
-      var PGn = pmGenStep(PG, U, A.Y, o.lamG), capShare = o.ptfCap*(A.n ? A.ptfN/A.n : 0), PE = {};
+      var PGn = pmGenStep(PG, U, Yd, o.lamG), capShare = o.ptfCap*(A.n ? A.ptfN/A.n : 0), PE = {};
       CFG.ESSENTIALS.forEach(function(k){
         var cut = !p.ptf ? 0 : PTF_MODE === 'shipped' ? (p.szh ? 0.12 + p.szhCoh*0.04 : 0.12) : (k === 'food' ? PTF_FOOD_CUT[PTF_MODE] : 0);
         if (!S || o.essMatched){ PE[k] = 1; return; }
@@ -7739,9 +7747,9 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
         PE[k] = pmEssLevel(dEff, sRef, capShare*cut, k === 'medical' && HEALTH && (HEALTH.set === 'B' || HEALTH.set === 'C') && yr + 1 >= HEALTH.start ? 0 : o.theta[k]);  /* session 2a, d-health-price rule a: under single payer the public payer sets rates (a shortage shows as waits); this step sets next year's prices */
       });
       var wyN = PRS ? PRS.y.length : 0;
-      if (PRS) PGn = prStep(PRS, U, A.Y, o.lamG, PRICE.wIdx, PRICE.piG, PRICE.bIdx, PRICE.acc.slk || 0, yr, PGn);  /* S58: the capacity rule's general level (under 'qt' the record only; PGn unchanged) */
+      if (PRS) PGn = prStep(PRS, U, Yd, o.lamG, PRICE.wIdx, PRICE.piG, PRICE.bIdx, PRICE.acc.slk || 0, yr, PGn);  /* S58: the capacity rule's general level (under 'qt' the record only; PGn unchanged) */
       if (WYS) wyYear(WYS, PRS && PRS.y.length > wyN ? Math.exp(PRS.y[PRS.y.length - 1].avg || 0) : 1);  /* S68 (reporting only): this year's within-year level, known after the price step */
-      path.push({bIdx:PRICE.bIdx, PG:PG, U:U, Y:A.Y, tau:tauUsed, colaLevel:PRICE.colaLevel, full:C.idx});  /* session 8: full price level (exogenous x endogenous) */
+      path.push({bIdx:PRICE.bIdx, PG:PG, U:U, Y:Yd, tau:tauUsed, colaLevel:PRICE.colaLevel, full:C.idx});  /* session 8: full price level (exogenous x endogenous) */
       PRICE.piGP = PRICE.piG; PRICE.piG = PGn/PG - 1; PG = PGn;  /* S82: piGP for the wage catch-up (wc) */
       CFG.BASKET_KEYS.forEach(function(k){ comp[k] = CFG.ESSENTIALS.indexOf(k) >= 0 ? PE[k]*(o.pgOnE ? PG : 1) : PG; });
       if (PRS && PRS.on) prComp(PRS, comp, PE, o.pgOnE);  /* S58: each essential at its own sector level under the capacity rule */

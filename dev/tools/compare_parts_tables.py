@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """The tables of the equal-cost and parts study (research-update prereg/2026-12-equal-cost-and-parts.md), by its analysis and decision rules.
 
-    python3 dev/tools/compare_parts_tables.py DIR [--out=FILE] [--partial]
+    python3 dev/tools/compare_parts_tables.py DIR [--replace=DIR2] [--second=DIR3] [--out=FILE] [--partial]
 
 DIR holds the pieces the Kaggle notebooks saved ({part}-{env}-{years}-{seed}.json.gz, any subfolder) and amounts-{env}-{years}.json.
 Paired differences over seeds 1-500; intervals by paired bootstrap (2,000 resamples, seed 6301); two-sided paired t p-values, Holm within the families the preregistration names. Rule 6 is checked
 first: the rows the two parts share must be equal, and the main effects must equal data/studies/r2-effects.json; otherwise it stops.
-A cash design whose cost is not within 0.3% of its target (the preregistration's tolerance) is listed as not matched and gets no verdict."""
+A cash design whose cost is not within 0.3% of its target (the preregistration's tolerance) is listed as not matched and gets no verdict.
+Amendment 2 (Dec 24, 2026): --replace gives the partly backed cash rows run again with their payments counted as income (runner --yc=cash); they and their amounts take the place of the first ones,
+whose means are kept under "superseded". --second gives the reading that also counts the Basic Units spent (--yc=all): differences and intervals only, never a verdict."""
 import glob, gzip, itertools, json, math, os, re, sys
 import numpy as np
 from scipy import stats
@@ -136,6 +138,31 @@ def part_c(R, miss):
     return {"design minus cash": out, "design at full backing minus cash at less": uneven, "children": kids}
 
 
+def swap(cells, miss, folder):
+    """Amendment 2: the corrected rows in place of the first ones; returns the first ones' means"""
+    new, m2, old = load(folder), unmatched(folder), {}
+    for (part, env, y), R in cells.items():
+        if part != "C":
+            continue
+        N = new[part, env, y]
+        want = {f"{d}.{p}.{c}" for d in DESIGNS for p in ("a0.5", "a0") for c in CASH}
+        assert set(N) == want, (env, y, set(N) ^ want)
+        old[env, y] = {r: {k: float(R[r][k].mean()) for k in R[r]} for r in N}
+        R.update(N)
+        miss[env, y] = {**{r: x for r, x in miss[env, y].items() if r not in want}, **m2[env, y]}
+    return old
+
+
+def second(folder):
+    """Amendment 2, item 5: the design minus cash with every dollar of support counted as income, and the rows' means"""
+    out = {}
+    for (_, env, y), R in load(folder).items():
+        out[f"{env}-{y}"] = {"means": {r: {k: float(v.mean()) for k, v in R[r].items()} for r in R}, "not matched": unmatched(folder)[env, y],
+                             "design minus cash": {f"{d}.{p}": {c: {k: {q: t for q, t in boot(R[f"{d}.{p}.cco"][k] - R[f"{d}.{p}.{c}"][k]).items() if q != "p"} for k in BETTER} for c in CASH}
+                                                   for d in DESIGNS for p in ("a0.5", "a0")}}
+    return out
+
+
 def part_p(R):
     out = {}
     none = R["none"]
@@ -196,7 +223,8 @@ def rule6(cells):
 
 if __name__ == "__main__":
     folder = sys.argv[1]
-    out = next((a[6:] for a in sys.argv if a.startswith("--out=")), None)
+    opt = lambda k: next((a[len(k) + 3:] for a in sys.argv if a.startswith(f"--{k}=")), None)
+    out = opt("out")
     cells = load(folder)
     bad, n, m = rule6(cells)
     print(f"shared rows compared: {n} series; published means compared: {m}; differing {len(bad)}", *bad[:5], sep="\n  ")
@@ -208,6 +236,7 @@ if __name__ == "__main__":
     for (part, env, y) in cells:
         if part == "C" and (env, y) not in miss:
             sys.exit(f"no amounts file for {env} {y}")
+    old = swap(cells, miss, opt("replace")) if opt("replace") else {}
     for q, rows in sorted(miss.items()):
         for row, x in rows.items():
             print(f"not matched, no verdict: {q[0]} {q[1]} {row}, cost {100 * (x - 1):+.1f}% from its target")
@@ -217,7 +246,11 @@ if __name__ == "__main__":
         t.update(part_c(R, miss[env, y]) if part == "C" else part_p(R))
         if part == "C":
             t["not matched"] = miss[env, y]
+            if old:
+                t["superseded"] = old[env, y]
         res[f"{part}-{env}-{y}"] = t
+    if opt("second"):
+        res["second reading"] = second(opt("second"))
     if out and len(cells) == 12:
         json.dump(res, open(out, "w"), indent=1)
         print("wrote", out)

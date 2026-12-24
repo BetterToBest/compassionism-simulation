@@ -1170,6 +1170,27 @@
     "prereg": "BetterToBest/research-update prereg/2026-12-history-and-child-credit.md",
     "why": "The 2021 child credit's rules sit behind a switch that is off by default; all six fingerprints equal v5.9.23's exactly. The published panels stay the record of their engine, as since v5.9.22."
    }
+  },
+  {
+   "from": "fe16603a954fb4d1ca5ae049d5ba21ad27a53ab5daf34c83e969fa6e59f06bed",
+   "to": "0b493365c3a44abbceb57158e4c8f27562c09477532bda63ce870f685edbd570",
+   "date": "2026-12-24",
+   "change": "an option (o.yc) that counts a comparison design's cash payments, or every dollar of support, in the income new money is divided by; off by default",
+   "fingerprints": {
+    "r20-ref": "83fb8a114cf561f4",
+    "r20-adv": "4828ca71d7921660",
+    "r20-st": "63d1917c98a51733",
+    "r40-ref": "fb9ba7b90982834a",
+    "r40-adv": "e5a90e6cf6d0bd66",
+    "r40-st": "7f2eb8ea9479f7ab"
+   },
+   "equal": false,
+   "seconds": 230,
+   "record": {
+    "version": "v5.6",
+    "prereg": "BetterToBest/research-update prereg/2026-12-equal-cost-and-parts.md (Amendment 2)",
+    "why": "The option sits off by default; all six fingerprints equal the engine before it exactly. The published panels stay the record of their engine, as since v5.9.22."
+   }
   }
  ]
 }
