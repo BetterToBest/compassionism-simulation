@@ -51,16 +51,16 @@ Reference environment, 20 years, new money, fully backed:
 **Work, a secondary measure.** At the same total cost more people stay employed under the design: 79.0% in the Reference environment over 20 years, against 72.8% with the basic income and 67.9% with the negative income tax (82.5% with no programme).
 
 ## What each part adds
-Each part was switched on and off in all 32 combinations, fully backed.
+Each part was switched on and off in all 32 combinations, fully backed. The five are Basic Units and conversion (Creative Currency Octaves); Public Trust Foundations, community-owned, not-for-profit businesses that accept Basic Units; Public Trust Housing, community-owned housing; Social Zone Harmonization, which organises where the Foundations and the housing are placed; and the Citizens Internet Portal.
 
 - **Basic Units and conversion** carry nearly all of the gain on every measure.
-- **The citizens' portal** lowers the share below the cost of living by 1.2 points on its own (full table: Reference, 20 years). The gain is larger over 40 years (1.9 points). Added last to the opt-in design it still helps in the Adverse environment, and in the Stress environment over 40 years. Added last to the full-coverage design it adds nothing measurable, and over 20 years median wealth ends about $12,000 lower in the Reference and Adverse environments.
-- **Housing trusts** help children in the opt-in design. Added last, they lower the share of children below 30 days of basic living by 1.7 points (Reference) and about 2 points (Adverse).
-- **Pass-Through Funding and safe zones** have no measurable effect on the five main measures. In the opt-in design, Pass-Through Funding added last raises the share of children below the cost of living by 1.1 points in the Reference environment and 1.6 in the Adverse, over 20 years.
+- **The Citizens Internet Portal** lowers the share below the cost of living by 1.2 points on its own (full table: Reference, 20 years). The gain is larger over 40 years (1.9 points). Added last to the opt-in design it still helps in the Adverse environment, and in the Stress environment over 40 years. Added last to the full-coverage design it adds nothing measurable, and over 20 years median wealth ends about $12,000 lower in the Reference and Adverse environments.
+- **Public Trust Housing** helps children in the opt-in design. Added last, it lowers the share of children below 30 days of basic living by 1.7 points (Reference) and about 2 points (Adverse).
+- **Public Trust Foundations and Social Zone Harmonization** have no measurable effect on the five main measures. In the opt-in design, the Foundations added last raise the share of children below the cost of living by 1.1 points in the Reference environment and 1.6 in the Adverse, over 20 years.
 
-**One synergy, and several overlaps.** Basic Units and housing trusts together do more than the sum of the two for one outcome: children below 30 days of basic living, in the opt-in design, in the Reference and Adverse environments. No pair reinforces another on the five main measures. Basic Units and the citizens' portal overlap: each helps some of the same people, so together they do less than the sum. Basic Units and Pass-Through Funding overlap for children's cost of living in the opt-in design, over 20 years.
+**One synergy, and several overlaps.** Basic Units and Public Trust Housing together do more than the sum of the two for one outcome: children below 30 days of basic living, in the opt-in design, in the Reference and Adverse environments. No pair reinforces another on the five main measures. Basic Units and the Citizens Internet Portal overlap: each helps some of the same people, so together they do less than the sum. Basic Units and Public Trust Foundations overlap for children's cost of living in the opt-in design, over 20 years.
 
-**What this does not say.** "No measurable effect" is about this model. Safe zones serve people without homes, who are few among 500 simulated adults. Pass-Through Funding pays for community projects whose cultural and civic value the model does not count. The parts were measured on poverty, wealth and prices, not on everything they are meant to do.
+**What this does not say.** "No measurable effect" is about this model. It treats the Foundations as a way to lower members' costs, not as a source of wealth, and does not count the value of community ownership. It gives Social Zone Harmonization one of its main effects only once at least 55% of adults belong to a Foundation. The parts were measured on poverty, wealth and prices, not on everything they are meant to do.
 
 ## Children
 Reference environment, 20 years, new money, fully backed:
@@ -78,6 +78,9 @@ Reference environment, 20 years, new money, fully backed:
 - Both designs keep more children above 30 days of basic living than every cash design, at both sizes, in every environment, at both lengths and for all four ways of paying (the one unmatched comparison aside).
 - On the cost of living a negative income tax of the same total cost does better in the Reference environment when both are fully backed.
 - Paid for by a contribution, the full-coverage design still helps children on all three measures. The opt-in design leaves more children below the cost of living than no programme does in three of the six (52.3% against 49.7% in the Reference environment over 20 years).
+
+## Correction (Dec 24, 2026)
+The first version of this report, its tables and the compare page misnamed two of the five parts. It called Public Trust Foundations "Pass-Through Funding" and Social Zone Harmonization "safe zones for the unhoused", and explained their small effects by those wrong names. The runs switched the right parts on and off, so no figure changes.
 
 ## Checks
 - The rows that both halves of the study share are identical, and the designs' averages equal the published release figures. The check compared 768 series and 120 published averages and found no difference.
