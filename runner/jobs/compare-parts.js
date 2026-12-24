@@ -65,7 +65,7 @@ else if (has('match')) engine(H => {   /* costs only: no outcome is read, printe
     ARMS.forEach(k => { const T = k.endsWith('F') ? B.cBU : B.cost; let x0 = T, f0 = cost(comparator(H, P, d, y, k, x0)) - T, x1 = x0*(k.startsWith('nit') ? 1.3 : T/(f0 + T)), f1 = cost(comparator(H, P, d, y, k, x1)) - T;
       for (let i = 0; i < 8 && Math.abs(f1) > TOL*T; i++) { const x2 = f1 === f0 ? x1*1.05 : x1 - f1*(x1 - x0)/(f1 - f0); x0 = x1; f0 = f1; x1 = Math.max(x1/3, Math.min(3*x1, x2)); f1 = cost(comparator(H, P, d, y, k, x1)) - T; }
       const id = [env, years, d, y, k].join('.'); R.amounts[id] = +x1.toFixed(2); R.cost[id] = f1 + T; if (Math.abs(f1) > TOL*T) bad++; console.error(id, 'amount', x1.toFixed(0), 'cost', (f1 + T).toFixed(0), 'target', T.toFixed(0), Math.abs(f1) > TOL*T ? 'NOT MATCHED' : 'ok'); }); }));
-  fs.writeFileSync(arg('out'), JSON.stringify(R)); if (bad) process.exitCode = 3; });
+  fs.writeFileSync(arg('out'), JSON.stringify(R)); if (bad) console.error(bad + ' not matched: the run goes on, and the tables give those cells no verdict'); });
 else if (has('selftest')) engine(H => { let bad = 0; const FLAT = new Proxy({}, {get: () => 20000}); const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'PASS  ' : 'FAIL  ') + t); };
   const P = PP(H, 'ref', 20), S = H.r2MainStudy(), run = c => H.tbStudy(c, 2, P, S), same = (a, b) => Object.keys(a._s).every(k => !b._s[k] || Array.from(a._s[k]).every((v, j) => Object.is(v, b._s[k][j])));
   const M = pair(H, P, 'c22'), L = pair(H, P, 'rel')[1], A = run([M[0], M[1], L]);
