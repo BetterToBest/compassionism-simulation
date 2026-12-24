@@ -1,0 +1,13 @@
+diff --git a/index.html b/index.html
+index 9fbe83d..2e041b9 100644
+--- a/index.html
++++ b/index.html
+@@ -6029,7 +6029,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
+       if (o.fin === 'tax' || o.fin === 'hybrid' || o.fin === 'source'){
+         if (o.taxBase === 'prog' && C.Es && L.Es0){ var pm = function(v){ return v.reduce(function(x, e){ return x + e[0]; }, 0)/Math.max(1, v.length); }; TB.pxi = pm(L.Es0) > 0 ? pm(C.Es)/pm(L.Es0) : 1; }  /* v5.2 step 7: the brackets move with mean earnings (as the Social Security wage base does), not with prices */
+         TB.tau = C.base > 0 ? (o.taxBase === 'prog' ? progLam(C.Es, TB.pxi || 1, o.tauMax, need, LABOR ? LABOR.eps - LABOR.rho : 0) : Math.min(o.tauMax, need/C.base)) : 0; }  /* v5.2 step 7: for the progressive tax, the multiplier on the schedule that raises need (its marginal rates are capped instead) */
+-      var PGn = pmGenStep(PG, U, A.Y, o.lamG), capShare = o.ptfCap*(A.n ? A.ptfN/A.n : 0), PE = {};
++      var PGn = pmGenStep(PG, U, A.Y + C.cash, o.lamG), capShare = o.ptfCap*(A.n ? A.ptfN/A.n : 0), PE = {};
+       CFG.ESSENTIALS.forEach(function(k){
+         var cut = !p.ptf ? 0 : PTF_MODE === 'shipped' ? (p.szh ? 0.12 + p.szhCoh*0.04 : 0.12) : (k === 'food' ? PTF_FOOD_CUT[PTF_MODE] : 0);
+         if (!S || o.essMatched){ PE[k] = 1; return; }

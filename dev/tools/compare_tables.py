@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build the Part 1 tables of compare.html from the s171 match-*.txt result files.
 
-Usage: python3 dev/tools/compare_tables.py RESULTS_DIR [--check]
+Usage: python3 dev/tools/compare_tables.py RESULTS_DIR [--money=DIR2] [--check]
 RESULTS_DIR is the s171-cfc3322 folder of BetterToBest/compassionism-sim-results.
 Without --check it rewrites the block between the two PART1 markers in compare.html;
 with --check it only reports whether the page already matches the files.
+--money (Dec 24, 2026) takes the money-created tables from DIR2, dev/runs/equal-cost/older-part1: the same command and
+engine with the designs' cash payments counted in the income that new money is divided by. With --money alone
+(RESULTS_DIR given as -) the contribution tables on the page are left as they are.
 Every figure is copied from the files; nothing is typed by hand.
 """
 import html, re, sys, pathlib
@@ -52,13 +55,16 @@ def table(rs, years):
     return h + '</tbody></table>'
 
 
-def build(res):
+def build(res, money=None, page=''):
     parts = []
     for fin, title in FINS:
+        if fin == 'tax' and str(res) == '-':
+            t = '<h3 class="fx-h3">%s</h3>' % html.escape(title, quote=False)
+            parts.append(page[page.index(t):page.index('\n' + END)]); continue
         parts.append('<h3 class="fx-h3">%s</h3>' % html.escape(title, quote=False))
         for env, en in ENVS:
             for y in YEARS:
-                rs = rows(res / ('match-%s-%d-%s.txt' % (env, y, fin)))
+                rs = rows((money if money and fin == 'money' else res) / ('match-%s-%d-%s.txt' % (env, y, fin)))
                 op = ' open' if env == 'ref' and fin == 'money' else ''
                 parts.append('<details%s data-y="%d"><summary>%s, %d years</summary><div class="fx-tw">%s</div></details>' % (op, y, en, y, table(rs, y)))
     return '\n'.join(parts)
@@ -67,7 +73,8 @@ def build(res):
 if __name__ == '__main__':
     res = pathlib.Path(sys.argv[1])
     page = PAGE.read_text()
-    new = BEGIN + '\n' + build(res) + '\n' + END
+    money = next((pathlib.Path(a[8:]) for a in sys.argv if a.startswith('--money=')), None)
+    new = BEGIN + '\n' + build(res, money, page) + '\n' + END
     if BEGIN not in page:
         sys.exit('markers missing in compare.html')
     cur = page[page.index(BEGIN):page.index(END) + len(END)]
