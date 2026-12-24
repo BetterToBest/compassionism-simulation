@@ -4,7 +4,7 @@
     python3 dev/tools/fee_options_tables.py DIR [--out=FILE] [--partial]
     python3 dev/tools/fee_options_tables.py --selftest      (made-up numbers with known answers; reads no result)
 
-Written before any result of the study was read. DIR holds what runner/kaggle/fee-options/manage.py --collect saved: fee-{env}-{years}-{seed}.json.gz and
+Written before any result of the study was read. DIR holds what runner/kaggle/fee-options/manage.py --keep saved: fee-{env}-{years}-{seed}.json.gz and
 rates-{env}-{years}.json, in any subfolder. Paired differences over seeds 1-500; intervals by paired bootstrap (2,000 resamples, seed 6301); two-sided paired t
 p-values, Holm within each family. Rule 7 is checked first: the no-programme and published rows must equal data/studies/r2-effects.json, otherwise it stops.
 

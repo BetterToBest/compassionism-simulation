@@ -1,8 +1,10 @@
-"""manage.py RUNNER_COMMIT [--dry] [--max=N] [--collect DIR]: the conversion fee study as private Kaggle notebooks, one at a time unless --max=2.
+"""manage.py RUNNER_COMMIT [--dry] [--max=N] --keep DIR: the conversion fee study as private Kaggle notebooks, one at a time unless --max=2.
 
 Kaggle holds the state: six slices (environment x horizon), each a notebook named cfee-<env>-<years>-<first seed>[-r<n>],
 whose output holds one file per 50 seeds. Each call reads every slice, reports the pieces done, and starts the next unfinished slices while
-fewer than --max of its own notebooks run. It counts only its own: Kaggle allows two at once in all, so agree the slots with the other studies first. A slice that ends with no new piece twice stops the study (exit 3). --collect downloads every output.
+fewer than --max of its own notebooks run. It counts only its own: Kaggle allows two at once in all, so agree the slots with the other studies first. A slice that ends with no new piece twice stops the study (exit 3).
+Kaggle refuses the call that lists a notebook's output for hours after a burst, so each finished notebook is listed and downloaded once, into DIR/<notebook>, and read
+from there afterwards. If the call is refused, that slice waits for a later run of this script and the others go on.
 The Kaggle credential is added by the session's proxy (no key in this file)."""
 import json, os, re, sys, time, urllib.error, urllib.request
 
@@ -10,7 +12,7 @@ API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettert
 SLICES = [(e, y) for y in ("20", "40") for e in ("ref", "adv", "str")]
 RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
 MAX_RUNNING = min(2, max([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")]))
-COLLECT = sys.argv[sys.argv.index("--collect") + 1] if "--collect" in sys.argv else None
+KEEP = sys.argv[sys.argv.index("--keep") + 1]
 assert re.fullmatch(r"[0-9a-f]{40}", RUNNER)
 
 
@@ -20,7 +22,7 @@ def call(path, body=None):
         try:
             return json.loads(urllib.request.urlopen(req, timeout=60).read())
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and i < 4 and body is None:
+            if e.code in (429, 500, 502, 503) and "/kernels/output" not in path and i < 4 and body is None:
                 time.sleep(20 * (i + 1))
                 continue
             raise
@@ -46,6 +48,26 @@ def outputs(slug):
             return files
 
 
+def fetch(slug):
+    """the names of a finished notebook's output files, downloaded into KEEP the first time; None where Kaggle refuses the listing"""
+    d, mark = os.path.join(KEEP, slug), os.path.join(KEEP, slug, "FILES.json")
+    if not os.path.exists(mark):
+        try:
+            files = outputs(slug)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                return None
+            raise
+        os.makedirs(d, exist_ok=True)
+        for f in files:
+            with open(os.path.join(d, os.path.basename(f["fileName"])), "wb") as o:
+                o.write(urllib.request.urlopen(f["url"], timeout=300).read())
+        with open(mark, "w") as o:      # written last: a download that was cut off is done again
+            json.dump([f["fileName"] for f in files], o)
+    with open(mark) as i:
+        return json.load(i)
+
+
 def push(e, y, first, slug):
     text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "notebook.py")).read()
     for k, v in dict(ENV=e, YEARS=y, FIRST=str(first), RUNNER=RUNNER, LIMIT=LIMIT).items():
@@ -57,7 +79,7 @@ def push(e, y, first, slug):
 
 running, todo, halt, done_all = 0, [], [], 0
 for e, y in SLICES:
-    done, busy, first, empty = set(), False, 1, 0
+    done, busy, refused, first, empty = set(), False, False, 1, 0
     while True:   # follow the slice's notebooks in the order they were started: each begins at the first missing seed
         slug, st, r = "", None, 0
         for r in range(1, TRIES + 1):
@@ -68,27 +90,25 @@ for e, y in SLICES:
             if st in ("queued", "running"):
                 busy = True
                 break
-            files = outputs(slug)
-            got = {int(m.group(1)) for f in files if (m := re.search(rf"fee-{e}-{y}-(\d+)\.json\.gz$", f["fileName"]))}
-            if COLLECT:
-                d = os.path.join(COLLECT, slug)
-                os.makedirs(d, exist_ok=True)
-                for f in files:
-                    open(os.path.join(d, os.path.basename(f["fileName"])), "wb").write(urllib.request.urlopen(f["url"], timeout=300).read())
+            names = fetch(slug)
+            if names is None:
+                refused = True
+                break
+            got = {int(m.group(1)) for f in names if (m := re.search(rf"fee-{e}-{y}-(\d+)\.json\.gz$", f))}
             if got:
                 done |= got
                 break
             empty += 1
         left = [a for a in range(1, 501, 50) if a not in done]
-        if busy or st is None or not left or empty >= 2 or left[0] == first:
+        if busy or refused or st is None or not left or empty >= 2 or left[0] == first:
             break
         first = left[0]
     done_all += len(done)
     running += busy
-    print(f"{e} {y}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else ""))
+    print(f"{e} {y}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else f", {slug} finished; Kaggle refuses to list its output, try again in some hours" if refused else ""))
     if empty >= 2:
         halt.append(f"{e} {y}: two notebooks from seed {first} saved nothing")
-    elif len(done) < 10 and not busy:
+    elif len(done) < 10 and not busy and not refused:
         todo.append((e, y, first, slug))
 print(f"pieces {done_all} of 60; notebooks running {running}")
 if halt:
