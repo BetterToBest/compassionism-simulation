@@ -338,153 +338,153 @@ Rows in which cash is half backed or not backed are the corrected ones (Dec 24, 
 
 ## Half backed and not backed, corrected: Reference, 20 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||20.0|4.8|4.1||$360,008|
-|Basic income, same total cost|half backed|57.9|27.2 (design better)|3.0 (cash better)|1.4 (cash better)|$297,646|$329,890 (design better)|
-|Negative income tax, same total cost|half backed|65.7|28.9 (design better)|2.0 (cash better)|0.7 (cash better)|$288,786|$317,993 (design better)|
-|Basic income, cost of the Basic Units only|half backed|12.7|10.1 (cash better)|15.7 (design better)|24.5 (design better)|$287,569|$289,494 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|13.4|10.6 (cash better)|13.7 (design better)|18.1 (design better)|$285,562|$287,534 (design better)|
-|Full-coverage design|not backed||38.8|5.2|4.5||$318,241|
-|Basic income, same total cost|not backed|99.1|51.0 (design better)|4.3|1.8 (cash better)|$280,769|$296,986 (design better)|
-|Negative income tax, same total cost|not backed|110.3|54.2 (design better)|2.7 (cash better)|1.0 (cash better)|$275,609|$289,457 (design better)|
-|Basic income, cost of the Basic Units only|not backed|24.9|20.0 (cash better)|14.9 (design better)|24.8 (design better)|$273,701|$278,497 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|26.2|20.8 (cash better)|13.1 (design better)|18.7 (design better)|$273,105|$277,667 (design better)|
-|Opt-in design|half backed||19.0|10.8|16.2||$311,757|
-|Basic income, same total cost|half backed|28.2|18.1|9.0 (cash better)|10.6 (cash better)|$295,132|$309,399|
-|Negative income tax, same total cost|half backed|30.9|19.2|6.5 (cash better)|3.5 (cash better)|$287,479|$301,071|
-|Basic income, cost of the Basic Units only|half backed|9.2|7.8 (cash better)|17.6 (design better)|27.6 (design better)|$281,260|$281,091 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|9.6|8.1 (cash better)|16.5 (design better)|25.5 (design better)|$280,921|$280,639 (design better)|
-|Opt-in design|not backed||36.5|10.7|16.6||$286,459|
-|Basic income, same total cost|not backed|51.5|34.3 (cash better)|9.6 (cash better)|11.9 (cash better)|$275,181|$285,822|
-|Negative income tax, same total cost|not backed|55.9|36.3|7.5 (cash better)|3.8 (cash better)|$271,253|$280,519|
-|Basic income, cost of the Basic Units only|not backed|18.3|15.5 (cash better)|16.6 (design better)|27.7 (design better)|$273,645|$276,631|
-|Negative income tax, cost of the Basic Units only|not backed|19.1|16.0 (cash better)|15.5 (design better)|25.8 (design better)|$273,701|$276,420|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||20.0|17.2|4.8|4.1||$360,008|
+|Basic income, same total cost|half backed|57.9|27.2 (design better)|27.5|3.0 (cash better)|1.4 (cash better)|$297,646|$329,890 (design better)|
+|Negative income tax, same total cost|half backed|65.7|28.9 (design better)|29.2|2.0 (cash better)|0.7 (cash better)|$288,786|$317,993 (design better)|
+|Basic income, cost of the Basic Units only|half backed|12.7|10.1 (cash better)|10.1|15.7 (design better)|24.5 (design better)|$287,569|$289,494 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|13.4|10.6 (cash better)|10.6|13.7 (design better)|18.1 (design better)|$285,562|$287,534 (design better)|
+|Full-coverage design|not backed||38.8|33.5|5.2|4.5||$318,241|
+|Basic income, same total cost|not backed|99.1|51.0 (design better)|51.7|4.3|1.8 (cash better)|$280,769|$296,986 (design better)|
+|Negative income tax, same total cost|not backed|110.3|54.2 (design better)|54.9|2.7 (cash better)|1.0 (cash better)|$275,609|$289,457 (design better)|
+|Basic income, cost of the Basic Units only|not backed|24.9|20.0 (cash better)|20.0|14.9 (design better)|24.8 (design better)|$273,701|$278,497 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|26.2|20.8 (cash better)|20.9|13.1 (design better)|18.7 (design better)|$273,105|$277,667 (design better)|
+|Opt-in design|half backed||19.0|16.6|10.8|16.2||$311,757|
+|Basic income, same total cost|half backed|28.2|18.1|18.3|9.0 (cash better)|10.6 (cash better)|$295,132|$309,399|
+|Negative income tax, same total cost|half backed|30.9|19.2|19.4|6.5 (cash better)|3.5 (cash better)|$287,479|$301,071|
+|Basic income, cost of the Basic Units only|half backed|9.2|7.8 (cash better)|7.8|17.6 (design better)|27.6 (design better)|$281,260|$281,091 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|9.6|8.1 (cash better)|8.1|16.5 (design better)|25.5 (design better)|$280,921|$280,639 (design better)|
+|Opt-in design|not backed||36.5|31.9|10.7|16.6||$286,459|
+|Basic income, same total cost|not backed|51.5|34.3 (cash better)|34.7|9.6 (cash better)|11.9 (cash better)|$275,181|$285,822|
+|Negative income tax, same total cost|not backed|55.9|36.3|36.7|7.5 (cash better)|3.8 (cash better)|$271,253|$280,519|
+|Basic income, cost of the Basic Units only|not backed|18.3|15.5 (cash better)|15.5|16.6 (design better)|27.7 (design better)|$273,645|$276,631|
+|Negative income tax, cost of the Basic Units only|not backed|19.1|16.0 (cash better)|16.1|15.5 (design better)|25.8 (design better)|$273,701|$276,420|
 
 ## Half backed and not backed, corrected: Reference, 40 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||17.7|2.8|2.4||$509,315|
-|Basic income, same total cost|half backed|57.8|27.0 (design better)|1.8 (cash better)|1.2 (cash better)|$388,579|$433,991 (design better)|
-|Negative income tax, same total cost|half backed|65.5|28.7 (design better)|1.1 (cash better)|0.6 (cash better)|$378,680|$417,454 (design better)|
-|Basic income, cost of the Basic Units only|half backed|11.3|9.2 (cash better)|14.7 (design better)|23.3 (design better)|$405,702|$418,311 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|12.0|9.6 (cash better)|11.9 (design better)|16.7 (design better)|$405,286|$417,169 (design better)|
-|Full-coverage design|not backed||35.1|3.3|2.7||$426,450|
-|Basic income, same total cost|not backed|99.3|50.9 (design better)|3.0|1.6 (cash better)|$367,377|$387,933 (design better)|
-|Negative income tax, same total cost|not backed|110.2|54.1 (design better)|1.5 (cash better)|0.8 (cash better)|$362,871|$379,370 (design better)|
-|Basic income, cost of the Basic Units only|not backed|22.8|18.6 (cash better)|14.6 (design better)|23.7 (design better)|$365,123|$375,367 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|24.0|19.3 (cash better)|12.0 (design better)|17.4 (design better)|$368,593|$377,968 (design better)|
-|Opt-in design|half backed||17.9|9.0|14.0||$432,856|
-|Basic income, same total cost|half backed|27.2|17.6|7.4 (cash better)|9.8 (cash better)|$392,632|$420,450|
-|Negative income tax, same total cost|half backed|29.7|18.6|4.3 (cash better)|3.1 (cash better)|$383,512|$408,319 (design better)|
-|Basic income, cost of the Basic Units only|half backed|8.6|7.3 (cash better)|16.3 (design better)|25.6 (design better)|$411,540|$420,048|
-|Negative income tax, cost of the Basic Units only|half backed|9.0|7.6 (cash better)|14.6 (design better)|22.6 (design better)|$412,134|$420,190|
-|Opt-in design|not backed||34.6|9.5|14.6||$382,909|
-|Basic income, same total cost|not backed|49.7|33.4 (cash better)|8.6|11.1 (cash better)|$361,689|$376,978|
-|Negative income tax, same total cost|not backed|53.9|35.2|5.8 (cash better)|3.5 (cash better)|$359,365|$371,871|
-|Basic income, cost of the Basic Units only|not backed|17.2|14.7 (cash better)|16.0 (design better)|26.1 (design better)|$370,821|$379,558|
-|Negative income tax, cost of the Basic Units only|not backed|18.0|15.2 (cash better)|14.5 (design better)|23.4 (design better)|$373,859|$381,996|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||17.7|15.6|2.8|2.4||$509,315|
+|Basic income, same total cost|half backed|57.8|27.0 (design better)|27.2|1.8 (cash better)|1.2 (cash better)|$388,579|$433,991 (design better)|
+|Negative income tax, same total cost|half backed|65.5|28.7 (design better)|28.9|1.1 (cash better)|0.6 (cash better)|$378,680|$417,454 (design better)|
+|Basic income, cost of the Basic Units only|half backed|11.3|9.2 (cash better)|9.2|14.7 (design better)|23.3 (design better)|$405,702|$418,311 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|12.0|9.6 (cash better)|9.6|11.9 (design better)|16.7 (design better)|$405,286|$417,169 (design better)|
+|Full-coverage design|not backed||35.1|30.5|3.3|2.7||$426,450|
+|Basic income, same total cost|not backed|99.3|50.9 (design better)|51.6|3.0|1.6 (cash better)|$367,377|$387,933 (design better)|
+|Negative income tax, same total cost|not backed|110.2|54.1 (design better)|54.8|1.5 (cash better)|0.8 (cash better)|$362,871|$379,370 (design better)|
+|Basic income, cost of the Basic Units only|not backed|22.8|18.6 (cash better)|18.5|14.6 (design better)|23.7 (design better)|$365,123|$375,367 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|24.0|19.3 (cash better)|19.3|12.0 (design better)|17.4 (design better)|$368,593|$377,968 (design better)|
+|Opt-in design|half backed||17.9|15.8|9.0|14.0||$432,856|
+|Basic income, same total cost|half backed|27.2|17.6|17.7|7.4 (cash better)|9.8 (cash better)|$392,632|$420,450|
+|Negative income tax, same total cost|half backed|29.7|18.6|18.8|4.3 (cash better)|3.1 (cash better)|$383,512|$408,319 (design better)|
+|Basic income, cost of the Basic Units only|half backed|8.6|7.3 (cash better)|7.3|16.3 (design better)|25.6 (design better)|$411,540|$420,048|
+|Negative income tax, cost of the Basic Units only|half backed|9.0|7.6 (cash better)|7.6|14.6 (design better)|22.6 (design better)|$412,134|$420,190|
+|Opt-in design|not backed||34.6|30.4|9.5|14.6||$382,909|
+|Basic income, same total cost|not backed|49.7|33.4 (cash better)|33.8|8.6|11.1 (cash better)|$361,689|$376,978|
+|Negative income tax, same total cost|not backed|53.9|35.2|35.7|5.8 (cash better)|3.5 (cash better)|$359,365|$371,871|
+|Basic income, cost of the Basic Units only|not backed|17.2|14.7 (cash better)|14.7|16.0 (design better)|26.1 (design better)|$370,821|$379,558|
+|Negative income tax, cost of the Basic Units only|not backed|18.0|15.2 (cash better)|15.2|14.5 (design better)|23.4 (design better)|$373,859|$381,996|
 
 ## Half backed and not backed, corrected: Adverse, 20 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||22.3|5.3|4.6||$324,568|
-|Basic income, same total cost|half backed|69.8|29.6 (design better)|3.6 (cash better)|1.8 (cash better)|$275,520|$302,395 (design better)|
-|Negative income tax, same total cost|half backed|79.3|31.3 (design better)|2.6 (cash better)|1.1 (cash better)|$271,076|$295,784 (design better)|
-|Basic income, cost of the Basic Units only|half backed|15.5|11.8 (cash better)|17.0 (design better)|30.5 (design better)|$257,816|$260,727 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|16.4|12.3 (cash better)|16.0 (design better)|27.2 (design better)|$256,731|$259,638 (design better)|
-|Full-coverage design|not backed||43.8|6.0|5.1||$290,712|
-|Basic income, same total cost|not backed|117.3|55.5 (design better)|5.3|2.3 (cash better)|$265,009|$277,619 (design better)|
-|Negative income tax, same total cost|not backed|130.7|58.6 (design better)|4.0 (cash better)|1.4 (cash better)|$262,900|$273,987 (design better)|
-|Basic income, cost of the Basic Units only|not backed|30.6|23.5 (cash better)|16.4 (design better)|30.8 (design better)|$246,906|$251,529 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|32.2|24.4 (cash better)|15.4 (design better)|27.5 (design better)|$247,269|$251,398 (design better)|
-|Opt-in design|half backed||22.1|11.9|19.8||$280,882|
-|Basic income, same total cost|half backed|33.9|20.3 (cash better)|10.3 (cash better)|13.3 (cash better)|$267,787|$280,743|
-|Negative income tax, same total cost|half backed|37.3|21.5|8.4 (cash better)|4.8 (cash better)|$264,280|$276,306|
-|Basic income, cost of the Basic Units only|half backed|11.2|9.2 (cash better)|18.9 (design better)|34.2 (design better)|$252,186|$252,924 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|11.7|9.5 (cash better)|18.6 (design better)|34.6 (design better)|$251,832|$252,664 (design better)|
-|Opt-in design|not backed||42.3|12.0|20.4||$262,293|
-|Basic income, same total cost|not backed|61.1|38.4 (cash better)|11.1|15.5 (cash better)|$254,966|$262,984|
-|Negative income tax, same total cost|not backed|66.6|40.4 (cash better)|9.4 (cash better)|5.5 (cash better)|$254,498|$261,520|
-|Basic income, cost of the Basic Units only|not backed|22.4|18.3 (cash better)|18.1 (design better)|34.4 (design better)|$244,961|$247,786 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|23.2|18.8 (cash better)|17.8 (design better)|34.8 (design better)|$244,944|$247,703 (design better)|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||22.3|19.0|5.3|4.6||$324,568|
+|Basic income, same total cost|half backed|69.8|29.6 (design better)|29.9|3.6 (cash better)|1.8 (cash better)|$275,520|$302,395 (design better)|
+|Negative income tax, same total cost|half backed|79.3|31.3 (design better)|31.6|2.6 (cash better)|1.1 (cash better)|$271,076|$295,784 (design better)|
+|Basic income, cost of the Basic Units only|half backed|15.5|11.8 (cash better)|11.9|17.0 (design better)|30.5 (design better)|$257,816|$260,727 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|16.4|12.3 (cash better)|12.4|16.0 (design better)|27.2 (design better)|$256,731|$259,638 (design better)|
+|Full-coverage design|not backed||43.8|36.8|6.0|5.1||$290,712|
+|Basic income, same total cost|not backed|117.3|55.5 (design better)|56.4|5.3|2.3 (cash better)|$265,009|$277,619 (design better)|
+|Negative income tax, same total cost|not backed|130.7|58.6 (design better)|59.5|4.0 (cash better)|1.4 (cash better)|$262,900|$273,987 (design better)|
+|Basic income, cost of the Basic Units only|not backed|30.6|23.5 (cash better)|23.5|16.4 (design better)|30.8 (design better)|$246,906|$251,529 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|32.2|24.4 (cash better)|24.4|15.4 (design better)|27.5 (design better)|$247,269|$251,398 (design better)|
+|Opt-in design|half backed||22.1|18.8|11.9|19.8||$280,882|
+|Basic income, same total cost|half backed|33.9|20.3 (cash better)|20.5|10.3 (cash better)|13.3 (cash better)|$267,787|$280,743|
+|Negative income tax, same total cost|half backed|37.3|21.5|21.7|8.4 (cash better)|4.8 (cash better)|$264,280|$276,306|
+|Basic income, cost of the Basic Units only|half backed|11.2|9.2 (cash better)|9.2|18.9 (design better)|34.2 (design better)|$252,186|$252,924 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|11.7|9.5 (cash better)|9.5|18.6 (design better)|34.6 (design better)|$251,832|$252,664 (design better)|
+|Opt-in design|not backed||42.3|36.1|12.0|20.4||$262,293|
+|Basic income, same total cost|not backed|61.1|38.4 (cash better)|38.9|11.1|15.5 (cash better)|$254,966|$262,984|
+|Negative income tax, same total cost|not backed|66.6|40.4 (cash better)|41.0|9.4 (cash better)|5.5 (cash better)|$254,498|$261,520|
+|Basic income, cost of the Basic Units only|not backed|22.4|18.3 (cash better)|18.3|18.1 (design better)|34.4 (design better)|$244,961|$247,786 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|23.2|18.8 (cash better)|18.8|17.8 (design better)|34.8 (design better)|$244,944|$247,703 (design better)|
 
 ## Half backed and not backed, corrected: Adverse, 40 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||22.0|3.4|2.9||$406,876|
-|Basic income, same total cost|half backed|86.2|32.0 (design better)|2.6|1.8 (cash better)|$347,068|$374,206 (design better)|
-|Negative income tax, same total cost|half backed|98.9|33.5 (design better)|1.8 (cash better)|1.2 (cash better)|$345,932|$371,368 (design better)|
-|Basic income, cost of the Basic Units only|half backed|17.1|12.7 (cash better)|18.5 (design better)|35.2 (design better)|$306,478|$315,374 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|18.3|13.2 (cash better)|17.9 (design better)|34.0 (design better)|$310,353|$317,892 (design better)|
-|Full-coverage design|not backed||45.4|4.9|3.7||$362,834|
-|Basic income, same total cost|not backed|141.3|60.0 (design better)|4.9|2.5 (cash better)|$339,111|$350,157|
-|Negative income tax, same total cost|not backed|158.3|63.0 (design better)|3.8 (cash better)|1.8 (cash better)|$339,407|$349,712|
-|Basic income, cost of the Basic Units only|not backed|34.8|25.7 (cash better)|18.6 (design better)|35.4 (design better)|$293,027|$298,158 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|37.1|26.8 (cash better)|17.8 (design better)|34.0 (design better)|$300,506|$304,700 (design better)|
-|Opt-in design|half backed||24.5|11.9|20.6||$343,378|
-|Basic income, same total cost|half backed|39.5|22.0 (cash better)|10.2 (cash better)|15.1 (cash better)|$330,667|$345,708|
-|Negative income tax, same total cost|half backed|44.1|23.2 (cash better)|7.9 (cash better)|5.8 (cash better)|$332,701|$345,848|
-|Basic income, cost of the Basic Units only|half backed|12.8|10.2 (cash better)|20.3 (design better)|38.5 (design better)|$301,904|$308,510 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|13.5|10.5 (cash better)|20.4 (design better)|39.9 (design better)|$303,079|$309,308 (design better)|
-|Opt-in design|not backed||47.5|12.8|22.1||$324,749|
-|Basic income, same total cost|not backed|70.9|41.7 (cash better)|12.0|18.0 (cash better)|$319,837|$326,440|
-|Negative income tax, same total cost|not backed|78.1|43.9 (cash better)|9.7 (cash better)|7.9 (cash better)|$325,443|$331,148|
-|Basic income, cost of the Basic Units only|not backed|25.8|20.5 (cash better)|20.3 (design better)|39.0 (design better)|$285,862|$290,497 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|27.1|21.1 (cash better)|20.3 (design better)|40.4 (design better)|$290,278|$294,164 (design better)|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||22.0|18.7|3.4|2.9||$406,876|
+|Basic income, same total cost|half backed|86.2|32.0 (design better)|32.2|2.6|1.8 (cash better)|$347,068|$374,206 (design better)|
+|Negative income tax, same total cost|half backed|98.9|33.5 (design better)|33.8|1.8 (cash better)|1.2 (cash better)|$345,932|$371,368 (design better)|
+|Basic income, cost of the Basic Units only|half backed|17.1|12.7 (cash better)|12.7|18.5 (design better)|35.2 (design better)|$306,478|$315,374 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|18.3|13.2 (cash better)|13.2|17.9 (design better)|34.0 (design better)|$310,353|$317,892 (design better)|
+|Full-coverage design|not backed||45.4|37.6|4.9|3.7||$362,834|
+|Basic income, same total cost|not backed|141.3|60.0 (design better)|61.0|4.9|2.5 (cash better)|$339,111|$350,157|
+|Negative income tax, same total cost|not backed|158.3|63.0 (design better)|64.0|3.8 (cash better)|1.8 (cash better)|$339,407|$349,712|
+|Basic income, cost of the Basic Units only|not backed|34.8|25.7 (cash better)|25.6|18.6 (design better)|35.4 (design better)|$293,027|$298,158 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|37.1|26.8 (cash better)|26.6|17.8 (design better)|34.0 (design better)|$300,506|$304,700 (design better)|
+|Opt-in design|half backed||24.5|20.5|11.9|20.6||$343,378|
+|Basic income, same total cost|half backed|39.5|22.0 (cash better)|22.3|10.2 (cash better)|15.1 (cash better)|$330,667|$345,708|
+|Negative income tax, same total cost|half backed|44.1|23.2 (cash better)|23.5|7.9 (cash better)|5.8 (cash better)|$332,701|$345,848|
+|Basic income, cost of the Basic Units only|half backed|12.8|10.2 (cash better)|10.2|20.3 (design better)|38.5 (design better)|$301,904|$308,510 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|13.5|10.5 (cash better)|10.5|20.4 (design better)|39.9 (design better)|$303,079|$309,308 (design better)|
+|Opt-in design|not backed||47.5|39.6|12.8|22.1||$324,749|
+|Basic income, same total cost|not backed|70.9|41.7 (cash better)|42.4|12.0|18.0 (cash better)|$319,837|$326,440|
+|Negative income tax, same total cost|not backed|78.1|43.9 (cash better)|44.6|9.7 (cash better)|7.9 (cash better)|$325,443|$331,148|
+|Basic income, cost of the Basic Units only|not backed|25.8|20.5 (cash better)|20.4|20.3 (design better)|39.0 (design better)|$285,862|$290,497 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|27.1|21.1 (cash better)|21.1|20.3 (design better)|40.4 (design better)|$290,278|$294,164 (design better)|
 
 ## Half backed and not backed, corrected: Stress, 20 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||23.3|5.9|5.2||$310,110|
-|Basic income, same total cost|half backed|59.8|27.6 (design better)|4.8 (cash better)|2.5 (cash better)|$273,778|$297,140 (design better)|
-|Negative income tax, same total cost|half backed|67.6|29.2 (design better)|3.5 (cash better)|1.8 (cash better)|$269,189|$290,772 (design better)|
-|Basic income, cost of the Basic Units only|half backed|16.1|12.2 (cash better)|16.8 (design better)|30.0 (design better)|$258,404|$261,623 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|17.0|12.7 (cash better)|15.7 (design better)|26.2 (design better)|$257,201|$260,366 (design better)|
-|Full-coverage design|not backed||46.4|6.7|6.1||$280,670|
-|Basic income, same total cost|not backed|102.9|52.0 (design better)|6.4|3.0 (cash better)|$262,937|$274,367|
-|Negative income tax, same total cost|not backed|114.4|54.9 (design better)|5.2 (cash better)|2.1 (cash better)|$260,844|$270,827|
-|Basic income, cost of the Basic Units only|not backed|31.9|24.3 (cash better)|16.2 (design better)|30.2 (design better)|$247,254|$252,115 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|33.7|25.2 (cash better)|15.0 (design better)|26.3 (design better)|$247,630|$251,973 (design better)|
-|Opt-in design|half backed||9.8|18.6|35.1||$258,038|
-|Basic income, same total cost|half backed|11.8|9.6|18.6|33.7 (cash better)|$253,149|$254,037|
-|Negative income tax, same total cost|half backed|12.3|9.9|18.2|33.7 (cash better)|$252,668|$253,750|
-|Basic income, cost of the Basic Units only|half backed|4.5|4.1 (cash better)|22.6 (design better)|40.3 (design better)|$233,718|$232,940 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|4.6|4.1 (cash better)|23.0 (design better)|41.7 (design better)|$232,139|$230,933 (design better)|
-|Opt-in design|not backed||19.2|17.9|35.4||$250,243|
-|Basic income, same total cost|not backed|22.9|18.6|18.0|34.2 (cash better)|$245,093|$247,985|
-|Negative income tax, same total cost|not backed|23.7|19.1|17.6|34.4|$245,120|$247,957|
-|Basic income, cost of the Basic Units only|not backed|9.0|8.3 (cash better)|21.6 (design better)|40.5 (design better)|$238,003|$237,811 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|9.1|8.3 (cash better)|22.0 (design better)|41.9 (design better)|$236,513|$236,335 (design better)|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||23.3|19.4|5.9|5.2||$310,110|
+|Basic income, same total cost|half backed|59.8|27.6 (design better)|27.9|4.8 (cash better)|2.5 (cash better)|$273,778|$297,140 (design better)|
+|Negative income tax, same total cost|half backed|67.6|29.2 (design better)|29.5|3.5 (cash better)|1.8 (cash better)|$269,189|$290,772 (design better)|
+|Basic income, cost of the Basic Units only|half backed|16.1|12.2 (cash better)|12.2|16.8 (design better)|30.0 (design better)|$258,404|$261,623 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|17.0|12.7 (cash better)|12.7|15.7 (design better)|26.2 (design better)|$257,201|$260,366 (design better)|
+|Full-coverage design|not backed||46.4|38.1|6.7|6.1||$280,670|
+|Basic income, same total cost|not backed|102.9|52.0 (design better)|52.8|6.4|3.0 (cash better)|$262,937|$274,367|
+|Negative income tax, same total cost|not backed|114.4|54.9 (design better)|55.8|5.2 (cash better)|2.1 (cash better)|$260,844|$270,827|
+|Basic income, cost of the Basic Units only|not backed|31.9|24.3 (cash better)|24.2|16.2 (design better)|30.2 (design better)|$247,254|$252,115 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|33.7|25.2 (cash better)|25.2|15.0 (design better)|26.3 (design better)|$247,630|$251,973 (design better)|
+|Opt-in design|half backed||9.8|9.0|18.6|35.1||$258,038|
+|Basic income, same total cost|half backed|11.8|9.6|9.6|18.6|33.7 (cash better)|$253,149|$254,037|
+|Negative income tax, same total cost|half backed|12.3|9.9|9.9|18.2|33.7 (cash better)|$252,668|$253,750|
+|Basic income, cost of the Basic Units only|half backed|4.5|4.1 (cash better)|4.1|22.6 (design better)|40.3 (design better)|$233,718|$232,940 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|4.6|4.1 (cash better)|4.1|23.0 (design better)|41.7 (design better)|$232,139|$230,933 (design better)|
+|Opt-in design|not backed||19.2|17.7|17.9|35.4||$250,243|
+|Basic income, same total cost|not backed|22.9|18.6|18.7|18.0|34.2 (cash better)|$245,093|$247,985|
+|Negative income tax, same total cost|not backed|23.7|19.1|19.2|17.6|34.4|$245,120|$247,957|
+|Basic income, cost of the Basic Units only|not backed|9.0|8.3 (cash better)|8.3|21.6 (design better)|40.5 (design better)|$238,003|$237,811 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|9.1|8.3 (cash better)|8.3|22.0 (design better)|41.9 (design better)|$236,513|$236,335 (design better)|
 
 ## Half backed and not backed, corrected: Stress, 40 years
 
-||Backing|Inflation, first published (points a year)|Inflation, corrected|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
-|---|---|---|---|---|---|---|---|
-|Full-coverage design|half backed||24.3|4.4|4.0||$383,914|
-|Basic income, same total cost|half backed|72.8|29.8 (design better)|3.9|2.6 (cash better)|$344,044|$367,646 (design better)|
-|Negative income tax, same total cost|half backed|83.1|31.4 (design better)|2.6 (cash better)|2.0 (cash better)|$342,746|$364,727 (design better)|
-|Basic income, cost of the Basic Units only|half backed|18.1|13.2 (cash better)|18.1 (design better)|34.4 (design better)|$307,632|$316,947 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|19.4|13.8 (cash better)|17.3 (design better)|32.5 (design better)|$312,154|$320,066 (design better)|
-|Full-coverage design|not backed||50.3|6.3|5.7||$351,481|
-|Basic income, same total cost|not backed|122.0|56.0 (design better)|6.2|3.3 (cash better)|$335,862|$345,680|
-|Negative income tax, same total cost|not backed|136.3|58.9 (design better)|5.2 (cash better)|2.4 (cash better)|$336,302|$345,254|
-|Basic income, cost of the Basic Units only|not backed|36.9|26.9 (cash better)|18.1 (design better)|34.5 (design better)|$294,926|$300,206 (design better)|
-|Negative income tax, cost of the Basic Units only|not backed|39.5|28.0 (cash better)|17.2 (design better)|32.3 (design better)|$302,858|$307,415 (design better)|
-|Opt-in design|half backed||10.9|19.8|38.9||$314,239|
-|Basic income, same total cost|half backed|14.1|10.9|19.8|37.5 (cash better)|$303,195|$310,641|
-|Negative income tax, same total cost|half backed|14.9|11.3|19.7|38.1|$305,083|$312,038|
-|Basic income, cost of the Basic Units only|half backed|5.1|4.6 (cash better)|24.0 (design better)|44.6 (design better)|$294,547|$296,051 (design better)|
-|Negative income tax, cost of the Basic Units only|half backed|5.3|4.6 (cash better)|24.7 (design better)|46.2 (design better)|$290,621|$291,803 (design better)|
-|Opt-in design|not backed||21.4|19.8|39.6||$293,179|
-|Basic income, same total cost|not backed|27.1|21.3|20.1|38.5 (cash better)|$286,911|$291,613|
-|Negative income tax, same total cost|not backed|28.6|22.0|19.9|39.4|$291,803|$295,697|
-|Basic income, cost of the Basic Units only|not backed|10.4|9.4 (cash better)|23.6 (design better)|45.2 (design better)|$279,817|$282,228|
-|Negative income tax, cost of the Basic Units only|not backed|10.6|9.5 (cash better)|24.2 (design better)|46.7 (design better)|$277,646|$279,857|
+||Backing|Inflation, first published (points a year)|Inflation, corrected|Inflation, if Basic Units count as income too|too little wealth (points)|below the cost of living (points)|Median real wealth, first published|Median real wealth, corrected|
+|---|---|---|---|---|---|---|---|---|
+|Full-coverage design|half backed||24.3|19.9|4.4|4.0||$383,914|
+|Basic income, same total cost|half backed|72.8|29.8 (design better)|30.1|3.9|2.6 (cash better)|$344,044|$367,646 (design better)|
+|Negative income tax, same total cost|half backed|83.1|31.4 (design better)|31.7|2.6 (cash better)|2.0 (cash better)|$342,746|$364,727 (design better)|
+|Basic income, cost of the Basic Units only|half backed|18.1|13.2 (cash better)|13.2|18.1 (design better)|34.4 (design better)|$307,632|$316,947 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|19.4|13.8 (cash better)|13.7|17.3 (design better)|32.5 (design better)|$312,154|$320,066 (design better)|
+|Full-coverage design|not backed||50.3|40.3|6.3|5.7||$351,481|
+|Basic income, same total cost|not backed|122.0|56.0 (design better)|57.1|6.2|3.3 (cash better)|$335,862|$345,680|
+|Negative income tax, same total cost|not backed|136.3|58.9 (design better)|60.0|5.2 (cash better)|2.4 (cash better)|$336,302|$345,254|
+|Basic income, cost of the Basic Units only|not backed|36.9|26.9 (cash better)|26.7|18.1 (design better)|34.5 (design better)|$294,926|$300,206 (design better)|
+|Negative income tax, cost of the Basic Units only|not backed|39.5|28.0 (cash better)|27.8|17.2 (design better)|32.3 (design better)|$302,858|$307,415 (design better)|
+|Opt-in design|half backed||10.9|10.0|19.8|38.9||$314,239|
+|Basic income, same total cost|half backed|14.1|10.9|11.0|19.8|37.5 (cash better)|$303,195|$310,641|
+|Negative income tax, same total cost|half backed|14.9|11.3|11.3|19.7|38.1|$305,083|$312,038|
+|Basic income, cost of the Basic Units only|half backed|5.1|4.6 (cash better)|4.6|24.0 (design better)|44.6 (design better)|$294,547|$296,051 (design better)|
+|Negative income tax, cost of the Basic Units only|half backed|5.3|4.6 (cash better)|4.6|24.7 (design better)|46.2 (design better)|$290,621|$291,803 (design better)|
+|Opt-in design|not backed||21.4|19.6|19.8|39.6||$293,179|
+|Basic income, same total cost|not backed|27.1|21.3|21.4|20.1|38.5 (cash better)|$286,911|$291,613|
+|Negative income tax, same total cost|not backed|28.6|22.0|22.1|19.9|39.4|$291,803|$295,697|
+|Basic income, cost of the Basic Units only|not backed|10.4|9.4 (cash better)|9.4|23.6 (design better)|45.2 (design better)|$279,817|$282,228|
+|Negative income tax, cost of the Basic Units only|not backed|10.6|9.5 (cash better)|9.5|24.2 (design better)|46.7 (design better)|$277,646|$279,857|
 
 ## What each part adds, full-coverage design: Reference, 20 years
 
