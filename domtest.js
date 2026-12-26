@@ -1380,6 +1380,18 @@ function phase17(done) {
           const note = [...d.querySelectorAll('.fx-note')].map(x => x.textContent).find(x => / of \d+ rows$/.test(x)), cells = d.querySelectorAll('tbody tr:first-child td').length;
           if (note !== j.meta.n + ' of ' + j.meta.n + ' rows' || cells !== j.columns.length) bad.push(d.id + ': ' + note); });
         check('the findings page prints every study file one estimate a row (as many rows as the file has estimates, one cell a column)', n > 0 && !bad.length, bad.length ? bad.slice(0, 4).join('; ') : n + ' study files');
+        {   /* Dec 26, 2026: the conversion fee section is static text written by dev/tools/fee_options_page.py; every number in it must equal its data file */
+          const M = J('fee-means'), col = c => M.data[M.columns.indexOf(c)], fee = new JSDOM(fs.readFileSync(path.join(ROOT17, 'findings.html'), 'utf8')).window.document.getElementById('fee'), off = [], at = {};
+          const same = (t, v) => { const x = t.replace(/[$,%]| \((better|worse)\)/g, ''), dp = (x.split('.')[1] || '').length; return Math.abs(parseFloat(x) - v) <= 0.5000001 * Math.pow(10, -dp) + Math.abs(v) * 1e-5; };
+          let seen = 0; const cmp = (t, v, where) => { seen++; if (!same(t, v)) off.push(where + ' shows ' + t + ', data ' + v); };
+          fee.querySelectorAll('.snum[data-src^="row "]').forEach(s => { const m = /^row (\d+) (.+)$/.exec(s.getAttribute('data-src')); cmp(s.textContent, col(m[2])[+m[1]] * (m[2] === 'tauMean' ? 100 : 1), m[2]); });
+          col('schedule').forEach((s, i) => { at[[col('design')[i], col('paid for by')[i], col('environment')[i], col('years')[i], s].join('|')] = i; });
+          fee.querySelectorAll('#fee-tables details').forEach(d => { const m = /^(Full-coverage|Opt-in) design, paid for by (.+): (\w+), (\d+) years$/.exec(d.querySelector('summary').textContent); if (!m) return;
+            const keys = ['bNAPy', 'fgt0PY', 'ppovA', 'wtMedE', 'endoAnn', 'mfTaxSh', 'mfCvN', 'cost', 'lvJm', 'tauMean'];
+            [...d.querySelectorAll('tbody tr')].slice(1).forEach(tr => { const i = at[[m[1] === 'Opt-in' ? 'release design' : 'C2.2', m[2], m[3], m[4], tr.cells[0].textContent.replace(/ \([\d.]+%\)$/, '')].join('|')];
+              if (i === undefined) { off.push('no data row for ' + tr.cells[0].textContent); return; }
+              [...tr.cells].slice(1).forEach((c, k) => cmp(c.textContent, col(keys[k])[i] * (keys[k] === 'tauMean' ? 100 : 1), m[0] + ' ' + keys[k])); }); });
+          check('the conversion fee section prints its data: every number in its text and in the tables of each setting equals the averages file', seen > 6000 && !off.length, off.length ? off.slice(0, 4).join('; ') : seen + ' numbers'); }
         done(); }, 300);
     }
   }).catch(e => { check('S80: the reader-facing wording check runs', false, String(e && e.stack || e).slice(0, 300)); done(); });

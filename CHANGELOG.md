@@ -8,6 +8,12 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 26, 2026): what each kind of conversion fee gains and gives up
+
+The engine is unchanged and no earlier figure changes.
+- **The findings page has a section on the conversion fee**: up to 22 schedules, both designs, four ways of paying, three environments, 20 and 40 years (`dev/reports/conversion-fee-options.md`; plan fixed beforehand in research-update). The fee is a setting for each community to decide, so no schedule is named best.
+- **Advice removed from the simulation page and the earlier engine’s page.** The policy guide called a 10-15% conversion tax optimal. That was typed text from an early version and no run ever supported it: this study finds no best middle rate. The guide now says so and points to the results.
+
 ## Between releases (Dec 24, 2026): cash payments missing from the income that prices respond to
 
 - **A defect in comparisons with cash that is not fully backed.** The price rule divides new money by the year's cash income, and that income left out a basic income and a negative income tax. Their inflation was overstated, and the savings kept under them understated, in the equal-cost study's half-backed and not-backed rows and in Part 1 of the compare page (release v5.6, money created). Fully backed rows, rows paid for by a contribution and every figure for Compassionism itself are not affected. The equal-cost study's 96 affected comparisons have been run again and replaced: at the same total cost and half backing (Reference, 20 years) a basic income raises prices by 27.2 points a year, not 57.9, against 20.0 for the full-coverage design; the opt-in design has no inflation advantage. The first figures are kept, marked as superseded. Part 1 of the compare page (release v5.6, money created) has been run again too (`dev/runs/equal-cost/older-part1/`): the UBI's price rise is 38.0 points a year, not 62.4, against 41.8 for Compassionism, so the page's statement that Compassionism raises prices less than the UBI was wrong and is withdrawn.
