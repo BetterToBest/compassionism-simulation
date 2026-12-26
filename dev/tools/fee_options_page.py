@@ -27,7 +27,7 @@ SCHED = {"main": "Example: 12% (Stress 18%), rising 4 points", **{f"flat{x}": f"
 NAME = {**SCHED, "none": "no programme"}
 WORDS = ("better", "no material difference", "worse")
 META = {"prereg": "prereg/2026-12-conversion-fee-options.md (research-update)", "report": "dev/reports/conversion-fee-options.md", "engine": "50bc51d", "seeds": 500,
-        "rows": "three environments; 20 years with four ways of paying, 40 years with two", "resultsFolders": "cfee-<env>-<years>-50bc51d", "deposit": "deposit reserved as DOI 10.5281/zenodo.25667069 (not yet published)",
+        "rows": "three environments; 20 years with four ways of paying, 40 years with two", "resultsFolders": "cfee-<env>-<years>-50bc51d", "deposit": "DOI 10.5281/zenodo.25667069",
         "command": "node runner/jobs/fee-options.js, then python3 dev/tools/fee_options_tables.py DIR --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
         "limit": "the backed share is an assumption, not a finding; the fee is a setting for each community to decide, and no schedule is named best; the model has no evasion and no bargaining over conversion rates"}

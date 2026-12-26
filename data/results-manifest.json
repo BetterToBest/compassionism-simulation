@@ -71,7 +71,9 @@
    "doi": "10.5281/zenodo.25667069",
    "url": "https://doi.org/10.5281/zenodo.25667069",
    "host": "zenodo",
-   "status": "draft: DOI reserved Dec 26, 2026, not yet published"
+   "status": "published Dec 26, 2026 (CC BY 4.0)",
+   "published": "2026-12-26",
+   "record_url": "https://zenodo.org/records/25667069"
   }
  },
  "folders": {
