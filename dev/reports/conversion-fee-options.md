@@ -1,6 +1,6 @@
 # The conversion fee: what each kind gains and gives up
 
-Dec 26, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-conversion-fee-options.md`). All tables: `conversion-fee-options-tables.md`; every estimate with its interval: `data/studies/fee-*.json`. Raw results: DOI 10.5281/zenodo.25667069 (reserved; the record is waiting to be published).
+Dec 26, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-conversion-fee-options.md`). All tables: `conversion-fee-options-tables.md`; every estimate with its interval: `data/studies/fee-*.json`. Raw results: DOI 10.5281/zenodo.25667069 (published Dec 26, 2026).
 
 ## The question
 When Basic Units are converted into dollars, part of the dollars can be withheld. The code calls this the conversion tax; here it is the conversion fee. It is a policy setting, to be decided democratically by each community. This report is meant to inform that choice. **It does not recommend a fee, and it names no schedule best.**
