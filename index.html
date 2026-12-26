@@ -9872,7 +9872,7 @@ function renderSens(){
     {p:'CCO participation rate',i:'High',n:'Roughly linear here: about −0.24 pts wealth poverty per point of participation, with no break at the papers\' 55% minimum-viable level (not modeled — v4.17).'},
     {p:'Annual cost / inflation',i:'Medium',n:'3%/yr adds 81% cost increase over 20 years. PTF/PTH damp inflation by up to 55% at full membership of both (about 28% at reference membership).'},
     {p:'AI automation (avg)',i:'Medium',n:'High-risk agents lose wages 3–5× faster. CCO floor provides buffer.'},
-    {p:'Conversion tax',i:'Low',n:'10–15% optimal. Below 10%: underfunded. Above 15%: conversion deterred.'}];
+    {p:'Conversion tax',i:'Low',n:'A setting for each community to decide. No best middle rate was found (0–60% tested): see the findings page, The conversion fee.'}];
   var iC={'High':'var(--red)','Medium':'var(--amber)','Low':'var(--accent)'};
   var h='<div class="sens-grid"><div class="sens-hdr">Parameter</div><div class="sens-hdr">Impact</div><div class="sens-hdr">Notes</div>';
   items.forEach(function(item,i){var bd=i===items.length-1?'border-bottom:none':'';h+='<div class="sens-cell" style="'+bd+';font-weight:500">'+item.p+'</div><div class="sens-cell" style="'+bd+';font-weight:600;color:'+iC[item.i]+'">'+item.i+'</div><div class="sens-cell" style="'+bd+';color:var(--text2)">'+item.n+'</div>';});
