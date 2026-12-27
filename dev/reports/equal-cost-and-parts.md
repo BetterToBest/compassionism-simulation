@@ -1,6 +1,6 @@
 # The same money spent differently, what each part adds, and children
 
-Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (reserved; the record is waiting to be published).
+Dec 24, 2026. Release engine v5.9.23 (`50bc51d`), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-equal-cost-and-parts.md`). All tables: `equal-cost-and-parts-tables.md`; every estimate with its interval: `data/studies/cp-*.json`. Raw results: DOI 10.5281/zenodo.25592678 (published Dec 26, 2026).
 
 ## Corrected (Dec 24, 2026): cash that is not fully backed
 The first version of this report overstated the inflation of cash that is half backed or not backed, and so overstated the designs' advantage over it. The model raises prices by the year's unbacked new money divided by the year's cash income, and that income left out the basic income and negative income tax payments themselves. All 96 affected comparisons were run again, 500 runs each, with the payments counted. The plan for the rerun was written down first (Amendment 2).
