@@ -56,7 +56,12 @@
    "doi": "10.5281/zenodo.25592678",
    "url": "https://doi.org/10.5281/zenodo.25592678",
    "host": "zenodo",
-   "status": "draft, not yet published"
+   "status": "published (CC BY 4.0)",
+   "title": "Compassionism Simulation: the same money spent differently, what each part adds, and children (release v5.9.23)",
+   "published": "2026-12-26",
+   "record_url": "https://zenodo.org/records/25592678",
+   "files": 16,
+   "concept_doi": "10.5281/zenodo.25592677"
   },
   "25614237": {
    "doi": "10.5281/zenodo.25614237",

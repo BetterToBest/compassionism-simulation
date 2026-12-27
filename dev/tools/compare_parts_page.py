@@ -19,7 +19,7 @@ OUT = {"bNAPy": "below 30 days of basic living (points)", "fgt0PY": "below the c
 KIDS = {"hhCostKidPY": "children below the cost of living (points)", "hhBleiKidPY": "children below 30 days of basic living (points)", "hhWlthKidEnd": "children in families with too little wealth, last year (points)"}
 KIND = {"alone": "alone", "last in": "added last", "shapley": "average over all orders", "interaction": "pair"}
 META = {"prereg": "prereg/2026-12-equal-cost-and-parts.md (research-update; Amendments 1 and 2)", "report": "dev/reports/equal-cost-and-parts.md", "engine": "50bc51d", "seeds": 500,
-        "rows": "three environments, 20 and 40 years", "resultsFolders": "cparts-<part>-<env>-<years>-50bc51d", "deposit": "deposit reserved as DOI 10.5281/zenodo.25592678",
+        "rows": "three environments, 20 and 40 years", "resultsFolders": "cparts-<part>-<env>-<years>-50bc51d", "deposit": "DOI 10.5281/zenodo.25592678",
         "command": "node runner/jobs/compare-parts.js, then python3 dev/tools/compare_parts_tables.py DIR --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
         "limit": "giving cash and the programme the same backed share is an assumption made so that they can be compared, not a finding; so is the programme's own backing; rows with cash half backed or not backed were run again on Dec 24, 2026 with the payments counted as income (Amendment 2), and the first ones are kept in cp-means as 'equal cost, first published (superseded)'"}
