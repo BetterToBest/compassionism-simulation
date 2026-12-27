@@ -62,10 +62,14 @@
    "doi": "10.5281/zenodo.25614237",
    "url": "https://doi.org/10.5281/zenodo.25614237",
    "host": "zenodo",
-   "status": "draft, not yet published",
+   "status": "published (CC BY 4.0)",
    "title": "Compassionism Simulation: audit reruns and checks (version 2)",
    "concept_doi": "10.5281/zenodo.25543789",
-   "related": "version 2 of 10.5281/zenodo.25543790; adds the full-seed ESP check output (28 Kaggle notebooks)"
+   "related": "version 2 of 10.5281/zenodo.25543790; adds the full-seed ESP check output (28 Kaggle notebooks)",
+   "published": "2026-12-24",
+   "record_url": "https://zenodo.org/records/25614237",
+   "files": 17,
+   "version": "2"
   },
   "25667069": {
    "doi": "10.5281/zenodo.25667069",
