@@ -1914,18 +1914,32 @@ function poUnitSuite(){
   t('wages: with S60\'s pass-through 0 nothing changes (poG 0); with 0.03 the PTF payroll rises (poG above 0) and the subsidy with it', function(){
     var A = tbStudy([rows(P20, {po:true}, true)], 2, P20, SO)[0], B = tbStudy([rows(P20, {po:true, bg:{pi:0.03}}, true)], 2, P20, SO)[0];
     return {pass:A.poG === 0 && B.poG > 0 && B.poSub > A.poSub, detail:'raise ' + B.poG + '%, subsidy ' + A.poSub + ' to ' + B.poSub}; });
+  t('held prices (po.hold) by hand, at a zone share of 0.3 with food at 2x, housing at 1.5x and transport at 1.25x their first-year prices: what a household pays at PTFs is the discounted first-year price exactly (h 1), its geometric mean with the discounted market price (h 0.5); transit is CFG.PH_TRANSIT of transport, held with no opening discount; at first-year prices the cut is the percentage cut', function(){
+    var p = {szh:false}, a = {}, ok = true, msg = [], B = CFG.BASKET, comp = {}, W = CFG.PH_TRANSIT; CFG.BASKET_KEYS.forEach(function(k){ comp[k] = 1; }); comp.food = 2; comp.housing = 1.5; comp.transport = 1.25;
+    [[1, 'transit', W], [1, 'none', 0], [1, 'all', 1], [0.5, 'transit', W]].forEach(function(q){ fake(0.3, {curve:'step', hold:{h:q[0], t:q[1]}}); PRICE = {comp:comp, bIdx:pmBasketIdx(comp)};
+      try { POS.px = []; phYear(1, 5); var M = PRICE.bIdx, x = q[0], pay = function(sh, d, L){ return sh*d*Math.pow(L, 1 - x); }, U = CFG.PTFS_UTIL;
+        var mkt = B.food*2 + B.housing*U*1.5 + B.transport*q[2]*1.25, own = pay(B.food, 1/1.65, 2) + pay(B.housing*U, 1/1.80, 1.5) + pay(B.transport*q[2], 1, 1.25), c = ptfsCut(a, false, p, true, true);
+        if (!near(c*M, mkt - own) || !near(ptfsCut(a, false, p, true), 0.3*c)){ ok = false; msg.push(q.join('/') + ': ' + c*M + ' against ' + (mkt - own)); } } finally { PRICE = null; } });
+    fake(0.3, {curve:'step', hold:true}); POS.px = []; phYear(1, 0); if (!near(ptfsCut(a, false, p, true), poPtfsCut(a, false, p, true, false, true)) || POS.px[0] !== 100) { ok = false; msg.push('year 0'); }
+    return {pass:ok && near(W, 102.911/1686.139), detail:msg.join('; ') + ' transit share ' + W}; });
+  t('held prices in a run: hold h 0 equals the percentage discount on every key; with prices rising (no backing) the added subsidy is above 0, enters programme cost, and is new money (the money created rises by it, before prices respond, in the first year it is paid); fin tax leaves money creation to the payout; the accounts balance', function(){
+    var R = function(po, o){ return rows(P20, {po:po, o:Object.assign({noDamp:true, fin:'source', a:0}, o || {})}, true); };
+    var A = tbStudy([R({}), R({hold:{h:0}}), R({hold:true}), R({hold:{fin:'tax'}})], 1, P20, SO), bad = Object.keys(A[0]._s).filter(function(k){ return !near(A[0]._s[k][0], A[1]._s[k][0], 1e-7); });
+    var x = acctDrawCheck([R({hold:true}), R({hold:{b:0.5}}), R({hold:{fin:'tax'}})], 1, P20, SO);
+    return {pass:bad.length === 0 && A[1].phSub < 1e-6 && A[2].phSub > 0 && A[2].cCut > A[0].cCut && A[2].phPx19 < 100 && A[2].endoAnn > A[3].endoAnn && x.pass, detail:bad.slice(0, 5).join(', ') + '; subsidy ' + A[2].phSub + ', held price at year 19 ' + A[2].phPx19 + '% of the discounted price; accounts ' + JSON.stringify(x.acct.byId)}; });
   t('refused: po without open access, po with ops outside, and unknown or out-of-range settings', function(){
     var thr = function(f){ try { f(); return false; } catch (e){ return true; } }, n = 0;
     if (thr(function(){ tbStudy([rows(P5, {po:true, pa:'members'}, true)], 1, P5, SO); })) n++;
     if (thr(function(){ tbStudy([rows(P5, {po:true, pa:{ops:'outside'}}, true)], 1, P5, SO); })) n++;
-    [{cost:'x'}, {pay:'x'}, {bonus:'x'}, {curve:'x'}, {test:'x'}, {res:-1}, {w:0.5}, {hire:0}].forEach(function(v){ if (thr(function(){ poOpts(v); })) n++; });
-    return {pass:n === 10, detail:n + ' of 10 refused'}; });
+    [{cost:'x'}, {pay:'x'}, {bonus:'x'}, {curve:'x'}, {test:'x'}, {res:-1}, {w:0.5}, {hire:0}, {hold:{h:2}}, {hold:{t:'x'}}, {hold:{b:2}}, {hold:{fin:'x'}}, {hold:true, pay:'price'}].forEach(function(v){ if (thr(function(){ poOpts(v); })) n++; });
+    return {pass:n === 15, detail:n + ' of 15 refused'}; });
   t('no random draw: with po main and hire 0.02 the main stream is at the same place at the end of every year as without po (probed in the C2.2 row, 20 years)', function(){
     var probe = function(x){ var v = []; REP_HOOK = function(){ v.push(RNG()); }; try { tbStudy([rows(P20, x, true, true)], 1, P20, SO); } finally { REP_HOOK = null; } return v; };
     var a = probe({}), b = probe({po:{hire:0.02}}), ok = a.length >= 20 && a.length === b.length && a.every(function(x, i){ return x === b[i]; });
     return {pass:ok, detail:a.length + ' probes, first ' + a[0] + ' against ' + b[0]}; });
   return out;
 }
+Object.assign(module.exports, { PH_KEYS, PH_DEFAULTS, phOpts });  /* held prices */
 Object.assign(module.exports, { PO_KEYS, PO_DEFAULTS, poOpts, poEps, poCost, poForg, poUnitSuite });  /* S62 */
 /* S94 (Nov 20, 2026; research-update prereg/2026-11-s94-collectives-lending.md, checks 2-8 with Amendment 1's 3b, 4b and 6b): the Collectives' lending
  * (row option lend; index.html LEND, ldOpts, ldYear, ldCharge, ldChCut, ldRes). Harness-only; run by `unit`. */

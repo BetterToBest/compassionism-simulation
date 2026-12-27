@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 27, 2026): an option that holds the price of essentials
+
+No earlier figure changes; the option is off in every published run.
+- **Public Trust Foundation prices can be held.** Until now a Foundation's price was a percentage off the market price, so it rose with inflation. With the option, shoppers keep paying the first-year price for food, utilities and public transportation, providers are paid the increase, and that cost is counted as new money. A study of it is planned in research-update (`prereg/2026-12-held-prices.md`); there are no results yet.
+
 ## Between releases (Dec 26, 2026): what each kind of conversion fee gains and gives up
 
 The engine is unchanged and no earlier figure changes.
