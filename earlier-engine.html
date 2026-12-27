@@ -5182,9 +5182,9 @@ function finStep(L, o, C, A, need, U, extra, gRun, bkP, bkU, T, tauUsed){
   M = U - extra;
   if (o.fin === 'tax'){ P = need; B = 0; G = gp - gm; }
   else if (o.fin === 'hybrid'){ P = need + C.conv; B = o.a*(C.conv - C.convM) + C.convM; G = gp - gm; }
-  else if (o.fin === 'source'){ var cvS = gRun ? C.conv - C.pjg + L.pjg/(T - 1) : C.conv; P = need + C.bu + cvS + (C.lo || 0); B = bkP - bkU + C.convM + (o.faceM ? C.bu : 0); G = gp - gm; }
-  else { P = C.cash + C.endow + C.cap + C.bu + cuts + C.conv + C.pthLiq;
-    if (o.fin === 'money'){ B = o.aT*(C.cash + C.endow + C.cap) + (o.buAtA ? o.a : o.aT)*C.bu + o.a*(C.conv - C.convM) + C.convM + (o.pthUnmatched ? 0 : C.pthLiq); G = 0; }
+  else if (o.fin === 'source'){ var cvS = gRun ? C.conv - C.pjg + L.pjg/(T - 1) : C.conv; P = need + C.bu + cvS + (C.lo || 0) + (C.nwH || 0) + (C.nwC || 0); B = bkP - bkU + C.convM + (o.faceM ? C.bu : 0); G = gp - gm; }
+  else { P = C.cash + C.endow + C.cap + C.bu + cuts + C.conv + C.pthLiq + o.eP*(C.nwH || 0);
+    if (o.fin === 'money'){ B = o.aT*(C.cash + C.endow + C.cap) + (o.buAtA ? o.a : o.aT)*C.bu + o.a*(C.conv - C.convM) + C.convM + (o.pthUnmatched ? 0 : C.pthLiq) + (C.nwM || 0); G = 0; }
     else { B = o.a*A.conv; G = C.cash + C.endow + C.cap + C.bu + cuts + (C.conv - A.conv) + (o.pthUnmatched ? C.pthLiq - A.pthLiq : C.pthLiq); } }
   var Tx = taxed ? C.tax : 0;
   if (ACCT) acctChk('fin', L.yr, P - Tx - M - B - G + sr, Math.abs(P) + Math.abs(Tx) + Math.abs(M) + Math.abs(B) + Math.abs(G), o.fin);
@@ -5769,12 +5769,42 @@ function paRes(out){ var S = PAS; out.paSh = S && S.yrs ? S.sh/S.yrs*100 : 0; ou
  * adult-years); poWk PTF jobs per 100 adults; poWkH the PTF share of workers' hours (%); poBon the mean bonus over converting participants (rate
  * multiplier - 1, %); poHire the share of years from year 1 in which the hiring limit binds (%); poG the mean PTF payroll raise from bargaining (%). */
 var PTF_OPS = null, PO_DEFAULTS = {cost:'full', pay:'source', res:0.017, bonus:'workers', curve:'smooth', w:0.20, test:'sales', hire:null}, POS = null;
+/* Dec 27, 2026 (research-update prereg/2026-12-held-prices.md): HELD PRICES FOR ESSENTIALS, option hold of po (off: absent). The owner's description of the PTF design:
+ * when prices rise the shopper keeps paying the same amount, the provider is paid the increase, and society bears the cost as new money. Until now a PTF price was
+ * a percentage off the year's market price, so it rose with inflation. With hold (true, or an object of PH_DEFAULTS), what is bought at PTFs costs
+ * (1 - the cut) x this year's market price x min(1, L^-h), L the item's market price level over year 0's (outside inflation x the price module's own):
+ *  h    the share of every price rise kept from the shopper: 1 (main) the posted price never moves; 0 is the percentage discount.
+ *  t    'transit' (main): public ground transportation, CFG.PH_TRANSIT of the transport line, at today's fare, held (no opening discount: the Hub gives no
+ *       figure; today's public support of transit is taken to go on in both runs, so only the fare's rise is a new cost); 'none': food and utilities only;
+ *       'all': the whole transport line (an upper reading: most of it is owning and running a car, which no PTF sells today).
+ *  b    the share of the added subsidy matched by new output: 0 (main: holding a price adds no output, so all of it raises prices elsewhere); 'row': the
+ *       share the row gives the rest of its new money.
+ *  fin  'new' (main): the added subsidy is new money (o.fin 'source' or 'money'); 'tax': it stays in what the contribution pays, as the PTF subsidy does today.
+ * The added subsidy is the cut less what the percentage discount alone would be, in full (providers' running costs rise with the market price; poFree is
+ * unchanged). It is programme cost. Reach is the zone's PTF share of sales, as for every PTF price. No draw. The quantity each household needs is fixed, so
+ * nobody buys more because a price is held, and no shortage or queue can appear: a stated limit.
+ * Reported (PH_KEYS; rows with hold): phSub the added subsidy per adult-year, phSubE in the last year (year-0 $); phCut the added cut, mean (% of the basket);
+ * phPx10, phPx19, phPx39 the held price as % of the discounted price without the hold, basket weights, in that year.
+ * Beside it, o.cn (study option, rows financed by the Source): the row's cash payments are new money at the row's backed share o.a instead of contribution-paid. */
+var PH_DEFAULTS = {h:1, t:'transit', b:0, fin:'new'}, PH_KEYS = ['phSub', 'phSubE', 'phCut', 'phPx10', 'phPx19', 'phPx39'];
+CFG.PH_TRANSIT = 102.911/(765.504 + 418.814 + 703.254 - 193.975 - 7.458);  /* sources/held_prices.py: BEA consumer spending 2025, ground transportation over all transport but air and water */
+function phOpts(v){ var o = Object.assign({}, PH_DEFAULTS, v === true ? {} : v);
+  if (!(o.h >= 0 && o.h <= 1) || ['transit', 'none', 'all'].indexOf(o.t) < 0 || !(o.b === 'row' || (o.b >= 0 && o.b <= 1)) || ['new', 'tax'].indexOf(o.fin) < 0) throw new Error("po.hold: h from 0 to 1; t transit, none or all; b a share or 'row'; fin new or tax"); return o; }
+function phYear(oI, yr){ /* the year's factors on the posted prices (1 in year 0), before any rule reads a price */
+  var H = PTF_OPS.hold, k = function(x){ var L = oI*(PRICE ? PRICE.comp[x] : 1); return L > 1 ? Math.pow(L, -H.h) : 1; }, B = CFG.BASKET, w = H.t === 'all' ? 1 : H.t === 'none' ? 0 : CFG.PH_TRANSIT, c = function(x){ return PRICE ? PRICE.comp[x] : 1; };
+  if (PRICE && PRICE.sxF) throw new Error('po.hold is not built with the outside supply shock (sx)');
+  var q = POS.K = {f:k('food'), u:k('housing'), t:k('transport'), w:w}, f = B.food*c('food'), u = B.housing*CFG.PTFS_UTIL*c('housing'), t = B.transport*w*c('transport'); POS.px[yr] = (f*q.f + u*q.u + t*q.t)/(f + u + t)*100; }
+function phCut(s, cf, cu, co){ var K = POS.K;  /* the cut (share of the basket) on what is bought at PTFs, from the percentage cuts on food, utilities and the other sectors */
+  return s.f*(1 - (1 - cf)*K.f) + s.h*CFG.PTFS_UTIL*(1 - (1 - cu)*K.u) + s.t*(K.w*(1 - (1 - co)*K.t) + (1 - K.w)*co) + ((HLS && HLS.planOn ? 0 : s.m) + s.k)*co; }
+function phRes(out, NY, T){ var S = POS; out.phSub = S.hs/Math.max(1, NY); out.phSubE = S.hsY/Math.max(1, NY/T); out.phCut = S.hn ? S.hc/S.hn*100 : 0;
+  [10, 19, 39].forEach(function(y){ out['phPx' + y] = S.px[y] !== undefined ? S.px[y] : 0; }); return out; }
 var PO_KEYS = ['poSub', 'poFree', 'poSubSh', 'poEpsF', 'poCov', 'poWk', 'poWkH', 'poBon', 'poHire', 'poG'];
 CFG.PO_SECTOR = {f:1 - 0.288 + 255664944/982152009, u:0.839}; CFG.PO_JOBS = (3228.2917 + 592.4583)/157693.8333; CFG.PO_PAY = {f:101653223/982152009, u:89920406/790488295};
 function poOpts(v){ var o = Object.assign({}, PO_DEFAULTS, v === true ? {} : v); o.res = +o.res; o.w = +o.w;
   if (['full', 'sector', 'hub'].indexOf(o.cost) < 0 || ['source', 'price'].indexOf(o.pay) < 0 || ['workers', 'members'].indexOf(o.bonus) < 0 || ['smooth', 'step'].indexOf(o.curve) < 0 || ['sales', 'members', 'capacity'].indexOf(o.test) < 0)
     throw new Error('po: cost full, sector or hub; pay source or price; bonus workers or members; curve smooth or step; test sales, members or capacity');
-  if (!(o.res >= 0 && o.res < 0.5) || !(o.w >= 0 && o.w <= 0.40) || !(o.hire === null || (+o.hire > 0 && +o.hire <= 1))) throw new Error('po: res from 0 to 0.5, w from 0 to 0.40, hire null or a share above 0'); if (o.hire !== null) o.hire = +o.hire; return o; }
+  if (!(o.res >= 0 && o.res < 0.5) || !(o.w >= 0 && o.w <= 0.40) || !(o.hire === null || (+o.hire > 0 && +o.hire <= 1))) throw new Error('po: res from 0 to 0.5, w from 0 to 0.40, hire null or a share above 0'); if (o.hire !== null) o.hire = +o.hire;
+  if (o.hold){ o.hold = phOpts(o.hold); if (o.pay !== 'source' || o.cost === 'hub') throw new Error("po.hold needs pay 'source' and a running cost (full or sector)"); } return o; }
 function poForg(k){ /* the cut's free part (market price less running cost): food per food dollar; utilities per housing-component dollar (as step 5) */
   var P = PTF_OPS, M = COST || COST_DEFAULTS, g = POS ? POS.g : 0;
   if (k === 'f') return P.cost === 'sector' ? 1 - CFG.PO_SECTOR.f - CFG.PO_PAY.f*g : M.food - P.res - CFG.PO_PAY.f*g;
@@ -5800,9 +5830,10 @@ function poFree(a, M, cfP, fS, hS, p){ /* the part of the adult's PTF cut that c
   if (LDS && LEND.ch > 0){ var x = ldChW(a), fu = hS*CFG.LEND_ELEC*x, fr = Math.max(0, Math.min(cut, M*(fS*poForg('f') + hS*poForg('u'))*paW(a) + M*fu*poForg('u')));  /* S94: the chartered part's free part reads the same share */
     a._chS = x > 0 ? Math.max(0, M*fu*(CFG.PTFS_UTIL*poCutParts(PAS.z[paZ(a)], poTZ(paZ(a)), p)[1] - poForg('u'))) : 0; return fr; }  /* chSub: the chartered part's cut less its free part */
   return Math.max(0, Math.min(cut, M*(fS*poForg('f') + hS*poForg('u'))*paW(a))); }
-function poPtfsCut(a, HHA, p, quiet, full){ /* ptfsCut under PTF_OPS: the Hub's epsilon by the test's share (step or smooth), or prices at running cost */
+function poPtfsCut(a, HHA, p, quiet, full, pct){ /* ptfsCut under PTF_OPS: the Hub's epsilon by the test's share (step or smooth), or prices at running cost */
   var s = ptfsShares(a, HHA), pr = poPrice(), eF = pr ? 1/Math.min(1, Math.max(1e-9, poCost('f'))) : poEps(poTZ(paZ(a))), eU = pr ? 1/Math.min(1, Math.max(1e-9, poCost('u'))) : CFG.PTFS_EPS_UTIL, o = pr ? 0 : PTFS.other;
   var c = (PRICE && PRICE.sxF ? sxPtf(s.f, s.h, eF, eU) : s.f*(1 - 1/eF) + s.h*CFG.PTFS_UTIL*(1 - 1/eU)) + (s.t + (HLS && HLS.planOn ? 0 : s.m) + s.k)*o; if (p.szh && !pr) c *= (0.12 + p.szhCoh*0.04)/0.12;
+  if (POS.K && !pct){ var hg = p.szh ? (0.12 + p.szhCoh*0.04)/0.12 : 1; c = phCut(s, hg*(1 - 1/eF), hg*(1 - 1/eU), hg*o); }  /* held prices (pct: the percentage discount alone) */
   if (!full) c = paW(a)*Math.min(0.95, c); if (!full && LDS && LEND.ch > 0) c += ldChCut(a, s, p);  /* S94: charters of public operators (electricity) */
   if (PFS && !quiet){ PFS.cut += c; PFS.cn++; POS.eN += paW(a)*eF; POS.eD += paW(a); } return Math.min(0.95, c); }
 function poHireGrow(agentSet, yr, p){ /* growth with the hiring limit: the population's share rises at most hire this year (capital capacity still applies) */
@@ -5810,7 +5841,7 @@ function poHireGrow(agentSet, yr, p){ /* growth with the hiring limit: the popul
   for (i = 0; i < PAS.z.length; i++) tot += POS.wz[i]*PAS.z[i]; if (hc < cK && tot >= hc - 1e-9) POS.hb++; }
 function poInit(agents){ var C = PAS.z.length, wz = new Float64Array(C), n = Math.max(1, agents.length);
   agents.forEach(function(a){ wz[paZ(a)] += 1/n; });
-  POS = {wz:wz, mz:new Float64Array(C), cs:0, g:0, gN:0, gD:0, gY:0, gy:0, sub:0, fr:0, eN:0, eD:0, cv:0, cy:0, wk:0, wh:0, wn:0, ay:0, bn:0, bc:0, hb:0, yu:0}; }
+  POS = {wz:wz, mz:new Float64Array(C), cs:0, g:0, gN:0, gD:0, gY:0, gy:0, sub:0, fr:0, eN:0, eD:0, cv:0, cy:0, wk:0, wh:0, wn:0, ay:0, bn:0, bc:0, hb:0, yu:0, K:null, px:[], hs:0, hsY:0, hc:0, hn:0}; }
 function poYear(agentSet, yr, p){ /* start of the year, inside paYear before growth: shares the tests read, last year's bargained payroll raise (no draw) */
   var S = POS, C = PAS.z.length, t = new Float64Array(C), m = new Float64Array(C), n = Math.max(1, agentSet.length), i;
   agentSet.forEach(function(a){ var j = paZ(a); t[j]++; if (a.inPTF) m[j]++; }); for (i = 0; i < C; i++){ S.wz[i] = t[i]/n; S.mz[i] = m[i]/Math.max(1, t[i]); }
@@ -6471,7 +6502,7 @@ function tbAccount(a, y, yr, mlc, cf, cfPreCCO, costUSD, E, tbG, tbPT){
   if (yr === 0 && a._tbEl) C.endow += y.W;
   var spCut = a._spCutY || 0, buR = Math.max(0, mlc*(cfPreCCO - cf) - tbG - spCut); if (SLS) a._slBU = buR;  /* S82: BU spent at face value, for the 'bu' sharing rule */  /* plan step 1 (d105): the split's price cut is conversion premium, not BU relief */
   if (a._csFree){ C.cutFree += a._csFree; a._csFree = 0; }  /* plan step 5 */
-  if (POS && a._poS !== undefined){ POS.sub += a._poS/idx; POS.fr += a._poF/idx; a._poS = undefined; if (LDS && a._chS){ LDS.ch += a._chS/idx; a._chS = 0; } }  /* S94: chSub */  /* S62: the PTF subsidy and the free part (year-0 dollars, as cost) */
+  if (POS && a._poS !== undefined){ POS.sub += a._poS/idx; POS.fr += a._poF/idx; a._poS = undefined; if (POS.K){ C.hold = (C.hold || 0) + a._poH; a._poH = 0; } if (LDS && a._chS){ LDS.ch += a._chS/idx; a._chS = 0; } }  /* S94: chSub */  /* S62: the PTF subsidy and the free part (year-0 dollars, as cost) */
   C.bu += buR; C.conv += conv + spCut; if (a._pdM){ if (OHS && OHS.bk) OHS.cur.pd += a._pdM; C.convM += a._pdM; if (LVS) LVS.pjM += a._pdM; a._pdM = 0; }  /* plan step 2: matched project output */ C.pjg += a.yrPjGift || 0; a.yrPjGift = 0; C.cutPT += tbPT; C.cutG += tbG; C.pthLiq += a._tbPthNow || 0;
   /* Session 7 (A5 targeting share): program dollars this agent received this year (cash, the endowment's annuity value, BU relief,
    * conversion, price-cut dollars, PTH liquid appreciation; not capital), and the part that closes the agent's shortfall before
@@ -6558,6 +6589,7 @@ function runYear(agentSet,yr,p,recSt){
    * unchanged from the historical value and is now the ceiling reached at 100% membership. */
   if(p.pth&&inflRate>0&&!(PRICE&&PRICE.noDamp))inflRate*=(1-pthMemberFrac*0.10);}
   var oIdx=p.hx?hxIdx(yr,hxF):Math.pow(1+inflRate,yr);RTY=null;CBJ=null;CBDM=0;  /* S74: the outside price index (off: the fixed rate compounded, as before) */
+  if(POS&&PTF_OPS.hold)phYear(oIdx,yr);  /* held prices: this year's factors */
   var dollarCost=CFG.BASE_DAILY_COST*365*oIdx;
   if(HEALTH&&HLS)hlYear(agentSet,yr,p,HHON,inflRate,oIdx);  // session 2a: health coverage (setting A); off by default; its own hashed draws, none from any stream
   if(PRICE)dollarCost*=PRICE.bIdx;  // session 2: endogenous basket index (price module only)
@@ -6879,7 +6911,7 @@ function runYear(agentSet,yr,p,recSt){
     if(HEALTH)a._hlOut=emQ?emQ.out:0;  // session 2a: a year mostly out of work loses employer coverage next year
     if(HEALTH&&OHS&&a._ohH===0&&OHS.O.f==='jobs')a._hlOut=1;  // S85: displaced for good: no employer cover
     if(dsOn)annualWageUSD*=1-Math.min(52,DIS.weeks)/52;  // v5.4 item 5: weeks of work lost to the disaster  // v5.2 step 4: a retiree earns no wage  // v5.2 step 6: mlNT = 0 unless the spending layer fills normal-times slack
-    var tbG=0,tbPT=0;if(tbY&&POS&&p.ptf){a._csFree=poFree(a,mainLoopCostUSD,cfPTF,fSA,hSA,p);a._csFreeY=a._csFree;a._poS=Math.max(0,mainLoopCostUSD*(1-cfPTF)-a._csFree);a._poF=a._csFree;}else if(tbY&&COST&&p.ptf&&(a.inPTF||PAS)){a._csFree=Math.min(mainLoopCostUSD*(1-cfPTF),PAS?mainLoopCostUSD*(fSA*COST.food+hSA*COST.util)*paW(a):mainLoopCostUSD*(fSA*COST.food+hSA*COST.util));a._csFreeY=a._csFree;}  // S55: under open access, on the share bought at PTFs  // plan step 5: the PTF discount a PTF funds from forgone profit (accounting only)
+    var tbG=0,tbPT=0;if(tbY&&POS&&p.ptf){a._csFree=poFree(a,mainLoopCostUSD,cfPTF,fSA,hSA,p);a._csFreeY=a._csFree;a._poS=Math.max(0,mainLoopCostUSD*(1-cfPTF)-a._csFree);a._poF=a._csFree;if(POS.K){var phX=Math.max(0,1-cfPTF-poPtfsCut(a,HHA,p,true,false,true));a._poH=Math.min(a._poS,mainLoopCostUSD*phX);POS.hc+=phX;POS.hn++;}}else if(tbY&&COST&&p.ptf&&(a.inPTF||PAS)){a._csFree=Math.min(mainLoopCostUSD*(1-cfPTF),PAS?mainLoopCostUSD*(fSA*COST.food+hSA*COST.util)*paW(a):mainLoopCostUSD*(fSA*COST.food+hSA*COST.util));a._csFreeY=a._csFree;}  // S55: under open access, on the share bought at PTFs  // plan step 5: the PTF discount a PTF funds from forgone profit (accounting only)
     if(tbY){tbPT=mainLoopCostUSD*(1-cfPreCCO);if(lvRc>0)tbPT-=mainLoopCostUSD*lvRc;if(p.tb.groc&&a._tbU<p.tb.groc.cover)tbG=mainLoopCostUSD*p.tb.groc.cut*(fSA+(p.tb.groc.housing?hSA:0));}  // session 11: X-Cents Power of 1 on housing too (groc.housing)  // session 6: PTF/PTH price-cut dollars; public-grocery cut on the food component
     if(LABOR){  // session 4 (A3): the labor-supply response replaces this year's wage earnings (no RNG)
       var lbE0=annualWageUSD,lbBU=0,lbR=0,lbC=a._labC||0,lbU=p.ubi||0;
@@ -7194,9 +7226,9 @@ function pmGenStep(PG, U, Y, lam){ return Y > 0 ? PG*(1 + lam*U/Y) : PG; }
  *  unset   as released: wages, conversion income and Social Security. A design's cash (basic income, negative income tax) is left out although the rule's
  *          text says aggregate cash income, so such a design's price rise is overstated whenever its new money is not fully backed.
  *  'cash'  + the design's cash payments (tbAccount's C.cash, the same dollars that enter U; today's safety net stays out, as it does of U).
- *  'all'   + the Basic Units spent as well (C.bu): every dollar of support that can be spent counts as income, in both kinds of design.
+ *  'all'   + the Basic Units spent as well (C.bu), and the added subsidy of held prices where it is new money: every dollar of support that can be spent counts as income, in both kinds of design.
  * No draw. A run without cash payments is bit-identical under 'cash'. */
-function pyIncome(yc, Y, C){ if (!yc) return Y; if (yc !== 'cash' && yc !== 'all') throw new Error("yc must be 'cash' or 'all'"); return Y + C.cash + (yc === 'all' ? C.bu : 0); }
+function pyIncome(yc, Y, C){ if (!yc) return Y; if (yc !== 'cash' && yc !== 'all') throw new Error("yc must be 'cash' or 'all'"); return Y + C.cash + (yc === 'all' ? C.bu + (C.nwH || 0) : 0); }
 function pmBasketIdx(comp){ var b = 1; CFG.BASKET_KEYS.forEach(function(k){ b += CFG.BASKET[k]*(comp[k] - 1); }); return b; }  /* 1 + weighted deviations: exactly 1 when no price moved */
 function newPMAcc(){ return {n:0, essD:0, unmet:0, basketOwn:0, unmetN:0, Y:0, Yw:0, ptfN:0, conv:0, pthLiq:0, wageBonus:0, wageBonusNS:0}; }  /* v5.2 step 6: Yw, earned income (wages and Social Security) */
 /* S58 (Nov 9, 2026; research-update prereg/2026-11-s58-price-rule.md; dev/reports/s58-price-rule.md): THE CAPACITY PRICE RULE, behind PRICE_RULE
@@ -7963,19 +7995,24 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
       /* d66 (sessions 15-16; issue i7): the launch gift's proceeds are one-time spending. 'payg' (Duke's pick) finances them in the
        * year they are paid, like every other conversion; 'run' spreads them over the remaining years, like the endowment (d26). */
       L.pjg += C.pjg; var gRun = !!(PROJ && PROJ.giftFin === 'run'); C.lo = LDS ? (LDS.outY - LDS.intY)*(C.idx || 1) : 0; if (LDS){ LDS.outY = 0; LDS.intY = 0; }  /* S94: the fund's outlay less interest received (current $), new money in the Source's payout */
-      var need = C.cash + L.endowTot/T + (o.fin === 'source' ? 0 : C.bu) + (o.fin === 'hybrid' || o.fin === 'source' ? 0 : gRun ? C.conv - C.pjg + L.pjg/(T - 1) : C.conv) + C.cap + (1 - o.eP)*(C.cutPT - C.cutFree + C.cutG) + C.pthLiq, U;  /* plan step 3: the Source pays every conversion (BU face value included) */  /* session 7 (d26): hybrid leaves conversion rewards to money creation */
+      var need = C.cash + L.endowTot/T + (o.fin === 'source' ? 0 : C.bu) + (o.fin === 'hybrid' || o.fin === 'source' ? 0 : gRun ? C.conv - C.pjg + L.pjg/(T - 1) : C.conv) + C.cap + (1 - o.eP)*(C.cutPT - C.cutFree + C.cutG) + C.pthLiq, U, nwH = 0, nwM = 0, nwC = 0;  /* plan step 3: the Source pays every conversion (BU face value included) */  /* session 7 (d26): hybrid leaves conversion rewards to money creation */
       /* d24: created money counted by one rule for every design. aT: output matched to transfer dollars (cash, BU spent at face
        * value, the endowment, capital spending); a: output matched to conversion rewards (H1); eP: price-cut efficiency. */
       /* Session 7 (d24 option b, o.buAtA): output matched at a to a converted BU's face value as well as its reward. */
-      if (o.fin === 'money') U = (1 - o.aT)*(C.cash + C.endow + C.cap) + (1 - (o.buAtA ? o.a : o.aT))*C.bu + (1 - o.eP)*(C.cutPT - C.cutFree + C.cutG) + (1 - o.a)*(C.conv - C.convM) + (o.pthUnmatched ? C.pthLiq : 0) + extra;
+      if (C.hold){ POS.hs += C.hold/C.idx; POS.hsY = C.hold/C.idx; if (PTF_OPS.hold.fin === 'new' && (o.fin === 'source' || o.fin === 'money')){ nwH = C.hold; nwM = (PTF_OPS.hold.b === 'row' ? (o.fin === 'source' ? o.a : o.aT) : PTF_OPS.hold.b)*nwH; need -= (1 - o.eP)*nwH; } }  /* held prices: the added subsidy is new money (nwM its matched part) */
+      else if (POS && POS.K) POS.hsY = 0;
+      if (o.cn && o.fin === 'source'){ nwC = C.cash; need -= nwC; }  /* o.cn: the row's cash is new money at the share o.a */
+      C.nwH = nwH; C.nwM = nwM; C.nwC = nwC;
+      if (o.fin === 'money') U = (1 - o.aT)*(C.cash + C.endow + C.cap) + (1 - (o.buAtA ? o.a : o.aT))*C.bu + (1 - o.eP)*(C.cutPT - C.cutFree + C.cutG) + (1 - o.a)*(C.conv - C.convM) + (o.pthUnmatched ? C.pthLiq : 0) + extra + (nwH ? o.eP*nwH - nwM : 0);
       else if (o.fin === 'tax') U = extra + (o.taxBase ? Math.max(0, need - C.tax) : 0);  /* v5.2 step 7: the progressive and land taxes pay what they can (marginal rates capped at tauMax); the Source pays the rest as new money */
       else if (o.fin === 'source'){ var cvS = gRun ? C.conv - C.pjg + L.pjg/(T - 1) : C.conv, bkP = (o.faceM ? 0 : C.bu) + cvS - C.convM + C.lo, bkU = (1 - o.a)*bkP;  /* v5.2 step 7: with the gift over the run, the Source's new money for the launch gift is spread over the run (d66's 'run', as for the contribution) */  /* plan step 3 (S1-S6): the Source's net payout is new money, less output that backs it; faceM: essentials bought with BU count as backed */
         if (o.aK) bkU = Math.max(0, bkU - o.aK*A.Yw);  /* v5.2 step 6 (decision B): the middle reading; output backs the payout up to aK of the year's earned income (CFG.KENYA_ABSORB_*) */
         if (o.bkm) bkU = bkmStep(L, o.bkm, bkP, bkU, C.idx, yr, A.Yw);  /* S51: backing as a mechanism (off unless the row sets o.bkm): the funded projects' output backs the payout */
         if (LVS) bkU = lvStep(L, o, C, bkP, bkU, A.Yw, yr);
         if (OHS && OHS.bk) bkU = ohBack(OHS, C, bkP, yr);  /* S85 (F): the backing produced replaces a and the project payout's market valuation */  /* S54: the Source keeps project proceeds, pays the protected account's interest, sets next year's rationing */
+        if (nwH || nwC){ bkP += nwH + nwC; bkU += nwH - nwM + (1 - o.a)*nwC; }
         U = bkU + extra; L.bkP += bkP/C.idx; L.bkU += bkU/C.idx; L.bkY += A.Yw/C.idx;
-        if (ACCT && !gRun){ var srcB = bkP - bkU + C.convM + (o.faceM ? C.bu : 0); acctChk('source', yr, C.bu + C.conv + C.lo - bkU - srcB, Math.abs(C.bu) + Math.abs(C.conv) + Math.abs(bkU) + Math.abs(srcB), null); } }  /* v5.3 B2: what the Source pays (BU face value and conversion) = new money + the output that backs it */
+        if (ACCT && !gRun){ var srcB = bkP - bkU + C.convM + (o.faceM ? C.bu : 0); acctChk('source', yr, C.bu + C.conv + C.lo + nwH + nwC - bkU - srcB, Math.abs(C.bu) + Math.abs(C.conv) + Math.abs(bkU) + Math.abs(srcB), null); } }  /* v5.3 B2: what the Source pays (BU face value and conversion) = new money + the output that backs it */
       else if (o.fin === 'hybrid') U = (1 - o.a)*(C.conv - C.convM) + extra;  /* plan step 2: matched output (0 unless PROD) */  /* session 7 (d26 option c): transfers taxed, conversion rewards created at a */
       else U = (1 - o.a)*A.conv + (o.pthUnmatched ? A.pthLiq : 0) + extra;  /* 'none': the session 2-5 rule (transfers and price cuts unfinanced) */
       if ((FX && FX.fin) || ACCT){ L.yr = yr; U = finStep(L, o, C, A, need, U, extra, gRun, o.fin === 'source' ? bkP : 0, o.fin === 'source' ? bkU : 0, T, tauUsed); }  /* S68: the financing identity; fx.fin 'money' makes the capped contribution's gap new money */
@@ -8048,7 +8085,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
   if (PTFS) emR = ptfsRes(emR || {});  /* v5.4 item 4 */
   if (COMM) emR = clRes(emR || {});  /* S37 */
   if (PAS) emR = paRes(emR || {});  /* S55 */
-  if (POS) emR = poRes(emR || {}, NY, L.cost/NY);  /* S62 */
+  if (POS) emR = poRes(emR || {}, NY, L.cost/NY); if (POS && POS.K) emR = phRes(emR, NY, T);  /* S62 */
   if (LDS){ emR = ldRes(emR || {}, NY); LDS = null; }  /* S94 */
   if (FX && FX.fin) emR = finRes(emR || {}, L.fi, NY);  /* S68 */
   if (GVS){ emR = gvRes(emR || {}, GVS, NY, T); GVS = null; }  /* S72 (only with gv) */
@@ -8544,6 +8581,7 @@ function tbStudy(cfgs, N, envP, o0, lo){
         if (r.clN !== undefined) CL_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S37 */
         if (r.clOut !== undefined) LEND_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S94 */
         if (r.poSub !== undefined) PO_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S62 */
+        if (r.phSub !== undefined) PH_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* held prices */
         if (r.stP1 !== undefined) ST74_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 */
         if (r.wgWq1 !== undefined) ST74W_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 part 3 */
         if (r.cbIy_0 !== undefined) CBY_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 part 3 */
