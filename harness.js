@@ -1940,6 +1940,45 @@ function poUnitSuite(){
   return out;
 }
 Object.assign(module.exports, { PH_KEYS, PH_DEFAULTS, phOpts });  /* held prices */
+/* Dec 28, 2026 (research-update prereg/2026-12-lagging-pay.md): unit tests of MON (row option mo), the months inside the year. */
+function moUnitSuite(){
+  var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20, inflRate:0.04});
+  function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
+    try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
+    finally { resetNR6(sv); tbSetG(g); MON = null; MOS = null; POS = null; REP_HOOK = null; DEBT_READ = null; DR_PL = 1; } }
+  function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
+  function row(mo, prog, x){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; c.au = {gate:true, sg:true, fbs:true, wOut:true}; if (mo) c.mo = mo; if (prog){ c.o = Object.assign({}, c.o, {a:1, yc:'cash', cn:true}); if (x) c.po = {hold:true}; } return c; }
+  function run(o, T){ MON = moOpts(o); MOS = null; var v; for (var y = 0; y <= T; y++) v = moStart(y, Math.pow(1.04, y), Math.pow(1.04, y)); return v; }
+  t('mo: the dates by hand at a steady 4%: the twelve months average to the year\'s price and rise 0.327% a month; a quarterly payment is a quarter of a year behind, a monthly one an eighth; a January payment carries last August\'s prices (10.5 months behind mid-year), one a year late 22.5 months, never the first year\'s dollars; a yearly raise in month r pays the prices of that month', function(){
+    var bad = [], q = function(e){ return Math.pow(1.04, e); };
+    if (!near(run({b:0}, 9), q(9 - 0.875))) bad.push('b 0'); if (!near(run({b:1}, 9), q(9 - 1.875))) bad.push('b 1'); if (!near(run({b:'never'}, 9), 1)) bad.push('never'); if (!near(MOS.fl, q(-0.875))) bad.push('law'); var mean = function(L){ return L.reduce(function(s, x){ return s + q(x/12)/12; }, 0); };
+    if (!near(run({b:'q'}, 9), q(9)*mean([-7.5, -7.5, -7.5, -4.5, -4.5, -4.5, -1.5, -1.5, -1.5, 1.5, 1.5, 1.5])) || !near(MOS.bS[3]/MOS.bS[2], q(0.25)) || !near(MOS.bS[4], MOS.bS[3])) bad.push('quarterly'); if (!near(run({b:'m'}, 9)/q(9), q(-0.125), 1e-4) || !near(MOS.bS[3]/MOS.bS[2], q(1/12))) bad.push('monthly'); if (!near(run({}, 9), q(9))) bad.push('now');
+    if (!near(MOS.G.reduce(function(x, y){ return x + y/12; }, 0), 1) || !near(MOS.G[7]/MOS.G[6], q(1/12))) bad.push('months');
+    [0, 1].forEach(function(k){ run({w:k}, 9); [0, 5, 11].forEach(function(r){ var a = {_moU:(r + 0.5)/12}, f = moPayF(a, 0, 9), s = 0, m; for (m = 0; m < 12; m++) s += q((r - 5.5)/12 - (m >= r ? 0 : 1) - k)/12;
+      if (!near(f, s) || !near(a._moS[11]*f, q((r - 5.5)/12 - k)) || !near(a._moS.reduce(function(x, y){ return x + y/12; }, 0), 1)) bad.push('pay ' + k + '/' + r); }); });
+    return {pass:!bad.length, detail:bad.join(', ')}; });
+  t('mo: a household\'s months by hand: deposits run out, the rest is borrowed at the rate up to the limit, what is left is unpaid; a held price keeps the bill level; a month with money left repays first', function(){
+    var bad = [], one = function(q, G, lim, o){ MON = moOpts(Object.assign({b:0, r:0.24}, o || {})); MOS = moInit(); MOS.P = [1]; MOS.G = G; DEBT_READ = {lim:lim}; DR_PL = 1; var a = {_mo:q, _moS:G.map(function(){ return 1; }), _grCut:0, _rt:{}, _moId:0}; moYear([a], 0, 1, 1, false); return {A:MOS.a, a:a}; };
+    var flat = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], up = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5], sv = SURPLUS_CONSUMPTION_SHARE;
+    var x = one({E:12000, R:0, C:13200, BU:0, H:0, L:300, dv:0}, flat, 100000), D = 0, I = 0, m; for (m = 0; m < 12; m++){ var i = D*0.02, need = 100 + i; I += i; D += m < 3 ? (m === 2 ? need - 100 + 0 : 0) : need; if (m < 3) D = 0; }
+    if (!near(x.A.Int, I) || !near(x.a._moInt, I) || x.A.F0 !== 1 || x.A.B30 !== 1 || !(x.A.Bo === 1) || !near(x.A.Un || 0, 0)) bad.push('borrowing ' + x.A.Int + ' against ' + I);
+    x = one({E:12000, R:0, C:13200, BU:0, H:0, L:300, dv:0}, flat, 0); if (!near(x.A.Un, 900) || x.A.Int !== 0) bad.push('no credit ' + x.A.Un);
+    x = one({E:12000, R:0, C:12000, BU:0, H:12000, L:0, dv:0}, up, 0); if (x.A.Un > 0) bad.push('held'); x = one({E:12600, R:0, C:12000, BU:0, H:0, L:0, dv:0}, up, 0); if (!near(x.A.F0, 0.5)) bad.push('months short ' + x.A.F0);
+    SURPLUS_CONSUMPTION_SHARE = 1; x = one({E:12000, R:0, C:12000, BU:0, H:0, L:0, dv:0}, up.slice().reverse(), 100000); SURPLUS_CONSUMPTION_SHARE = sv; if (!(x.A.Int > 0) || !near(x.A.F0, 0.5)) bad.push('repay ' + x.A.Int);
+    x = one({E:0, R:0, C:36500, BU:0, H:0, L:3000, dv:0}, flat, 0, {}); if (!near(x.A.BW, 0) || x.A.B30W !== 1) bad.push('days');
+    return {pass:!bad.length, detail:bad.join('; ')}; });
+  t('mo with pay and payments following prices and the interest only counted changes no figure of the row (the full-coverage design at 4%, and no programme)', function(){
+    var A = tbStudy([row(null, true), row(null, false)], 1, P20, SO), B = tbStudy([row({int:false}, true), row({int:false}, false)], 1, P20, SO), bad = [];
+    [0, 1].forEach(function(i){ Object.keys(A[i]._s).forEach(function(k){ if (!near(A[i]._s[k][0], B[i]._s[k][0], 1e-7)) bad.push(i + ' ' + k); }); });
+    return {pass:!bad.length && B[0].moPay === 100 && B[0].moBen === 100, detail:bad.slice(0, 6).join(', ')}; });
+  t('mo in a run: later payments leave more months short; the accounts balance, eight draws per adult-year, no draw added (probed), finite output; swings keep the year\'s pay', function(){
+    var Q = tbStudy([row({w:0, b:'m'}, true, true), row({w:0, b:'q'}, true, true)], 1, P20, SO), L = [row({w:0, b:'q'}, true, true), row({w:0, b:0}, true, true), row({w:1, b:1}, true, true), row({w:0, b:'never'}, true, true), row({w:0, b:0, sw:0.39}, true, true), row({w:0, b:0}, false)], R = tbStudy(L, 1, P20, SO), x = acctDrawCheck(L, 1, P20, SO);
+    var probe = function(c){ var v = []; REP_HOOK = function(){ v.push(RNG()); }; try { tbStudy([c], 1, P20, SO); } finally { REP_HOOK = null; } return v; }, a = probe(row(null, true)), b = probe(row({w:0, b:0, sw:0.39}, true));
+    return {pass:x.pass && R[1].moF0 < R[2].moF0 && R[2].moF0 < R[3].moF0 && Q[0].moBen > Q[1].moBen && Q[1].moBen > R[1].moBen && R[0].moPay < 99 && near(R[1].moPay, R[4].moPay, 1e-3) && a.length >= 20 && a.every(function(q, i){ return q === b[i]; }), detail:JSON.stringify(x.acct.byId) + ' months short ' + [R[0].moF0, R[1].moF0, R[2].moF0, R[3].moF0].join(', ')}; });
+  t('mo: out-of-range settings are refused', function(){ var n = 0; [{w:-1}, {w:'x'}, {b:'x'}, {b:-1}, {sw:3}, {r:2}, {g:2}].forEach(function(v){ try { moOpts(v); } catch (e){ n++; } }); return {pass:n === 7, detail:n + ' of 7'}; });
+  return out;
+}
+Object.assign(module.exports, { MO_KEYS, MO_DEFAULTS, moOpts, moUnitSuite });  /* the months inside the year */
 Object.assign(module.exports, { PO_KEYS, PO_DEFAULTS, poOpts, poEps, poCost, poForg, poUnitSuite });  /* S62 */
 /* S94 (Nov 20, 2026; research-update prereg/2026-11-s94-collectives-lending.md, checks 2-8 with Amendment 1's 3b, 4b and 6b): the Collectives' lending
  * (row option lend; index.html LEND, ldOpts, ldYear, ldCharge, ldChCut, ldRes). Harness-only; run by `unit`. */
@@ -4889,6 +4928,10 @@ if (require.main === module) {
     console.log('\n=== poUnitSuite(): S62, PTF realism: running costs and who pays, PTF workers and wages, the density tests (harness-only) ===');
     POU.forEach(function(x){ if (!x.pass) pof++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + POU.length + ' run, ' + pof + ' failed');
+    var MOU = moUnitSuite(), mof = 0;
+    console.log('\n=== moUnitSuite(): the months inside the year: pay and payments that lag behind prices (harness-only) ===');
+    MOU.forEach(function(x){ if (!x.pass) mof++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
+    console.log('\n' + MOU.length + ' run, ' + mof + ' failed');
     var CLU = clUnitSuite(), clf = 0;
     console.log('\n=== clUnitSuite(): S94, the Creative Collectives\' lending to community businesses and charters of public operators (harness-only) ===');
     CLU.forEach(function(x){ if (!x.pass) clf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
@@ -4910,7 +4953,7 @@ if (require.main === module) {
     console.log('\n=== s85UnitSuite(): S85, output per hour and automation: the path, shorter hours, refusals, zero = identical, the identity, pairing, nesting, accounts and draws (harness-only) ===');
     S85U.forEach(function(x){ if (!x.pass) s85f++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + S85U.length + ' run, ' + s85f + ' failed');
-    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || s82f || s85f) process.exitCode = 1;
+    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || mof || s82f || s85f) process.exitCode = 1;
     console.log = ulog;
     var wc = process.argv.indexOf('--write-counts') >= 0, cc = docCounts('unit', UC, wc);  /* audit E6 */
     console.log('\n' + UC + ' unit tests run in all; ' + (cc.found.length === 0 ? 'FAIL  no <!-- count:unit --> marker in README.md or CONTRIBUTING.md' : cc.stale.length === 0 ? 'the number quoted in the docs (' + cc.found.length + ' places) is current' : wc ? 'FIXED  the number quoted in the docs was ' + cc.stale.join(', ') + '; rewritten' : 'FAIL  the number quoted in the docs is stale (' + cc.stale.join(', ') + '); run node harness.js unit --write-counts'));

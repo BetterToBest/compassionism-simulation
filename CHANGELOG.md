@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 28, 2026): an option for prices that rise before pay does
+
+No earlier figure changes; the option is off in every published run.
+- **Months inside the year.** Until now a year had one price level, and pay and payments moved with it, so the model could not show people squeezed while they wait for a raise. With the option, prices rise month by month while pay is raised once a year and payments are adjusted each January, or later, or never. New measures count the months with nothing left after basics, the days of basics that savings cover in the worst month, and interest on borrowing. A study of it is planned in research-update (`prereg/2026-12-lagging-pay.md`); there are no results yet.
+
 ## Between releases (Dec 28, 2026): holding the price of essentials, against the same money as cash
 
 The engine is unchanged and no earlier figure changes.
