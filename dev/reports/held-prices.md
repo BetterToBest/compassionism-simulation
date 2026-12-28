@@ -1,6 +1,6 @@
 # Holding the price of essentials, against giving the same money as cash
 
-Dec 28, 2026. Release engine v5.9.23 with the held-price option (`7084715`; option off, output identical), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-held-prices.md`). All tables: `held-prices-tables.md`; every estimate with its interval: `data/studies/held-*.json`. Raw results: DOI 10.5281/zenodo.25724044 (reserved, not yet published).
+Dec 28, 2026. Release engine v5.9.23 with the held-price option (`7084715`; option off, output identical), 500 simulated adults, seeds 1-500 paired across every row, three environments, 20 and 40 years. Questions, measures and decision rules were fixed before any result was read (BetterToBest/research-update `prereg/2026-12-held-prices.md`). All tables: `held-prices-tables.md`; every estimate with its interval: `data/studies/held-*.json`. Raw results: DOI 10.5281/zenodo.25724044 (published Dec 28, 2026).
 
 ## The question
 Public Trust Foundations (PTF) are meant to keep essentials affordable. When prices rise, shoppers go on paying the same amount and providers are paid the increase. Society still bears that cost, as new money, but people are squeezed less than under a basic income with nothing to keep prices stable. That is the claim tested here.
