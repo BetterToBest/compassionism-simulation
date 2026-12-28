@@ -8,10 +8,15 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Dec 28, 2026): holding the price of essentials, against the same money as cash
+
+The engine is unchanged and no earlier figure changes.
+- **The findings page has a section on held prices** (`dev/reports/held-prices.md`; plan fixed beforehand in research-update): Public Trust Foundations keep food, utilities and public transportation at their first-year price, at five levels of inflation, both designs, three environments, 20 and 40 years. The model does not show that this protects people better than the same money as cash. It helps a little against the percentage discount and hardly moves other prices. The model cannot show payments that lag within a year, or shortages.
+
 ## Between releases (Dec 27, 2026): an option that holds the price of essentials
 
 No earlier figure changes; the option is off in every published run.
-- **Public Trust Foundation prices can be held.** Until now a Foundation's price was a percentage off the market price, so it rose with inflation. With the option, shoppers keep paying the first-year price for food, utilities and public transportation, providers are paid the increase, and that cost is counted as new money. A study of it is planned in research-update (`prereg/2026-12-held-prices.md`); there are no results yet.
+- **Public Trust Foundation prices can be held.** Until now a Foundation's price was a percentage off the market price, so it rose with inflation. With the option, shoppers keep paying the first-year price for food, utilities and public transportation, providers are paid the increase, and that cost is counted as new money. A study of it is planned in research-update (`prereg/2026-12-held-prices.md`).
 
 ## Between releases (Dec 26, 2026): what each kind of conversion fee gains and gives up
 
