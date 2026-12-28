@@ -24,7 +24,7 @@ PAIR = {"held - pct": "Held prices against the percentage discount", "held - pct
 PH = {"phSub": "added subsidy, real dollars per adult a year, average", "phSubE": "added subsidy, last year", "phCut": "price cut on the whole basket, points", "phPx10": "held price as % of the discounted market price, year 10",
       "phPx19": "the same, year 19", "phPx39": "the same, year 39"}
 WORDS = ("better", "no material difference", "worse")
-META = {"prereg": "prereg/2026-12-held-prices.md (research-update)", "report": "dev/reports/held-prices.md", "engine": "7084715", "seeds": 500, "rows": "three environments; 63 rows at 20 and 40 years, 48 more at 20 years",
+META = {"prereg": "prereg/2026-12-held-prices.md (research-update)", "report": "dev/reports/held-prices.md", "engine": "7084715", "deposit": "DOI 10.5281/zenodo.25724044 (reserved; not yet published)", "seeds": 500, "rows": "three environments; 63 rows at 20 and 40 years, 48 more at 20 years",
         "resultsFolders": "cheld-<part>-<env>-<years>-7084715", "command": "node runner/jobs/held-prices.js, then python3 dev/tools/held_prices_tables.py DIR --check=DIR2 --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
         "limit": "the quantity of essentials bought is fixed, so no shortage, queue or loss of efficiency can appear; cash and Basic Units already follow prices once a year"}
@@ -33,10 +33,10 @@ META = {"prereg": "prereg/2026-12-held-prices.md (research-update)", "report": "
 LEAD = """    <p class="fx-lead">Public Trust Foundations are meant to keep essentials affordable: shoppers go on paying the same price, providers are paid the increase, and that cost counts as new money. Earlier studies tested only a percentage discount, which rises with prices. This study, planned before it was run, holds the price of food, utilities and public transportation at its first-year level, and compares that with spending the same money as cash, at five levels of inflation.</p>
     <ul>
       <li><strong>The model does not show held prices protecting people better than the same money as cash.</strong> In no design and at no level of inflation did they pass the test set beforehand. The differences in poverty between the two are all below one point.</li>
-      <li><strong>A basic income beside held prices did not do better than a basic income alone of the same total cost.</strong> Where payments did not keep up with prices (the opt-in design’s payment rule at 4% inflation), it did worse: {rel.o4.ubiheld|bNAPy} are below 30 days of basic living, against {rel.o4.ubi|bNAPy}. The gap was large enough to count over 40 years, not over 20.</li>
+      <li><strong>A basic income beside held prices did not do better than a basic income alone of the same total cost.</strong> Where payments did not keep up with prices (the opt-in design’s payment rule at {label:4%} inflation), it did worse: {rel.o4.ubiheld|bNAPy} are below 30 days of basic living, against {rel.o4.ubi|bNAPy}. The gap was large enough to count over 40 years, not over 20.</li>
       <li><strong>Held prices do help a little compared with today’s discount.</strong> At half backing (Reference, 20 years), {rel.a0.5.held|fgt0PY} are below the cost of living in the opt-in design with held prices and {rel.a0.5.pct|fgt0PY} with the discount; in the full-coverage design it is {c22.a0.5.held|fgt0PY} and {c22.a0.5.pct|fgt0PY}. The same money as cash gives {rel.a0.5.pctcash|fgt0PY} and {c22.a0.5.pctcash|fgt0PY}.</li>
-      <li><strong>The subsidy hardly raises other prices.</strong> Against the discount it moves inflation by less than one point a year in every setting. When new money is not backed at all, the full-coverage design has lower inflation with held prices ({c22.a0.held|endoAnn} a year) than with the same money as cash ({c22.a0.pctcash|endoAnn}).</li>
-      <li><strong>Why the effect is small.</strong> Held goods are about 14% of a single adult’s basket, and Foundations reach at most 49% of those purchases. In the model, cash and Basic Units also follow prices.</li>
+      <li><strong>The subsidy mostly moves other prices little.</strong> Against the discount it changes inflation by less than one point a year, except in the opt-in design in the Stress environment over 40 years, where it raises it by a little more than that when new money is half backed or not backed. When new money is not backed at all, the full-coverage design has lower inflation with held prices ({c22.a0.held|endoAnn} a year) than with the same money as cash ({c22.a0.pctcash|endoAnn}).</li>
+      <li><strong>Why the effect is small.</strong> Held goods are about a seventh of a single adult’s basket, and Foundations reach at most {c22.a0.5.held|paS19} of those purchases. In the model, cash and Basic Units also follow prices.</li>
     </ul>
     <p class="fx-note"><strong>What the model leaves out matters here, in both directions.</strong> It raises payments once a year, so it can’t show the squeeze when pay or benefits lag within a year, where a held price would help most. The amount of essentials people need is fixed, so it can’t show the shortages and queues that real price controls have caused either. The backed share is an assumption, not a finding. Below, “better” and “worse” follow a rule fixed beforehand, counted over three environments and two lengths. Report: <code>dev/reports/held-prices.md</code>.</p>
 """
@@ -115,6 +115,8 @@ def build(D):
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
 
     def word(x):
+        if x[1].startswith("label:"):
+            return f'<span class="snum" data-study="held-means" data-src="setting">{x[1][6:]}</span>'
         row, k = x[1].split("|")
         v = D["means"]["ref.20"][row][k]
         return f'<span class="snum" data-study="held-means" data-src="row {at["ref.20", row]} {k}">{num(k, v)}{" points" if k == "endoAnn" else "" if num(k, v)[0] == "$" else "%"}</span>'

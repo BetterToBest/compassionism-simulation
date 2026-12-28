@@ -6,151 +6,151 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 
 |Design|Setting|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation from the programme|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
+|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference 5, worse 1|
+|Opt-in design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference 5, worse 1|
+|Opt-in design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
 
 ## Held prices against the same money as cash
 
 |Design|Setting|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation from the programme|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|better (all 5)|
-|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
+|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|better (all 6)|
+|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
 
 ## A basic income beside held prices against a basic income alone
 
 |Design|Setting|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation from the programme|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed|no material difference 4, worse 1|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|better 1, no material difference 4|
-|Opt-in design|fully backed, outside inflation 4%|no material difference 3, worse 2|no material difference 4, worse 1|no material difference 4, worse 1|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
+|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed|no material difference 5, worse 1|no material difference 5, worse 1|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|better 2, no material difference 4|
+|Opt-in design|fully backed, outside inflation 4%|no material difference 4, worse 2|no material difference 5, worse 1|no material difference 5, worse 1|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
 
 ## The design with held prices against a basic income
 
 |Design|Setting|below 30 days of basic living|below the cost of living|too little wealth|median real wealth|inflation from the programme|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|no material difference (all 5)|worse (all 5)|worse (all 5)|better (all 5)|no material difference (all 5)|
-|Full-coverage design|half backed|no material difference (all 5)|no material difference 1, worse 4|no material difference 2, worse 3|better (all 5)|better (all 5)|
-|Full-coverage design|not backed|no material difference (all 5)|no material difference 1, worse 4|no material difference (all 5)|better 3, no material difference 2|better (all 5)|
-|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|worse (all 5)|worse (all 5)|better 4, no material difference 1|no material difference (all 5)|
-|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|worse (all 5)|worse (all 5)|better 3, no material difference 2|no material difference (all 5)|
-|Opt-in design|fully backed|no material difference 1, worse 4|no material difference 1, worse 4|no material difference 2, worse 3|better 1, no material difference 4|no material difference (all 5)|
-|Opt-in design|half backed|worse (all 5)|worse (all 5)|no material difference 1, worse 4|no material difference (all 5)|no material difference 3, worse 2|
-|Opt-in design|not backed|no material difference 1, worse 4|worse (all 5)|no material difference 4, worse 1|no material difference (all 5)|no material difference 2, worse 3|
-|Opt-in design|fully backed, outside inflation 4%|no material difference 1, worse 4|no material difference 2, worse 3|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Opt-in design|fully backed, outside inflation 8%|worse (all 5)|worse (all 5)|no material difference 1, worse 4|no material difference (all 5)|no material difference (all 5)|
+|Full-coverage design|fully backed|no material difference (all 6)|worse (all 6)|worse (all 6)|better (all 6)|no material difference (all 6)|
+|Full-coverage design|half backed|no material difference (all 6)|no material difference 1, worse 5|no material difference 3, worse 3|better (all 6)|better (all 6)|
+|Full-coverage design|not backed|no material difference (all 6)|no material difference 1, worse 5|no material difference (all 6)|better 3, no material difference 3|better (all 6)|
+|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|worse (all 6)|worse (all 6)|better 4, no material difference 2|no material difference (all 6)|
+|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|worse (all 6)|no material difference 1, worse 5|better 3, no material difference 3|no material difference (all 6)|
+|Opt-in design|fully backed|no material difference 2, worse 4|no material difference 2, worse 4|no material difference 3, worse 3|better 1, no material difference 5|no material difference (all 6)|
+|Opt-in design|half backed|worse (all 6)|worse (all 6)|no material difference 2, worse 4|no material difference (all 6)|no material difference 4, worse 2|
+|Opt-in design|not backed|no material difference 2, worse 4|worse (all 6)|no material difference 5, worse 1|no material difference (all 6)|no material difference 3, worse 3|
+|Opt-in design|fully backed, outside inflation 4%|no material difference 2, worse 4|no material difference 3, worse 3|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Opt-in design|fully backed, outside inflation 8%|worse (all 6)|worse (all 6)|no material difference 2, worse 4|no material difference (all 6)|no material difference (all 6)|
 
 ## Held prices against the percentage discount: smallest and largest difference over the six runs
 
 |Design|Setting|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|-0.01 to 0.00|-0.07 to 0.00|-0.03 to 0.00|-$2,195 to $281|0.00 to 0.08|
-|Full-coverage design|half backed|-0.02 to -0.01|-0.35 to -0.14|-0.15 to -0.09|$976 to $2,090|-0.06 to 0.08|
-|Full-coverage design|not backed|-0.03 to -0.01|-0.46 to -0.20|-0.27 to -0.14|$1,401 to $2,768|-0.81 to -0.48|
-|Full-coverage design|fully backed, outside inflation 4%|-0.01 to 0.00|-0.10 to -0.05|-0.04 to -0.03|-$5,738 to $128|0.05 to 0.18|
-|Full-coverage design|fully backed, outside inflation 8%|-0.01 to -0.01|-0.16 to -0.08|-0.06 to -0.04|-$7,152 to -$667|0.17 to 0.33|
-|Opt-in design|fully backed|-0.05 to 0.00|-0.07 to 0.03|-0.05 to 0.00|-$1,610 to $329|0.00 to 0.13|
-|Opt-in design|half backed|-0.28 to -0.11|-0.88 to -0.32|-0.28 to -0.10|-$705 to $709|0.38 to 0.70|
-|Opt-in design|not backed|-0.32 to -0.12|-0.95 to -0.39|-0.30 to -0.11|$208 to $1,376|0.36 to 0.65|
-|Opt-in design|fully backed, outside inflation 4%|-0.08 to -0.04|-0.09 to -0.05|-0.08 to -0.04|-$4,391 to $413|0.07 to 0.28|
-|Opt-in design|fully backed, outside inflation 8%|-0.13 to -0.08|-0.39 to -0.18|-0.16 to -0.08|-$6,626 to -$96|0.24 to 0.45|
+|Full-coverage design|fully backed|-0.01 to 0.00|-0.12 to 0.00|-0.05 to 0.00|-$4,414 to $281|0.00 to 0.17|
+|Full-coverage design|half backed|-0.03 to -0.01|-0.43 to -0.14|-0.21 to -0.09|$976 to $2,090|-0.06 to 0.10|
+|Full-coverage design|not backed|-0.06 to -0.01|-0.67 to -0.20|-0.31 to -0.14|$1,401 to $2,768|-0.81 to -0.48|
+|Full-coverage design|fully backed, outside inflation 4%|-0.01 to 0.00|-0.14 to -0.05|-0.06 to -0.03|-$8,135 to $128|0.05 to 0.30|
+|Full-coverage design|fully backed, outside inflation 8%|-0.01 to -0.01|-0.20 to -0.08|-0.08 to -0.04|-$9,856 to -$667|0.17 to 0.51|
+|Opt-in design|fully backed|-0.08 to 0.00|-0.07 to 0.06|-0.08 to 0.00|-$1,610 to $329|0.00 to 0.31|
+|Opt-in design|half backed|-0.28 to -0.11|-0.88 to -0.32|-0.28 to -0.10|-$1,135 to $709|0.38 to 1.19|
+|Opt-in design|not backed|-0.32 to -0.12|-0.95 to -0.39|-0.30 to -0.11|$208 to $1,376|0.36 to 1.30|
+|Opt-in design|fully backed, outside inflation 4%|-0.11 to -0.04|-0.12 to -0.05|-0.10 to -0.04|-$4,391 to $413|0.07 to 0.37|
+|Opt-in design|fully backed, outside inflation 8%|-0.15 to -0.08|-0.39 to -0.18|-0.16 to -0.08|-$6,626 to -$96|0.24 to 0.67|
 
 ## Held prices against the same money as cash: smallest and largest difference over the six runs
 
 |Design|Setting|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|0.01 to 0.08|0.00 to 0.04|0.00 to 0.03|-$4,008 to -$49|0.00 to 0.08|
-|Full-coverage design|half backed|0.14 to 0.24|0.12 to 0.20|0.04 to 0.07|$670 to $3,657|-0.59 to -0.30|
-|Full-coverage design|not backed|0.16 to 0.28|0.14 to 0.26|-0.04 to 0.04|$1,194 to $4,436|-2.27 to -1.43|
-|Full-coverage design|fully backed, outside inflation 4%|0.09 to 0.10|0.04 to 0.06|0.03 to 0.03|-$7,955 to -$709|0.05 to 0.18|
-|Full-coverage design|fully backed, outside inflation 8%|0.09 to 0.12|0.05 to 0.08|0.03 to 0.04|-$9,194 to -$1,652|0.17 to 0.33|
-|Opt-in design|fully backed|0.00 to 0.04|0.00 to 0.16|-0.01 to 0.01|-$2,156 to $158|0.00 to 0.13|
-|Opt-in design|half backed|0.03 to 0.17|0.00 to 0.03|-0.04 to 0.01|-$461 to -$96|0.06 to 0.26|
-|Opt-in design|not backed|0.04 to 0.20|0.02 to 0.04|-0.08 to 0.01|$115 to $981|-0.52 to 0.01|
-|Opt-in design|fully backed, outside inflation 4%|-0.01 to 0.04|0.04 to 0.14|-0.02 to 0.00|-$5,166 to $217|0.07 to 0.28|
-|Opt-in design|fully backed, outside inflation 8%|0.00 to 0.13|0.03 to 0.07|-0.03 to 0.01|-$8,366 to -$643|0.24 to 0.45|
+|Full-coverage design|fully backed|0.01 to 0.08|0.00 to 0.04|0.00 to 0.03|-$6,283 to -$49|0.00 to 0.17|
+|Full-coverage design|half backed|0.14 to 0.24|0.12 to 0.20|0.02 to 0.07|$670 to $3,657|-0.59 to -0.30|
+|Full-coverage design|not backed|0.16 to 0.28|0.14 to 0.26|-0.06 to 0.04|$1,098 to $4,436|-2.27 to -1.43|
+|Full-coverage design|fully backed, outside inflation 4%|0.09 to 0.10|0.04 to 0.06|0.03 to 0.03|-$10,306 to -$709|0.05 to 0.30|
+|Full-coverage design|fully backed, outside inflation 8%|0.09 to 0.12|0.05 to 0.08|0.03 to 0.04|-$11,980 to -$1,652|0.17 to 0.51|
+|Opt-in design|fully backed|-0.04 to 0.04|0.00 to 0.16|-0.05 to 0.01|-$2,156 to $158|0.00 to 0.31|
+|Opt-in design|half backed|0.03 to 0.17|0.00 to 0.10|-0.04 to 0.01|-$1,275 to -$96|0.06 to 0.62|
+|Opt-in design|not backed|0.02 to 0.20|0.02 to 0.10|-0.08 to 0.01|$115 to $981|-0.52 to 0.06|
+|Opt-in design|fully backed, outside inflation 4%|-0.02 to 0.04|0.04 to 0.14|-0.03 to 0.00|-$5,166 to $217|0.07 to 0.37|
+|Opt-in design|fully backed, outside inflation 8%|0.00 to 0.13|0.03 to 0.22|-0.03 to 0.01|-$8,366 to -$643|0.24 to 0.67|
 
 ## A basic income beside held prices against a basic income alone: smallest and largest difference over the six runs
 
 |Design|Setting|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|
 |---|---|---|---|---|---|---|
-|Full-coverage design|fully backed|0.00 to 0.00|-0.14 to -0.02|-0.02 to 0.01|-$12,243 to -$2,897|0.00 to 0.19|
+|Full-coverage design|fully backed|0.00 to 0.00|-0.14 to -0.02|-0.02 to 0.01|-$12,243 to -$2,897|0.00 to 0.21|
 |Full-coverage design|half backed|0.00 to 0.00|-0.10 to -0.05|-0.02 to 0.04|-$3,140 to -$1,883|0.31 to 0.62|
-|Full-coverage design|not backed|0.00 to 0.00|-0.11 to -0.07|-0.02 to 0.05|-$986 to -$791|-0.03 to 0.28|
-|Full-coverage design|fully backed, outside inflation 4%|0.00 to 0.00|-0.10 to -0.02|-0.01 to 0.01|-$15,871 to -$3,541|0.14 to 0.32|
-|Full-coverage design|fully backed, outside inflation 8%|0.00 to 0.00|-0.12 to -0.03|0.00 to 0.03|-$15,520 to -$4,440|0.30 to 0.50|
-|Opt-in design|fully backed|0.00 to 1.01|-0.03 to 0.80|0.04 to 0.28|-$8,024 to -$2,747|0.00 to 0.37|
-|Opt-in design|half backed|0.00 to 0.56|-0.06 to 0.71|0.08 to 0.38|-$3,217 to -$1,761|-0.33 to 0.49|
-|Opt-in design|not backed|0.00 to 0.56|-0.05 to 0.70|0.04 to 0.35|-$762 to -$531|-1.39 to -0.30|
-|Opt-in design|fully backed, outside inflation 4%|0.45 to 2.77|0.30 to 1.16|0.19 to 1.78|-$10,388 to -$2,468|0.21 to 0.57|
-|Opt-in design|fully backed, outside inflation 8%|0.00 to 0.40|-0.03 to 0.53|0.10 to 0.21|-$14,363 to -$3,054|0.39 to 0.67|
+|Full-coverage design|not backed|0.00 to 0.00|-0.11 to -0.07|-0.02 to 0.05|-$986 to -$768|-0.03 to 0.28|
+|Full-coverage design|fully backed, outside inflation 4%|0.00 to 0.00|-0.10 to -0.02|-0.01 to 0.01|-$15,871 to -$3,541|0.14 to 0.34|
+|Full-coverage design|fully backed, outside inflation 8%|0.00 to 0.00|-0.12 to -0.03|0.00 to 0.03|-$15,520 to -$4,440|0.30 to 0.54|
+|Opt-in design|fully backed|0.00 to 1.01|-0.03 to 1.12|0.04 to 0.37|-$8,024 to -$2,747|0.00 to 0.42|
+|Opt-in design|half backed|0.00 to 0.57|-0.06 to 0.88|0.08 to 0.39|-$3,217 to -$1,761|-0.33 to 0.49|
+|Opt-in design|not backed|0.00 to 0.56|-0.05 to 0.89|0.04 to 0.35|-$762 to -$531|-1.39 to -0.30|
+|Opt-in design|fully backed, outside inflation 4%|0.45 to 2.77|0.30 to 1.16|0.19 to 1.78|-$10,388 to -$2,468|0.21 to 0.60|
+|Opt-in design|fully backed, outside inflation 8%|0.00 to 0.51|-0.03 to 0.68|0.10 to 0.31|-$14,363 to -$3,054|0.39 to 0.84|
 
 ## Children
 
 |Comparison|Design|Setting|children below the cost of living|children below 30 days of basic living|children in families with too little wealth, last year|
 |---|---|---|---|---|---|
-|Held prices against the percentage discount|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Opt-in design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Opt-in design|half backed|better 1, no material difference 4|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Opt-in design|not backed|better 2, no material difference 3|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Opt-in design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the percentage discount|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Opt-in design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Opt-in design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Opt-in design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Opt-in design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|Held prices against the same money as cash|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Full-coverage design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Full-coverage design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Opt-in design|fully backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Opt-in design|half backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Opt-in design|not backed|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Opt-in design|fully backed, outside inflation 4%|no material difference 4, worse 1|no material difference 4, worse 1|no material difference (all 5)|
-|A basic income beside held prices against a basic income alone|Opt-in design|fully backed, outside inflation 8%|no material difference (all 5)|no material difference (all 5)|no material difference (all 5)|
-|The design with held prices against a basic income|Full-coverage design|fully backed|better 3, no material difference 2|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Full-coverage design|half backed|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Full-coverage design|not backed|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Full-coverage design|fully backed, outside inflation 4%|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Full-coverage design|fully backed, outside inflation 8%|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Opt-in design|fully backed|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Opt-in design|half backed|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Opt-in design|not backed|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Opt-in design|fully backed, outside inflation 4%|better (all 5)|better (all 5)|better (all 5)|
-|The design with held prices against a basic income|Opt-in design|fully backed, outside inflation 8%|better (all 5)|better (all 5)|better (all 5)|
+|Held prices against the percentage discount|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Opt-in design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Opt-in design|half backed|better 1, no material difference 5|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Opt-in design|not backed|better 2, no material difference 4|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Opt-in design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the percentage discount|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Opt-in design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Opt-in design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Opt-in design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Opt-in design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|Held prices against the same money as cash|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Full-coverage design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Full-coverage design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed, outside inflation 4%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Full-coverage design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Opt-in design|fully backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Opt-in design|half backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Opt-in design|not backed|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Opt-in design|fully backed, outside inflation 4%|no material difference 5, worse 1|no material difference 5, worse 1|no material difference (all 6)|
+|A basic income beside held prices against a basic income alone|Opt-in design|fully backed, outside inflation 8%|no material difference (all 6)|no material difference (all 6)|no material difference (all 6)|
+|The design with held prices against a basic income|Full-coverage design|fully backed|better 4, no material difference 2|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Full-coverage design|half backed|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Full-coverage design|not backed|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Full-coverage design|fully backed, outside inflation 4%|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Full-coverage design|fully backed, outside inflation 8%|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Opt-in design|fully backed|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Opt-in design|half backed|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Opt-in design|not backed|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Opt-in design|fully backed, outside inflation 4%|better (all 6)|better (all 6)|better (all 6)|
+|The design with held prices against a basic income|Opt-in design|fully backed, outside inflation 8%|better (all 6)|better (all 6)|better (all 6)|
 
 ## Other readings against the percentage discount (20 years)
 
@@ -270,6 +270,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Basic income alone, same cost|0.0|0.9|1.7|$633,224|0.1|$84,715|||
 |Basic income beside held prices, same cost|0.0|0.9|1.7|$620,981|0.3|$84,692|$232|66.3|
 
+## Full-coverage design, fully backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|0.5|3.1|3.9|$613,076|0.1|$70,908|||
+|The design with the percentage discount|0.5|3.2|4.0|$607,938|0.1|$71,342|||
+|The design with held prices|0.5|3.0|4.0|$603,525|0.3|$71,850|$159|66.5|
+|Percentage discount, plus the same money as cash|0.5|3.0|4.0|$609,807|0.1|$71,850|||
+|Basic income alone, same cost|0.0|1.7|2.5|$588,612|0.1|$72,190|||
+|Basic income beside held prices, same cost|0.0|1.6|2.5|$576,730|0.3|$72,169|$233|66.2|
+
 ## Full-coverage design, half backed: Reference, 20 years
 
 |Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
@@ -329,6 +341,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Percentage discount, plus the same money as cash|0.2|2.5|3.3|$406,462|22.6|$73,400|||
 |Basic income alone, same cost|0.0|1.7|2.4|$375,158|32.2|$73,560|||
 |Basic income beside held prices, same cost|0.0|1.7|2.4|$373,135|32.8|$73,561|$1,017|0.4|
+
+## Full-coverage design, half backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|0.4|3.5|4.0|$387,925|23.7|$62,915|||
+|The design with the percentage discount|0.4|4.0|4.4|$383,914|24.3|$61,889|||
+|The design with held prices|0.4|3.6|4.2|$385,196|24.4|$63,211|$791|1.3|
+|Percentage discount, plus the same money as cash|0.2|3.5|4.2|$384,021|24.8|$63,212|||
+|Basic income alone, same cost|0.0|2.5|3.7|$368,493|30.1|$63,331|||
+|Basic income beside held prices, same cost|0.0|2.4|3.7|$366,503|30.7|$63,333|$1,009|0.6|
 
 ## Full-coverage design, not backed: Reference, 20 years
 
@@ -390,6 +414,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Basic income alone, same cost|0.0|2.4|4.7|$350,850|60.7|$65,515|||
 |Basic income beside held prices, same cost|0.0|2.2|4.7|$350,050|61.0|$65,518|$1,066|0.0|
 
+## Full-coverage design, not backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|0.4|4.6|5.6|$354,776|48.9|$57,190|||
+|The design with the percentage discount|0.5|5.7|6.3|$351,481|50.3|$55,431|||
+|The design with held prices|0.5|5.0|5.9|$353,080|49.5|$56,833|$819|0.1|
+|Percentage discount, plus the same money as cash|0.2|4.8|6.0|$351,983|51.6|$56,827|||
+|Basic income alone, same cost|0.0|3.2|6.0|$346,551|56.7|$56,873|||
+|Basic income beside held prices, same cost|0.0|3.1|6.0|$345,782|56.9|$56,878|$1,061|0.0|
+
 ## Full-coverage design, fully backed, outside inflation 4%: Reference, 20 years
 
 |Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
@@ -449,6 +485,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Percentage discount, plus the same money as cash|0.3|2.0|2.9|$702,316|0.1|$82,830|||
 |Basic income alone, same cost|0.0|0.8|1.5|$661,572|0.1|$83,126|||
 |Basic income beside held prices, same cost|0.0|0.7|1.5|$646,022|0.4|$83,098|$473|45.1|
+
+## Full-coverage design, fully backed, outside inflation 4%: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|18.6|35.4|22.1|$384,804|0.0||||
+|The design without Foundations|0.4|2.6|3.2|$653,101|0.1|$69,726|||
+|The design with the percentage discount|0.4|2.7|3.3|$648,976|0.1|$70,002|||
+|The design with held prices|0.4|2.6|3.3|$640,841|0.4|$70,760|$369|45.3|
+|Percentage discount, plus the same money as cash|0.3|2.5|3.3|$651,147|0.1|$70,761|||
+|Basic income alone, same cost|0.0|1.3|2.2|$625,625|0.1|$71,042|||
+|Basic income beside held prices, same cost|0.0|1.3|2.2|$610,612|0.4|$71,015|$474|45.1|
 
 ## Full-coverage design, fully backed, outside inflation 8%: Reference, 20 years
 
@@ -510,6 +558,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Basic income alone, same cost|0.0|0.8|1.5|$580,837|0.1|$80,951|||
 |Basic income beside held prices, same cost|0.0|0.8|1.5|$565,317|0.6|$80,921|$729|21.4|
 
+## Full-coverage design, fully backed, outside inflation 8%: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|17.2|34.9|20.7|$370,167|0.0||||
+|The design without Foundations|0.3|2.6|3.0|$577,158|0.1|$68,023|||
+|The design with the percentage discount|0.3|2.7|3.1|$573,719|0.1|$68,028|||
+|The design with held prices|0.3|2.5|3.0|$563,863|0.6|$69,000|$591|21.4|
+|Percentage discount, plus the same money as cash|0.2|2.5|3.0|$575,843|0.1|$68,999|||
+|Basic income alone, same cost|0.0|1.4|2.1|$554,623|0.1|$69,238|||
+|Basic income beside held prices, same cost|0.0|1.4|2.1|$539,647|0.6|$69,208|$730|21.3|
+
 ## Opt-in design, fully backed: Reference, 20 years
 
 |Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
@@ -569,6 +629,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Percentage discount, plus the same money as cash|13.0|32.1|17.0|$388,931|0.0|$20,921|||
 |Basic income alone, same cost|8.2|29.5|16.5|$378,082|0.0|$20,783|||
 |Basic income beside held prices, same cost|9.1|30.3|16.7|$370,059|0.4|$20,779|$233|66.7|
+
+## Opt-in design, fully backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|19.5|41.6|23.2|$322,249|0.0|$7,016|||
+|The design with the percentage discount|19.5|41.7|23.2|$321,055|0.0|$7,813|||
+|The design with held prices|19.4|41.8|23.2|$320,824|0.3|$7,941|$164|67.7|
+|Percentage discount, plus the same money as cash|19.5|41.6|23.2|$321,537|0.0|$7,934|||
+|Basic income alone, same cost|19.5|41.3|23.8|$312,965|0.0|$7,766|||
+|Basic income beside held prices, same cost|20.0|42.4|24.1|$307,825|0.4|$7,773|$226|67.6|
 
 ## Opt-in design, half backed: Reference, 20 years
 
@@ -630,6 +702,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Basic income alone, same cost|0.0|14.5|9.9|$346,776|22.4|$36,625|||
 |Basic income beside held prices, same cost|0.0|14.5|10.1|$344,699|22.9|$36,631|$966|1.9|
 
+## Opt-in design, half backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|15.7|38.3|19.7|$313,589|11.5|$13,083|||
+|The design with the percentage discount|15.8|38.9|19.8|$314,239|10.9|$13,777|||
+|The design with held prices|15.6|38.3|19.6|$313,103|12.1|$14,544|$627|10.8|
+|Percentage discount, plus the same money as cash|15.6|38.2|19.6|$314,378|11.5|$14,536|||
+|Basic income alone, same cost|14.6|36.9|19.5|$311,954|11.4|$14,448|||
+|Basic income beside held prices, same cost|15.1|37.7|19.9|$309,110|11.4|$14,460|$826|11.7|
+
 ## Opt-in design, not backed: Reference, 20 years
 
 |Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
@@ -689,6 +773,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Percentage discount, plus the same money as cash|6.3|21.1|12.6|$325,669|48.5|$34,088|||
 |Basic income alone, same cost|0.0|16.9|11.6|$327,673|42.5|$33,934|||
 |Basic income beside held prices, same cost|0.0|17.0|11.7|$327,119|42.2|$33,946|$1,035|0.1|
+
+## Opt-in design, not backed: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|23.9|48.2|27.5|$275,157|0.0||||
+|The design without Foundations|15.6|38.9|19.7|$292,955|22.7|$12,732|||
+|The design with the percentage discount|15.7|39.6|19.8|$293,179|21.4|$13,305|||
+|The design with held prices|15.4|39.0|19.6|$294,340|22.7|$14,128|$679|2.3|
+|Percentage discount, plus the same money as cash|15.4|38.9|19.7|$293,671|22.6|$14,117|||
+|Basic income alone, same cost|14.7|37.8|19.7|$293,206|22.3|$14,019|||
+|Basic income beside held prices, same cost|15.2|38.7|20.0|$292,536|21.0|$14,047|$943|2.8|
 
 ## Opt-in design, fully backed, outside inflation 4%: Reference, 20 years
 
@@ -750,6 +846,18 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Basic income alone, same cost|8.7|24.5|14.6|$434,804|0.0|$14,950|||
 |Basic income beside held prices, same cost|11.4|25.7|16.4|$426,441|0.6|$14,712|$476|45.0|
 
+## Opt-in design, fully backed, outside inflation 4%: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|18.6|35.4|22.1|$384,804|0.0||||
+|The design without Foundations|15.7|31.7|19.3|$410,019|0.0|$4,466|||
+|The design with the percentage discount|15.7|31.6|19.2|$409,705|0.0|$4,975|||
+|The design with held prices|15.6|31.5|19.1|$406,978|0.4|$5,339|$298|46.1|
+|Percentage discount, plus the same money as cash|15.6|31.4|19.2|$410,382|0.0|$5,218|||
+|Basic income alone, same cost|15.8|31.7|19.8|$400,931|0.0|$5,118|||
+|Basic income beside held prices, same cost|16.8|32.6|20.6|$392,531|0.6|$5,083|$472|45.2|
+
 ## Opt-in design, fully backed, outside inflation 8%: Reference, 20 years
 
 |Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
@@ -809,3 +917,15 @@ Written by `dev/tools/held_prices_page.py`; the reading is in `held-prices.md`. 
 |Percentage discount, plus the same money as cash|4.5|13.4|8.7|$504,264|0.1|$40,325|||
 |Basic income alone, same cost|0.0|8.8|6.4|$486,527|0.1|$40,266|||
 |Basic income beside held prices, same cost|0.0|8.8|6.6|$472,448|0.7|$40,241|$732|21.0|
+
+## Opt-in design, fully backed, outside inflation 8%: Stress, 40 years
+
+|Row|below 30 days of basic living (points)|below the cost of living (points)|too little wealth (points)|median real wealth (dollars)|inflation from the programme (points a year)|programme cost, per adult a year|added subsidy, per adult a year|held price as % of the discounted price, year 19|
+|---|---|---|---|---|---|---|---|---|
+|No programme|17.2|34.9|20.7|$370,167|0.0||||
+|The design without Foundations|12.2|26.4|15.8|$423,425|0.0|$13,296|||
+|The design with the percentage discount|12.2|26.5|15.8|$421,765|0.0|$14,045|||
+|The design with held prices|12.0|26.3|15.7|$415,625|0.7|$14,763|$554|21.6|
+|Percentage discount, plus the same money as cash|12.0|26.0|15.7|$423,443|0.0|$14,757|||
+|Basic income alone, same cost|10.8|24.9|15.4|$413,368|0.0|$14,674|||
+|Basic income beside held prices, same cost|11.3|25.6|15.8|$400,468|0.9|$14,659|$731|20.8|

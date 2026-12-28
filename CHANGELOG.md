@@ -11,7 +11,7 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 ## Between releases (Dec 28, 2026): holding the price of essentials, against the same money as cash
 
 The engine is unchanged and no earlier figure changes.
-- **The findings page has a section on held prices** (`dev/reports/held-prices.md`; plan fixed beforehand in research-update): Public Trust Foundations keep food, utilities and public transportation at their first-year price, at five levels of inflation, both designs, three environments, 20 and 40 years. The model does not show that this protects people better than the same money as cash. It helps a little against the percentage discount and hardly moves other prices. The model cannot show payments that lag within a year, or shortages.
+- **The findings page has a section on held prices** (`dev/reports/held-prices.md`; plan fixed beforehand in research-update): Public Trust Foundations keep food, utilities and public transportation at their first-year price, at five levels of inflation, both designs, three environments, 20 and 40 years. The model does not show that this protects people better than the same money as cash. It helps a little against the percentage discount. It mostly moves other prices by less than one point a year, and by a little more in one place (opt-in design, Stress, 40 years). The model cannot show payments that lag within a year, or shortages.
 
 ## Between releases (Dec 27, 2026): an option that holds the price of essentials
 
