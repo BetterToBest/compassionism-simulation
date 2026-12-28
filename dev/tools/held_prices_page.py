@@ -24,7 +24,7 @@ PAIR = {"held - pct": "Held prices against the percentage discount", "held - pct
 PH = {"phSub": "added subsidy, real dollars per adult a year, average", "phSubE": "added subsidy, last year", "phCut": "price cut on the whole basket, points", "phPx10": "held price as % of the discounted market price, year 10",
       "phPx19": "the same, year 19", "phPx39": "the same, year 39"}
 WORDS = ("better", "no material difference", "worse")
-META = {"prereg": "prereg/2026-12-held-prices.md (research-update)", "report": "dev/reports/held-prices.md", "engine": "7084715", "deposit": "DOI 10.5281/zenodo.25724044 (reserved; not yet published)", "seeds": 500, "rows": "three environments; 63 rows at 20 and 40 years, 48 more at 20 years",
+META = {"prereg": "prereg/2026-12-held-prices.md (research-update)", "report": "dev/reports/held-prices.md", "engine": "7084715", "deposit": "DOI 10.5281/zenodo.25724044 (published Dec 28, 2026)", "seeds": 500, "rows": "three environments; 63 rows at 20 and 40 years, 48 more at 20 years",
         "resultsFolders": "cheld-<part>-<env>-<years>-7084715", "command": "node runner/jobs/held-prices.js, then python3 dev/tools/held_prices_tables.py DIR --check=DIR2 --out=TABLES.json",
         "intervals": "95% paired-bootstrap intervals over seeds 1-500 (2,000 replicates); the model's randomness only. Holm-adjusted p within the preregistered families",
         "limit": "the quantity of essentials bought is fixed, so no shortage, queue or loss of efficiency can appear; cash and Basic Units already follow prices once a year"}
