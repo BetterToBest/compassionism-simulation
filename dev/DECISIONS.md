@@ -1419,6 +1419,7 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Alternatives.** Hold prices relative to wages (not what was described). Match the added subsidy at the row's backed share (`b` 'row', run as a second reading: a held price adds no output, so 0 is the cautious choice). Pay it by the contribution (`fin` 'tax', run). All transport (`t` 'all', run as an upper reading). Demand that grows when a price is held, with shortages (the model's needs are fixed; stated as a limit).
 - **Comparison.** At the same total cost: the design with the percentage discount plus the difference as cash; a basic income alone; a basic income beside held PTF prices. `o.cn` makes the cash of a Source-financed row new money at the row's share, so every side is paid for in one way.
 - **Where.** `runner/jobs/held-prices.js`, `runner/kaggle/held-prices/`; rules fixed before any outcome was read in research-update `prereg/2026-12-held-prices.md`.
+- **Outcome (Dec 28, 2026).** Every cell ran on 500 seeds and the published rows reproduced. Decision rule 2 is met in no design and setting, for the designs or for a basic income, so by rule 4 the summary says the model does not show the advantage and names what the model leaves out. Report: `dev/reports/held-prices.md`.
 
 ## Conversion fee options on the release engine (Dec 22, 2026)
 - **Question.** The fee is a policy setting for each community to decide. How are the options compared fairly on the release engine?
