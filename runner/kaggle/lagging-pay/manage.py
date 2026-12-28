@@ -1,6 +1,6 @@
 """manage.py RUNNER_COMMIT [--dry] [--max=N] [--hold] --keep DIR: the lagging-pay study as private Kaggle notebooks, one at a time unless --max=2.
 
-Kaggle holds the state: ten slices (part M at 20 and 40 years, part S at 20, in three environments; part H, the price history, at 21), each a notebook named clag-<part>-<env>-<years>-<first seed>[-r<n>],
+Kaggle holds the state: sixteen slices (part D at 20 and 40 years in three environments; part M at 20 and 40 years, part S at 20, in three environments; part H, the price history, at 21), each a notebook named clag-<part>-<env>-<years>-<first seed>[-r<n>],
 whose output holds one file per 50 seeds. Each call reads every slice, reports the pieces done, and starts the next unfinished slices while
 fewer than --max of its own notebooks run. It counts only its own: Kaggle allows two at once in all, so agree the slots with the other studies first. A slice that ends with no new piece twice stops the study (exit 3).
 Kaggle refuses the call that lists a notebook's output for hours after a burst, so each finished notebook is listed and downloaded once, into DIR/<notebook>, and read
@@ -9,7 +9,7 @@ The Kaggle credential is added by the session's proxy (no key in this file)."""
 import json, os, re, sys, time, urllib.error, urllib.request
 
 API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3", 1, 4
-SLICES = [("M", "ref", "20"), ("H", "his", "21")] + [(p, e, y) for p, y in (("M", "20"), ("S", "20"), ("M", "40")) for e in ("ref", "adv", "str") if (p, e, y) != ("M", "ref", "20")]
+SLICES = [("M", "ref", "20"), ("H", "his", "21")] + [("D", e, "20") for e in ("ref", "adv", "str")] + [(p, e, y) for p, y in (("M", "20"), ("S", "20"), ("M", "40")) for e in ("ref", "adv", "str") if (p, e, y) != ("M", "ref", "20")] + [("D", e, "40") for e in ("ref", "adv", "str")]
 RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
 MAX_RUNNING = min(2, max([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")]))
 HOLD = "--hold" in sys.argv      # make no output call at all (another study is using the account's allowance)
@@ -113,11 +113,11 @@ for p, e, y in SLICES:
         halt.append(f"{p} {e} {y}: two notebooks from seed {first} saved nothing")
     elif len(done) < 10 and not busy and not refused:
         todo.append((p, e, y, first, slug))
-print(f"pieces {done_all} of 100; notebooks running {running}")
+print(f"pieces {done_all} of 160; notebooks running {running}")
 if halt:
     print("HALT, nothing pushed:", "; ".join(halt))
     sys.exit(3)
-if done_all == 100:
+if done_all == 160:
     print("ALL DONE")
 for p, e, y, first, slug in todo[:max(0, MAX_RUNNING - running)]:
     print("would push" if DRY else "push", slug)

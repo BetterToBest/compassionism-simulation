@@ -10,4 +10,6 @@
 | Monthly pay swings, coefficient of variation 0.39 within a year | `sw` (a reading) | Hannagan and Morduch, US Financial Diaries: 0.39 on average over low- and moderate-income households, 0.55 below the poverty line | Search extracts; not opened. It is household income, used here for each adult's pay |
 | Income counted at 12% beside savings | `g` | The Basic Living Economic Index paper (Research Hub), the entry value of its coefficient on monthly income | Opened |
 
+**Already in this repository.** The 2026 fact sheet of the Social Security Administration was read for its benefit amounts (`CONTRIBUTING.md`, `SS_ANCHOR_*`), not for the dates of the adjustment. The study of a delayed Basic Unit (`dev/reports/s82-supply-indexing.md`, Nov 18, 2026) took one year as Social Security's delay, and an eighth and a quarter of a year for the design's monthly and quarterly adjustments; `b` 0, 'm' and 'q' agree with those (0.875, 0.125 and 0.25 of a year). The monthly adjustment is in the Research Hub's Integrated Implementation Roadmap, Appendix G.
+
 The two lag rules for programme payments beyond a year (`b` 1 and 'never') are design parameters. 'Never' is how a payment with no indexing rule in law behaves.

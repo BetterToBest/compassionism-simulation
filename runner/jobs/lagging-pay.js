@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* Held prices when pay and payments lag behind prices (Dec 28, 2026; research-update prereg/2026-12-lagging-pay.md). Run in a checkout of the engine that has mo:
- *   node runner/jobs/lagging-pay.js --match --part=M|S|H --env=ref|adv|str|his --years=20|40|21 --out=FILE [--procs=K]   (the cash rows' amounts; reads costs only)
- *   node runner/jobs/lagging-pay.js --part=M|S|H --env=ref|adv|str|his --years=20|40|21 --seeds=A-B --amounts=FILE --out=FILE [--procs=K]
+ *   node runner/jobs/lagging-pay.js --match --part=M|S|H|D --env=ref|adv|str|his --years=20|40|21 --out=FILE [--procs=K]   (the cash rows' amounts; reads costs only)
+ *   node runner/jobs/lagging-pay.js --part=M|S|H|D --env=ref|adv|str|his --years=20|40|21 --seeds=A-B --amounts=FILE --out=FILE [--procs=K]
  *   node runner/jobs/lagging-pay.js --selftest [--env=ref|adv|str|his]
- * Part M: the main comparison. Part S: the other readings. Part H (env his, 21 years): the US price path of 2005 to 2025. Seeds are paired, so any split joins to
+ * Part M: the main comparison. Part S: the other readings. Part H (env his, 21 years): the US price path of 2005 to 2025. Part D: the design's quarterly and monthly adjustments. Seeds are paired, so any split joins to
  * the same values. FILE is deterministic. */
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -15,10 +15,10 @@ const KEYS = ['bNAPy', 'fgt0PY', 'fgt1PY', 'fgt2PY', 'pov', 'wtMedE', 'endoAnn',
   'moF0', 'moF0Y', 'moF0E', 'moB30', 'moB30W', 'moBW', 'moP30W', 'moInt', 'moDr', 'moBo', 'moUn', 'moKF0', 'moKB30W', 'moPay', 'moBen'];
 const DESIGNS = ['c22', 'rel'], PILOT = 20, TOL = 0.003;
 /* settings: <timing><inflation>. Timing: now, pay and payments with prices every month (today's convention); yr, pay raised once a year and payments each January from
- * August's prices (Social Security's rule); late, both a year later still; nev, pay as in yr and the programme's payments never raised. Inflation: outside prices rise n% a
+ * August's prices (Social Security's rule); qtr and mon, pay as in yr and payments adjusted every quarter or every month, the design's own rule; late, both a year later still; nev, pay as in yr and the programme's payments never raised. Inflation: outside prices rise n% a
  * year with wages following them (the engine's wOut reading) in every row, no programme included; h is the environment's own path (history) */
-const TIME = {now: {}, yr: {w: 0, b: 0}, late: {w: 1, b: 1}, nev: {w: 0, b: 'never'}};
-const SETS = {M: ['now4', 'yr2', 'yr4', 'yr8', 'late4', 'nev4'], S: ['yr4', 'late4'], H: ['nowh', 'yrh', 'lateh', 'nevh']};
+const TIME = {now: {}, yr: {w: 0, b: 0}, late: {w: 1, b: 1}, nev: {w: 0, b: 'never'}, qtr: {w: 0, b: 'q'}, mon: {w: 0, b: 'm'}};
+const SETS = {M: ['now4', 'yr2', 'yr4', 'yr8', 'late4', 'nev4'], S: ['yr4', 'late4'], H: ['nowh', 'yrh', 'lateh', 'nevh'], D: ['qtr4', 'mon4']};
 const cut = s => /^([a-z]+?)(\d|h)$/.exec(s), envOf = (P, s) => cut(s)[2] === 'h' ? P : Object.assign({}, P, {inflRate: +cut(s)[2]/100});
 const timed = (c, s, sw) => { c.au = {gate: true, sg: true, fbs: true, wOut: true}; c.mo = Object.assign({}, TIME[cut(s)[1]], sw ? {sw} : {}); return c; };
 const SWING = 0.39;  /* the within-year coefficient of variation of monthly income, US Financial Diaries (sources/lagging_pay.md) */
@@ -88,10 +88,10 @@ else if (has('match')) engine(H => { /* costs only: no outcome is read, printed 
 else if (has('selftest')) engine(H => { let bad = 0; const FLAT = new Proxy({}, {get: () => 1000}); const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'PASS  ' : 'FAIL  ') + t); };
   const P = PP(H, env, env === 'his' ? 21 : 20), S = H.r2MainStudy(), run = c => H.tbStudy(c, 2, P, S), diff = (a, b) => Object.keys(a._s).filter(k => b._s[k] && !Array.from(a._s[k]).every((v, j) => Object.is(v, b._s[k][j])));
   DESIGNS.forEach(d => { const [M] = run([H.r2FreezePair(P, d)[1]]), c = MAIN.pct.f(H, P, d, 'now4'); delete c.mo; delete c.au.wOut; const [p] = run([c]); say(!diff(M, p).length, d + ': the percentage-discount row without the months is the release main row ' + diff(M, p).slice(0, 5)); });
-  (env === 'his' ? ['H'] : ['M', 'S']).forEach(q => { let n = 0; const f = []; units(H, P, q, env, 20, FLAT).forEach(([nm, s, mk]) => { n++; try { const x = H.acctDrawCheck([mk()], 1, envOf(P, s), S); if (!x.pass) f.push(nm + ' ' + JSON.stringify(x.acct.byId) + ' draws ' + x.draws.bad + ' nonfinite ' + x.nonFinite.slice(0, 4)); } catch (z) { f.push(nm + ' threw ' + z.message); } });
+  (env === 'his' ? ['H'] : ['M', 'S', 'D']).forEach(q => { let n = 0; const f = []; units(H, P, q, env, 20, FLAT).forEach(([nm, s, mk]) => { n++; try { const x = H.acctDrawCheck([mk()], 1, envOf(P, s), S); if (!x.pass) f.push(nm + ' ' + JSON.stringify(x.acct.byId) + ' draws ' + x.draws.bad + ' nonfinite ' + x.nonFinite.slice(0, 4)); } catch (z) { f.push(nm + ' threw ' + z.message); } });
     say(!f.length, 'accounting, draws, finite output: part ' + q + ' ' + env + ', ' + n + ' rows' + (f.length ? '; ' + f.slice(0, 8).join(' | ') : '')); });
   process.exitCode = bad ? 1 : 0; });
-else { const m = /^(\d+)-(\d+)$/.exec(arg('seeds', '')); if (!['M', 'S', 'H'].includes(pt) || !ENVN[env] || (pt === 'H') !== (env === 'his') || !(pt === 'H' ? [21] : [20, 40]).includes(years) || !m || !out) { console.error('usage: see the top of this file'); process.exit(1); }
+else { const m = /^(\d+)-(\d+)$/.exec(arg('seeds', '')); if (!['M', 'S', 'H', 'D'].includes(pt) || !ENVN[env] || (pt === 'H') !== (env === 'his') || !(pt === 'H' ? [21] : [20, 40]).includes(years) || !m || !out) { console.error('usage: see the top of this file'); process.exit(1); }
   const lo = +m[1], hi = +m[2], t0 = Date.now();
   const finish = (rows, manifest) => fs.writeFileSync(out, JSON.stringify({_meta: {what: 'held prices when pay and payments lag, per-seed values; research-update prereg/2026-12-lagging-pay.md', part: pt, env, years, adults: 500, seeds: [lo, hi], digits: 7, manifest,
     command: `node runner/jobs/lagging-pay.js --part=${pt} --env=${env} --years=${years} --seeds=${lo}-${hi} --amounts=FILE`}, rows: sorted(rows)}));
