@@ -12,7 +12,7 @@ Here the price of food, utilities and public transportation at Foundations stays
 ## In short
 - **The model does not show the advantage.** In neither design, and at none of five levels of inflation, did held prices protect people better than the same money as cash by the rule fixed beforehand. The differences in poverty are all below one point.
 - **A basic income beside held prices did not do better than a basic income alone of the same total cost.** In the setting where payments did not keep up with prices, it did worse.
-- **Held prices do help a little against today's discount,** at a somewhat higher cost.
+- **Held prices help a little against today's discount,** at a somewhat higher cost. For adults the gain is always below the size counted as material; for children below the cost of living it is material in three of 60 comparisons.
 - **The subsidy mostly moves other prices little:** less than one point a year against the discount in 58 of 60 comparisons. It raises them in the opt-in design in the Stress environment over 40 years, by 1.2 to 1.3 points a year, when new money is half backed or not backed.
 - **One clear gain:** with new money not backed at all, the full-coverage design has inflation 1.4 to 2.3 points a year lower with held prices than with the same money as cash.
 - **The model leaves out where the idea should matter most:** squeezes within a year, before payments are raised. It also leaves out the shortages that price controls have caused. So this is not a final verdict on the idea.
