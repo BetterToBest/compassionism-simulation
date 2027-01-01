@@ -1404,6 +1404,18 @@ function phase17(done) {
               if (i === undefined) { off.push('no data row for ' + tr.cells[0].textContent); return; }
               [...tr.cells].slice(1).forEach((c, k) => { if (c.textContent) cmp(c.textContent, col(keys[k])[i], m[0] + ' ' + keys[k]); }); }); });
           check('the held-prices section prints its data: every number in its text and in the tables of each setting equals the averages file', seen > 2000 && !off.length, off.length ? off.slice(0, 4).join('; ') : seen + ' numbers'); }
+        {   /* Jan 1, 2027: the lagging-pay section, written by dev/tools/lagging_pay_page.py, the same way */
+          const M = J('lag-means'), col = c => M.data[M.columns.indexOf(c)], sec = new JSDOM(fs.readFileSync(path.join(ROOT17, 'findings.html'), 'utf8')).window.document.getElementById('lag'), off = [], at = {};
+          const same = (t, v) => { const x = t.replace(/[$,%]| points/g, ''), dp = (x.split('.')[1] || '').length; return Math.abs(parseFloat(x) - v) <= 0.5000001 * Math.pow(10, -dp) + Math.abs(v) * 1e-5; };
+          let seen = 0; const cmp = (t, v, where) => { seen++; if (!same(t, v)) off.push(where + ' shows ' + t + ', data ' + v); };
+          sec.querySelectorAll('.snum[data-src^="row "]').forEach(s => { const m = /^row (\d+) (.+)$/.exec(s.getAttribute('data-src')); cmp(s.textContent, col(m[2])[+m[1]], m[2]); });
+          col('row').forEach((s, i) => { at[[col('design')[i], col('setting')[i], col('environment')[i], col('years')[i], s].join('|')] = i; });
+          sec.querySelectorAll('#lag-tables details').forEach(d => { const m = /^(Full-coverage|Opt-in) design, (.+): (.+), (\d+) years$/.exec(d.querySelector('summary').textContent); if (!m) return;
+            const keys = ['moF0', 'moB30W', 'fgt0PY', 'ppovA', 'moInt', 'endoAnn', 'moP30W', 'moPay', 'moBen', 'cost'];
+            [...d.querySelectorAll('tbody tr')].slice(1).forEach(tr => { const i = at[[m[1] === 'Opt-in' ? 'release design' : 'C2.2', m[2], m[3], m[4], tr.cells[0].textContent].join('|')];
+              if (i === undefined) { off.push('no data row for ' + tr.cells[0].textContent); return; }
+              [...tr.cells].slice(1).forEach((c, k) => { if (c.textContent) cmp(c.textContent, col(keys[k])[i], m[0] + ' ' + keys[k]); }); }); });
+          check('the lagging-pay section prints its data: every number in its text and in the tables of each setting equals the averages file', seen > 2000 && !off.length, off.length ? off.slice(0, 4).join('; ') : seen + ' numbers'); }
         done(); }, 300);
     }
   }).catch(e => { check('S80: the reader-facing wording check runs', false, String(e && e.stack || e).slice(0, 300)); done(); });

@@ -60,7 +60,7 @@ Everywhere else the change is between -0.8 and +0.7 points a year, so it is call
 - One cash row was not matched closely enough (reach 75%, opt-in, 4% inflation, Adverse) and gives no verdict.
 
 ## What the model leaves out
-- **Squeezes within a year.** Payments are raised once a year. Pay or benefits that lag for months, or are never raised, are where a held price would help most.
+- **Squeezes within a year.** Payments are raised once a year. Pay or benefits that lag for months, or are never raised, are where a held price would help most. A later study adds this: `lagging-pay.md`.
 - **Shortages, queues, resale and lost efficiency.** The amount of essentials a household needs is fixed. Real price controls have shown these problems, and the model cannot.
 - **Certainty.** A price that never moves lets people plan. The model puts no value on that.
 - The backed share is an assumption, not a finding. The basic income has the same backed share as the design, which is an assumption too.
