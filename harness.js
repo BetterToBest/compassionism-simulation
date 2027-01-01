@@ -1979,6 +1979,34 @@ function moUnitSuite(){
   return out;
 }
 Object.assign(module.exports, { MO_KEYS, MO_DEFAULTS, moOpts, moUnitSuite });  /* the months inside the year */
+/* Jan 1, 2027 (research-update prereg/2027-01-held-rent.md): unit tests of rn (rents that outpace prices), held rent (po.hold r, rs, x, e) and hc.even. */
+function rnUnitSuite(){
+  var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20, inflRate:0.04});
+  function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
+    try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
+    finally { resetNR6(sv); tbSetG(g); RNT = null; RNS = null; POS = null; PRICE = null; REP_HOOK = null; } }
+  function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
+  function row(prog, v){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; c.au = {gate:true, sg:true, fbs:true, wOut:true}; c.mo = {w:0, b:0}; if (v.rn) c.rn = v.rn; if (v.hc) c.hc = v.hc; if (prog){ c.o = Object.assign({}, c.o, {a:1, yc:'cash', cn:true}); if (v.h) c.po = {hold:v.h}; if (v.x) c.p = Object.assign({}, c.p, {tb:{ubi:v.x}}); } return c; }
+  function same(A, B){ var bad = []; Object.keys(A._s).forEach(function(k){ if (B._s[k] && !(near(A._s[k][0], B._s[k][0], 1e-9))) bad.push(k); }); return bad; }
+  t('rn by hand: only the rent part of housing outpaces prices; the share without it is what it was; a held rent stays at the first year\'s dollars and keeps the 35% cut on utilities', function(){
+    var bad = [], U = CFG.PTFS_UTIL, c = {housing:1.5}; RNT = rnOpts({g:0.02}); PRICE = {comp:c}; rnApply(c, 10); var f = Math.pow(1.02, 10);
+    if (!near(c.housing, 1.5*(U + (1 - U)*f)) || !near(rnH(c.housing), 1.5)) bad.push('rise'); RNT = rnOpts({g:'hist'}); if (rnF(20) !== 1.2137 || rnF(0) !== 1) bad.push('history');
+    var h = 0.3*(U + (1 - U)*f), r = h - 0.3*U, C = PTH_HOUSING_CUT, L = 2*f; POS = {K:{r:1/L}}; if (!near(h - pthCutF(h, 1), 0.3*U*(1 - C) + r*(1 - C)/L)) bad.push('held'); POS = {K:{r:1}}; if (!near(pthCutF(h, 0.9), C*h*0.9)) bad.push('first year');
+    return {pass:!bad.length, detail:bad.join(', ')}; });
+  t('rents rising like other prices change no figure of a row (the design with held prices at 4%, and no programme)', function(){
+    var A = tbStudy([row(1, {h:true}), row(0, {})], 1, P20, SO), B = tbStudy([row(1, {h:true, rn:{g:0}}), row(0, {rn:{g:0}})], 1, P20, SO), bad = same(A[0], B[0]).concat(same(A[1], B[1]));
+    return {pass:!bad.length, detail:bad.slice(0, 6).join(', ')}; });
+  t('rn in a run: owners are spared, so renting for all is dearer; held rent reaches only community housing and its subsidy rises with the gap; the trust goes without what is not paid; cash raises rents under hc.even only; the accounts balance, eight draws per adult-year, no draw added (probed)', function(){
+    var ev = {c:0.5, all:true, even:true}, L = [row(0, {rn:{}}), row(0, {rn:{own:0}}), row(1, {rn:{}}), row(1, {rn:{}, h:{e:false, r:true}}), row(1, {rn:{}, h:{r:true, rs:0.45}}), row(1, {rn:{}, h:{r:true, x:true}}), row(1, {rn:{}, hc:ev}), row(1, {rn:{}, hc:ev, x:3000}), row(1, {rn:{g:0.03}, h:{e:false, r:true}})], R = tbStudy(L, 1, P20, SO), x = acctDrawCheck(L, 1, P20, SO), bad = [];
+    var probe = function(c){ var v = []; REP_HOOK = function(){ v.push(RNG()); }; try { tbStudy([c], 1, P20, SO); } finally { REP_HOOK = null; } return v; }, a = probe(row(1, {})), b = probe(L[5]);
+    if (!x.pass) bad.push('accounts'); if (!(R[1].rnB50 > R[0].rnB50)) bad.push('owners'); if (!(R[3].rnSub > 0 && R[3].rnFg === 0 && near(R[3].phSub, R[3].rnSub, 1e-6))) bad.push('subsidy'); if (!(R[3].rnB50H < R[2].rnB50H)) bad.push('burden');
+    if (!near(R[4].rnFg/(R[4].rnFg + R[4].rnSub), 0.55, 1e-6) || !(R[4].pbCover < R[3].pbCover)) bad.push('trust'); if (!(R[5].phSub > R[4].phSub)) bad.push('all essentials'); if (!(R[7].rnMk > R[6].rnMk && R[6].rnMk > 0)) bad.push('landlords'); if (!(R[8].rnSub > R[3].rnSub)) bad.push('gap');
+    if (!near(R[1].rnUp, R[1].rnUpM, 1e-9) || !(R[0].rnUp < R[1].rnUp)) bad.push('paid, no programme'); if (!(R[3].rnUpH < R[2].rnUpH && R[5].rnUpM - R[5].rnUp > R[4].rnUpM - R[4].rnUp && R[3].rnHdO === 0 && R[3].rnHdH > 15 && R[2].rnHd === 0 && R[5].rnHd > R[4].rnHd)) bad.push('paid, held');
+    if (!(a.length >= 20 && a.every(function(q, i){ return q === b[i]; }))) bad.push('draws'); return {pass:!bad.length, detail:bad.join(', ')}; });
+  t('rn and po.hold: out-of-range settings are refused', function(){ var n = 0; [{g:'x'}, {g:0.5}, {own:1}, {own:-1}].forEach(function(v){ try { rnOpts(v); } catch (e){ n++; } }); [{r:1}, {rs:2}, {x:'a'}, {e:0}].forEach(function(v){ try { phOpts(v); } catch (e){ n++; } }); try { tbStudy([Object.assign(row(0, {rn:{}}), {mo:null})], 1, P20, SO); } catch (e){ n++; } return {pass:n === 9, detail:n + ' of 9'}; });
+  return out;
+}
+Object.assign(module.exports, { RN_KEYS, RN_DEFAULTS, rnOpts, rnUnitSuite });  /* rents */
 Object.assign(module.exports, { PO_KEYS, PO_DEFAULTS, poOpts, poEps, poCost, poForg, poUnitSuite });  /* S62 */
 /* S94 (Nov 20, 2026; research-update prereg/2026-11-s94-collectives-lending.md, checks 2-8 with Amendment 1's 3b, 4b and 6b): the Collectives' lending
  * (row option lend; index.html LEND, ldOpts, ldYear, ldCharge, ldChCut, ldRes). Harness-only; run by `unit`. */
@@ -4932,6 +4960,10 @@ if (require.main === module) {
     console.log('\n=== moUnitSuite(): the months inside the year: pay and payments that lag behind prices (harness-only) ===');
     MOU.forEach(function(x){ if (!x.pass) mof++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + MOU.length + ' run, ' + mof + ' failed');
+    var RNU = rnUnitSuite(), rnf = 0;
+    console.log('\n=== rnUnitSuite(): rents that outpace prices, held rent and landlords (harness-only) ===');
+    RNU.forEach(function(x){ if (!x.pass) rnf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
+    console.log('\n' + RNU.length + ' run, ' + rnf + ' failed');
     var CLU = clUnitSuite(), clf = 0;
     console.log('\n=== clUnitSuite(): S94, the Creative Collectives\' lending to community businesses and charters of public operators (harness-only) ===');
     CLU.forEach(function(x){ if (!x.pass) clf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
@@ -4953,7 +4985,7 @@ if (require.main === module) {
     console.log('\n=== s85UnitSuite(): S85, output per hour and automation: the path, shorter hours, refusals, zero = identical, the identity, pairing, nesting, accounts and draws (harness-only) ===');
     S85U.forEach(function(x){ if (!x.pass) s85f++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + S85U.length + ' run, ' + s85f + ' failed');
-    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || mof || s82f || s85f) process.exitCode = 1;
+    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || mof || rnf || s82f || s85f) process.exitCode = 1;
     console.log = ulog;
     var wc = process.argv.indexOf('--write-counts') >= 0, cc = docCounts('unit', UC, wc);  /* audit E6 */
     console.log('\n' + UC + ' unit tests run in all; ' + (cc.found.length === 0 ? 'FAIL  no <!-- count:unit --> marker in README.md or CONTRIBUTING.md' : cc.stale.length === 0 ? 'the number quoted in the docs (' + cc.found.length + ' places) is current' : wc ? 'FIXED  the number quoted in the docs was ' + cc.stale.join(', ') + '; rewritten' : 'FAIL  the number quoted in the docs is stale (' + cc.stale.join(', ') + '); run node harness.js unit --write-counts'));
