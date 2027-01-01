@@ -1254,6 +1254,27 @@
     "prereg": "BetterToBest/research-update prereg/2026-12-lagging-pay.md",
     "why": "The option sits off by default; all six fingerprints equal the engine before it exactly. The published panels stay the record of their engine, as since v5.9.22."
    }
+  },
+  {
+   "from": "21beae3aa86b1979fd6756c093f06aa05deeaedfc717f7a4296eeeff0b6cc500",
+   "to": "5d5eea9f9d03ac51f1599624c903a5d21fe4c12e46b55eeea1c210de963973e8",
+   "date": "2027-01-01",
+   "change": "rents that outpace other prices (row option rn), held rent and all held essentials (po.hold r, rs, x, e) and a landlord response that counts cash and Basic Units alike (hc.even); off by default",
+   "fingerprints": {
+    "r20-ref": "83fb8a114cf561f4",
+    "r20-adv": "4828ca71d7921660",
+    "r20-st": "63d1917c98a51733",
+    "r40-ref": "fb9ba7b90982834a",
+    "r40-adv": "e5a90e6cf6d0bd66",
+    "r40-st": "7f2eb8ea9479f7ab"
+   },
+   "equal": false,
+   "seconds": 176,
+   "record": {
+    "version": "v5.6",
+    "prereg": "BetterToBest/research-update prereg/2027-01-held-rent.md",
+    "why": "The option sits off by default; all six fingerprints equal the engine before it exactly. The published panels stay the record of their engine, as since v5.9.22."
+   }
   }
  ]
 }
