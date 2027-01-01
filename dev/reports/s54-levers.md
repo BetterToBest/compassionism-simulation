@@ -249,3 +249,23 @@ The pilot's one near-miss is that route: the full-coverage design paid for by a 
 5. **On the supply-shock study's main shock path:** whatever the full study's stage 3 confirms (the supply-shock addendum). In the pilot, that is the three full-coverage points above.
 6. **Already carried:** the security study's security measures (`secU25`, `secM3`) on both savings readings in every lever row.
 7. **The flat contribution's 90% wage row** is identical to its 100% row (no new money, so nothing for wage indexation to act on). Keep it as a check or drop it; nothing depends on it.
+
+## Added Jan 1, 2027: the two rent settings at 500 runs
+
+Everything above is the 50-run pilot. Stage 1 was later run on seeds 1-500 (engine `ce8d030`, folder `n1-ce8d030`, DOI 10.5281/zenodo.24636474, checksums verified), and its rent settings had no written report. They are here, at wages 100%, as the change against the design without the setting, in points, with 95% intervals. Regenerate with `python3 dev/tools/s54_levers.py --s1 n1-ce8d030`.
+
+- **Rent rise:** landlords outside community housing charge every renter more, by $1.41 for each Basic Unit dollar spent on rent (Susin 2002, voucher evidence).
+- **Rent cap:** rent for tenants who receive Basic Units rises no faster than prices in general. Landlords bear the cost.
+
+| Design | Environment | Below the cost of living: rent rise | rent rise and cap | cap alone | Too little wealth, year 20: rent rise | rent rise and cap | cap alone |
+|---|---|---|---|---|---|---|---|
+| Full coverage | Reference | +2.61 (2.57 to 2.66) | -0.09 (-0.09 to -0.08) | same | +21.78 (21.59 to 22.00) | -1.32 (-1.38 to -1.26) | same |
+| Full coverage | Adverse | +4.44 (4.38 to 4.51) | -0.18 (-0.18 to -0.17) | same | +18.51 (18.28 to 18.74) | -2.47 (-2.55 to -2.39) | same |
+| Full coverage | Stress | +6.33 (6.25 to 6.41) | -0.27 (-0.27 to -0.26) | same | +12.33 (12.12 to 12.53) | -1.86 (-1.93 to -1.79) | same |
+| Opt-in | Reference | +7.15 (7.07 to 7.23) | +2.90 (2.84 to 2.96) | -0.63 (-0.64 to -0.61) | +1.98 (1.91 to 2.06) | -0.60 (-0.65 to -0.56) | -0.29 (-0.32 to -0.26) |
+| Opt-in | Adverse | +8.12 (8.05 to 8.19) | +2.15 (2.10 to 2.20) | -0.88 (-0.90 to -0.86) | +0.18 (0.16 to 0.20) | -0.12 (-0.13 to -0.10) | -0.03 (-0.04 to -0.02) |
+| Opt-in | Stress | +2.85 (2.81 to 2.88) | +2.22 (2.19 to 2.25) | -0.06 (-0.07 to -0.06) | +0.43 (0.39 to 0.46) | +0.16 (0.14 to 0.18) | 0.00 |
+
+**Reading.** If landlords respond to Basic Units by raising rents, the designs lose much of their gain, and a cap prevents all of it under full coverage and part of it under the opt-in design, where people outside the programme still pay more. Under full coverage everyone receives Basic Units, so the cap covers every renter. The cap alone does little.
+
+**Limits.** The programme's own inflation is high in these rows (about 50 points a year in Reference), because its new money is not fully backed. The cap is not compared with the same money paid as cash. The model has no housing supply response, which favours the cap. The other stage 1 to 3 settings at 500 runs are deposited and not yet written up here.

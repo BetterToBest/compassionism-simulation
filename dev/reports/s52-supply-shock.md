@@ -117,3 +117,18 @@ PTH's own cut does not touch utilities, so the full-coverage difference must com
 ## For Duke
 
 The pilot gives a plain answer to the question this step asked. In the model, PTF removes the markup part of a price rise and so protects members a little: 2-5 points of the shock. Local sourcing could add a few more. PTH protects only through the BU. Most of the protection comes from the BU itself. Against that, the programme's own money turns part of the one-time jump into lasting inflation, and that raises wealth poverty, for non-participants too. The full study will measure all of this at 500 seeds. If you read the design differently on any of these points (for example, if PTF should hold a price reserve, or PTH should buy energy for its residents), say so and I will add it as a row.
+
+## Added Jan 1, 2027: the main result at 500 runs
+
+The full study ran on seeds 1-500 (engine `ce8d030`, folder `o-ce8d030`, DOI 10.5281/zenodo.24636474, checksums verified) and had no written report. The first table's rows at 500 runs, main shock and main reading (`python3 dev/tools/s52_shock.py o-ce8d030`):
+
+| Share of the shock paid in money | Reference, opt-in | Reference, full coverage | Adverse, opt-in | Adverse, full coverage | Stress, opt-in | Stress, full coverage |
+|---|---|---|---|---|---|---|
+| all adults | 52% | 21% | 53% | 23% | 81% | 23% |
+| PTF members | 56% | 31% | 57% | 32% | 79% | 36% |
+| PTH members (not PTF) | 47% | 17% | 48% | 19% | 78% | 19% |
+| other CCO participants | 44% | 19% | 45% | 20% | 58% | 21% |
+| in none of the three | 100% | (no one) | 100% | (no one) | 100% | (no one) |
+| chose not to take part | 72% | 21% | 72% | 23% | 91% | 23% |
+
+They agree with the pilot to within about 2 points. Rents do not move in this shock, so it does not test protection from a rise in rent. The study's other tables at 500 runs are not yet written up here.
