@@ -5643,7 +5643,7 @@ function ptfsShares(a, HHA){  /* the member's basket shares: food, housing, tran
   if (HHA && a._hhS) return a._hhS; var c = function(k){ return PRICE ? PRICE.comp[k]/PRICE.bIdx : 1; };
   return {f:CFG.BASKET.food*c('food'), h:CFG.BASKET.housing*c('housing'), t:CFG.BASKET.transport*c('transport'), m:CFG.BASKET.medical*c('medical'), k:0}; }
 function ptfsCut(a, HHA, p, quiet, full){ if (POS) return poPtfsCut(a, HHA, p, quiet, full); var s = ptfsShares(a, HHA), eF = PFS && (PAS ? paW(a) : CMS && a._cm !== undefined ? CMS.sh[a._cm] : PFS.dens) < CFG.PTFS_LOW_DENS ? CFG.PTFS_EPS_FOOD_LOW : CFG.PTFS_EPS_FOOD, o = PTFS.other;  /* S55: under open access the 40% test reads the zone's PTF share of essential sales */
-  var c = (PRICE && PRICE.sxF ? sxPtf(s.f, s.h, eF) : s.f*(1 - 1/eF) + s.h*CFG.PTFS_UTIL*(1 - 1/CFG.PTFS_EPS_UTIL)) + (s.t + (HLS && HLS.planOn ? 0 : s.m) + s.k)*o;  /* session 2b (DECISIONS, 'Nothing counted twice', item 7): under single payer (B, C) the health-sector cut lowers the plan's costs (hlSingle), not the household's */ if (p.szh) c *= (0.12 + p.szhCoh*0.04)/0.12;
+  var c = (PRICE && PRICE.sxF ? sxPtf(s.f, s.h, eF) : s.f*(1 - 1/eF) + rnH(s.h)*CFG.PTFS_UTIL*(1 - 1/CFG.PTFS_EPS_UTIL)) + (s.t + (HLS && HLS.planOn ? 0 : s.m) + s.k)*o;  /* session 2b (DECISIONS, 'Nothing counted twice', item 7): under single payer (B, C) the health-sector cut lowers the plan's costs (hlSingle), not the household's */ if (p.szh) c *= (0.12 + p.szhCoh*0.04)/0.12;
   if (PAS && !full) c = paW(a)*Math.min(0.95, c);  /* S55 open access: the adult buys the zone's share of these sectors at PTF prices (full: the cut on what is bought there) */
   if (PFS && !quiet){ PFS.cut += c; PFS.cn++; } return Math.min(0.95, c); }
 function ptfsYear(agentSet, yr){  /* before the year's adults: leavers, then the share of adults who are members (the food epsilon's density test) */
@@ -5777,6 +5777,7 @@ var PTF_OPS = null, PO_DEFAULTS = {cost:'full', pay:'source', res:0.017, bonus:'
  *  t    'transit' (main): public ground transportation, CFG.PH_TRANSIT of the transport line, at today's fare, held (no opening discount: the Hub gives no
  *       figure; today's public support of transit is taken to go on in both runs, so only the fare's rise is a new cost); 'none': food and utilities only;
  *       'all': the whole transport line (an upper reading: most of it is owning and running a car, which no PTF sells today).
+ *  e    food, utilities and transport held (true); false leaves them at the percentage discount, for a row that holds only rent (r) or other essentials (x); r, rs, x: see rn below.
  *  b    the share of the added subsidy matched by new output: 0 (main: holding a price adds no output, so all of it raises prices elsewhere); 'row': the
  *       share the row gives the rest of its new money.
  *  fin  'new' (main): the added subsidy is new money (o.fin 'source' or 'money'); 'tax': it stays in what the contribution pays, as the PTF subsidy does today.
@@ -5786,18 +5787,62 @@ var PTF_OPS = null, PO_DEFAULTS = {cost:'full', pay:'source', res:0.017, bonus:'
  * Reported (PH_KEYS; rows with hold): phSub the added subsidy per adult-year, phSubE in the last year (year-0 $); phCut the added cut, mean (% of the basket);
  * phPx10, phPx19, phPx39 the held price as % of the discounted price without the hold, basket weights, in that year.
  * Beside it, o.cn (study option, rows financed by the Source): the row's cash payments are new money at the row's backed share o.a instead of contribution-paid. */
-var PH_DEFAULTS = {h:1, t:'transit', b:0, fin:'new'}, PH_KEYS = ['phSub', 'phSubE', 'phCut', 'phPx10', 'phPx19', 'phPx39'];
+var PH_DEFAULTS = {h:1, t:'transit', b:0, fin:'new', e:true, r:false, rs:1, x:false}, PH_KEYS = ['phSub', 'phSubE', 'phCut', 'phPx10', 'phPx19', 'phPx39'];
 CFG.PH_TRANSIT = 102.911/(765.504 + 418.814 + 703.254 - 193.975 - 7.458);  /* sources/held_prices.py: BEA consumer spending 2025, ground transportation over all transport but air and water */
 function phOpts(v){ var o = Object.assign({}, PH_DEFAULTS, v === true ? {} : v);
-  if (!(o.h >= 0 && o.h <= 1) || ['transit', 'none', 'all'].indexOf(o.t) < 0 || !(o.b === 'row' || (o.b >= 0 && o.b <= 1)) || ['new', 'tax'].indexOf(o.fin) < 0) throw new Error("po.hold: h from 0 to 1; t transit, none or all; b a share or 'row'; fin new or tax"); return o; }
+  if (!(o.h >= 0 && o.h <= 1) || ['transit', 'none', 'all'].indexOf(o.t) < 0 || !(o.b === 'row' || (o.b >= 0 && o.b <= 1)) || ['new', 'tax'].indexOf(o.fin) < 0) throw new Error("po.hold: h from 0 to 1; t transit, none or all; b a share or 'row'; fin new or tax");
+  if (typeof o.r !== 'boolean' || typeof o.x !== 'boolean' || typeof o.e !== 'boolean' || !(o.rs >= 0 && o.rs <= 1)) throw new Error('po.hold: r, x and e true or false; rs from 0 to 1'); if (o.r && PTH_MODE !== 'housing') throw new Error("po.hold.r needs PTH_MODE 'housing'"); return o; }
 function phYear(oI, yr){ /* the year's factors on the posted prices (1 in year 0), before any rule reads a price */
   var H = PTF_OPS.hold, k = function(x){ var L = oI*(PRICE ? PRICE.comp[x] : 1); return L > 1 ? Math.pow(L, -H.h) : 1; }, B = CFG.BASKET, w = H.t === 'all' ? 1 : H.t === 'none' ? 0 : CFG.PH_TRANSIT, c = function(x){ return PRICE ? PRICE.comp[x] : 1; };
   if (PRICE && PRICE.sxF) throw new Error('po.hold is not built with the outside supply shock (sx)');
-  var q = POS.K = {f:k('food'), u:k('housing'), t:k('transport'), w:w}, f = B.food*c('food'), u = B.housing*CFG.PTFS_UTIL*c('housing'), t = B.transport*w*c('transport'); POS.px[yr] = (f*q.f + u*q.u + t*q.t)/(f + u + t)*100; }
+  var X = PRICE && PRICE.rnF, kr = function(y){ var L = oI*(PRICE ? PRICE.comp.housing : 1)*(X ? y/X.h : 1); return L > 1 ? Math.pow(L, -H.h) : 1; }, q = POS.K = {f:k('food'), u:X ? kr(1) : k('housing'), t:k('transport'), w:w}, f = B.food*c('food'), u = B.housing*CFG.PTFS_UTIL*rnH(c('housing')), t = B.transport*w*c('transport'); if (!H.e){ q.f = q.u = q.t = 1; } if (H.r) q.r = kr(X ? X.f : 1); if (H.x){ q.m = k('medical'); q.c = k('other'); } POS.px[yr] = (f*q.f + u*q.u + t*q.t)/(f + u + t)*100; }
 function phCut(s, cf, cu, co){ var K = POS.K;  /* the cut (share of the basket) on what is bought at PTFs, from the percentage cuts on food, utilities and the other sectors */
-  return s.f*(1 - (1 - cf)*K.f) + s.h*CFG.PTFS_UTIL*(1 - (1 - cu)*K.u) + s.t*(K.w*(1 - (1 - co)*K.t) + (1 - K.w)*co) + ((HLS && HLS.planOn ? 0 : s.m) + s.k)*co; }
+  return s.f*(1 - (1 - cf)*K.f) + rnH(s.h)*CFG.PTFS_UTIL*(1 - (1 - cu)*K.u) + s.t*(K.w*(1 - (1 - co)*K.t) + (1 - K.w)*co) + (K.m === undefined ? ((HLS && HLS.planOn ? 0 : s.m) + s.k)*co : (HLS && HLS.planOn ? 0 : s.m)*(1 - (1 - co)*K.m) + s.k*(1 - (1 - co)*K.c)); }
 function phRes(out, NY, T){ var S = POS; out.phSub = S.hs/Math.max(1, NY); out.phSubE = S.hsY/Math.max(1, NY/T); out.phCut = S.hn ? S.hc/S.hn*100 : 0;
   [10, 19, 39].forEach(function(y){ out['phPx' + y] = S.px[y] !== undefined ? S.px[y] : 0; }); return out; }
+/* Jan 1, 2027 (research-update prereg/2027-01-held-rent.md): RENTS THAT OUTPACE OTHER PRICES, row option rn (off: null, nothing below runs), in both runs of a pair.
+ *  g    how much faster market rent rises than everything else, a year: a number (CFG.RN_G 0.0120, CPI rent over CPI less shelter, Dec 2004 to Dec 2025; the 20-year spans
+ *       since 1947 run from -0.0121 to 0.0131), or 'hist', the actual path from 2005 over the CPI (CFG.RN_HIST). It acts on the rent part of housing, not on utilities. Wages do
+ *       not follow it on their own: with au.wOut they follow the outside rate; payments follow their own index, which holds rent.
+ *  own  the share of households who own their home (CFG.RN_OWN 0.654) and do not face the extra rise, or a landlord's mark-up (hc): the wealthiest at the start, since the
+ *       model draws no tenure. Their housing still rises with prices in general. 0: everyone rents. A household in community housing pays that housing's rent.
+ * Held rent: option r of po.hold. A member of community housing (PTH) keeps paying the first-year rent; r false leaves today's rule, 35% below the year's market rent. The
+ *  programme pays the added gap (po.hold's fin and b) and the trust's books receive market rent as before; rs (1) is the part of the gap it is paid, the rest is rent
+ *  the trust goes without, which slows the paying down of its debt. Option x: medical care and childcare bought at PTFs keep their first-year price too (no opening discount).
+ * hc.even (with hc.all): a landlord's response to every programme dollar alike: the mark-up is c x last year's Basic Units spent, cash and conversion income of the renters outside
+ *  PTH, each at the housing share of the budget, over their rent bill; without it only Basic Units spent on rent count, and cash would raise no rent.
+ * Reported (RN_KEYS; with mo): housing cost over income, Basic Units counted as income: rnB30, rnB50 adult-years in households over 30% and 50% (%); rnKB50 the second by children;
+ *  rnB50H, rnF0H, rnP0H the households in PTH (by the first adult): over 50%, months with nothing left after basics, years below the cost of living (%); rnB50O, rnF0O, rnP0O
+ *  the others; rnN the share of adults in PTH (%); rnSub the rent part of the added subsidy, rnFg the rent the trust goes without ($ per adult-year, year-0 dollars); rnMk the
+ *  mean landlord mark-up (% of the basket's housing line). rnUp: what the basket costs at the prices people pay (every price cut, held price and mark-up, before Basic Units), its
+ *  mean rise a year from year 0 to the last year (%), the mean over adults; rnUpH, rnUpO the same in PTH and outside; rnUpM the market price of the basket. rnHd, rnHdH, rnHdO
+ *  the share of the basket, at market prices, bought at held prices in the last year (%). No draw. */
+var RNT = null, RNS = null, RN_DEFAULTS = {g:0.0120, own:0.654}, RN_KEYS = ['rnB30', 'rnB50', 'rnKB50', 'rnB50H', 'rnF0H', 'rnP0H', 'rnB50O', 'rnF0O', 'rnP0O', 'rnN', 'rnSub', 'rnFg', 'rnMk', 'rnUp', 'rnUpH', 'rnUpO', 'rnUpM', 'rnHd', 'rnHdH', 'rnHdO'];
+CFG.RN_HIST = [1, 1.01724, 1.01603, 1.04981, 1.02911, 1.02204, 1.01716, 1.02662, 1.04049, 1.0676, 1.09885, 1.11914, 1.13646, 1.15392, 1.16973, 1.18028, 1.13943, 1.15971, 1.19471, 1.21079, 1.2137];  /* sources/held_rent.py */
+function rnOpts(v){ var o = Object.assign({}, RN_DEFAULTS, v === true ? {} : v);
+  if (!(o.g === 'hist' || (typeof o.g === 'number' && o.g > -0.1 && o.g < 0.1)) || !(o.own >= 0 && o.own < 1)) throw new Error("rn: g a yearly rate or 'hist'; own a share below 1"); return o; }
+function rnF(yr){ var H = CFG.RN_HIST; return RNT.g === 'hist' ? H[Math.min(yr, H.length - 1)] : Math.pow(1 + RNT.g, yr); }
+function rnApply(comp, yr){ var f = rnF(yr), h = CFG.PTFS_UTIL + (1 - CFG.PTFS_UTIL)*f; PRICE.rnF = {f:f, h:h}; comp.housing *= h; }  /* next year's housing: utilities as before, rent times f */
+function rnH(h){ return PRICE && PRICE.rnF ? h/PRICE.rnF.h : h; }  /* the housing share without the extra rise (utilities are CFG.PTFS_UTIL of it) */
+function rnInit(agents, HHON){  /* who owns: the wealthiest households at the start, per adult */
+  RNS = {a:{}, sub:0, fg:0, n:0, Y:[]}; var U = hlUnits(agents, HHON).map(function(u){ var w = 0; u.a.forEach(function(a){ w += a.wealth; }); return {u:u, w:w}; }).sort(function(x, y){ return y.w - x.w; }), k = Math.round(RNT.own*U.length);
+  U.forEach(function(x, i){ x.u.a.forEach(function(a){ a._rnOwn = i < k; }); }); }
+function rnOwnCut(a, h, p){ return RNT && a._rnOwn && !(p.pth && a.inPTH) ? h - rnH(h) : 0; }  /* an owner's housing share less the extra rise */
+function pthCutF(h, m){  /* PTH's cut, as a share of the basket: 35% of housing (after PTF's rate m), or the first-year rent held */
+  var K = POS && POS.K; if (!K || K.r === undefined) return PTH_HOUSING_CUT*sxH(h)*m;
+  var u = rnH(h)*CFG.PTFS_UTIL, c = PTH_HOUSING_CUT*m; return c*u + (h - u)*(1 - (1 - c)*K.r); }
+function rnHeld(a, HHA, p){  /* the share of the adult's basket, at market prices, that is bought at held prices */
+  var K = POS && POS.K, H = PTF_OPS && PTF_OPS.hold; if (!K || !H) return 0; var s = ptfsShares(a, HHA), o = (H.e ? s.f + rnH(s.h)*CFG.PTFS_UTIL + s.t*K.w : 0) + (H.x ? (HLS && HLS.planOn ? 0 : s.m) + s.k : 0);
+  return (p.ptf && (a.inPTF || PAS) ? paW(a)*o : 0) + (H.r && p.pth && a.inPTH ? s.h - rnH(s.h)*CFG.PTFS_UTIL : 0); }
+function rnPaid(a, yr, q, L, hd){ var y = RNS.Y[yr] = RNS.Y[yr] || {L:0, A:[0, 0, 0], H:[0, 0, 0], O:[0, 0, 0]}; y.L = L; [y.A, a._rnP ? y.H : y.O].forEach(function(v){ v[0]++; v[1] += q; v[2] += hd; }); }
+function rnAcc(u, f0, C, Y, BU){  /* a household's year, from moYear */
+  var A = RNS.a, n = u.a.length, nk = u.kids.length, hs = 0, add = function(k, v){ A[k] = (A[k] || 0) + v; }, g = u.a[0]._rnP ? 'H' : 'O'; u.a.forEach(function(a){ hs += a._rnHs || 0; });
+  var b = Y + BU > 0 ? hs/(Y + BU) : 1, o = b > 0.5 ? 1 : 0; add('n', n); add('k', nk); add('n' + g, n); if (b > 0.3) add('B30', n); add('B50', n*o); add('KB50', nk*o); add('B50' + g, n*o); add('F0' + g, n*f0/12); add('P0' + g, C > Y ? n : 0); }
+function rnRes(out){ var A = RNS ? RNS.a : {}, pc = function(x, d){ return d > 0 ? (x || 0)/d*100 : 0; }, N = Math.max(1, A.n || 0);
+  ['B30', 'B50'].forEach(function(k){ out['rn' + k] = pc(A[k], A.n); }); out.rnKB50 = pc(A.KB50, A.k); ['H', 'O'].forEach(function(g){ ['B50', 'F0', 'P0'].forEach(function(k){ out['rn' + k + g] = pc(A[k + g], A['n' + g]); }); });
+  out.rnN = pc(A.nH, A.n); out.rnSub = RNS ? RNS.sub/N : 0; out.rnFg = RNS ? RNS.fg/N : 0; out.rnMk = HCAP && HCS && RNS && RNS.n ? HCS.mSum/RNS.n*100 : 0;
+  var W = RNS ? RNS.Y : [], T = W.length - 1, up = function(x){ return T > 0 && x > 0 ? (Math.pow(x, 1/T) - 1)*100 : 0; }; out.rnUpM = T > 0 ? up(W[T].L/W[0].L) : 0;
+  [['', 'A'], ['H', 'H'], ['O', 'O']].forEach(function(k){ var a = T > 0 ? W[0][k[1]] : [0], b = T > 0 ? W[T][k[1]] : [0], ok = a[0] > 0 && b[0] > 0; out['rnUp' + k[0]] = ok ? up(W[T].L*b[1]/b[0]/(W[0].L*a[1]/a[0])) : 0; out['rnHd' + k[0]] = ok ? b[2]/b[0]*100 : 0; }); return out; }
 /* Dec 28, 2026 (research-update prereg/2026-12-lagging-pay.md): MONTHS INSIDE THE YEAR, row option mo (off: null, nothing below runs). The engine steps in years, and
  * pay and payments move with that year's prices; so nothing in it could show a household squeezed while prices have risen and its income has not. With mo:
  *  prices rise month by month on the line through the engine's yearly levels (year t's level at mid-year; the year's twelve months average to that level);
@@ -5842,7 +5887,8 @@ function moPayF(a, i, yr){ /* the adult's pay over what it would be if it follow
 function moSwing(a, seed, yr){ if (!(MON.sw > 0)) return a._moS; var c = Math.sqrt(Math.log(1 + MON.sw*MON.sw)), v = [], s = 0, m; for (m = 0; m < 12; m++){ v[m] = a._moS[m]*Math.exp(c*normInv(hlU(seed, a._moId, yr, 200 + m))); s += v[m]/12; } for (m = 0; m < 12; m++) v[m] /= s; return v; }
 function moHeld(a, HHA, p){ /* the share of the basket paid at posted (held) prices, which do not move inside the year */
   if (!(POS && POS.K && p.ptf)) return 0; var s = ptfsShares(a, HHA), K = POS.K, pr = poPrice(), g = p.szh && !pr ? (0.12 + p.szhCoh*0.04)/0.12 : 1, eF = pr ? 1/poCost('f') : poEps(poTZ(paZ(a))), eU = pr ? 1/poCost('u') : CFG.PTFS_EPS_UTIL, o = pr ? 0 : PTFS.other*g;
-  return PTF_OPS.hold.h*paW(a)*(s.f*(1 - g*(1 - 1/eF))*K.f + s.h*CFG.PTFS_UTIL*(1 - g*(1 - 1/eU))*K.u + s.t*K.w*(1 - o)*K.t); }
+  var v = PTF_OPS.hold.h*paW(a)*((PTF_OPS.hold.e ? s.f*(1 - g*(1 - 1/eF))*K.f + rnH(s.h)*CFG.PTFS_UTIL*(1 - g*(1 - 1/eU))*K.u + s.t*K.w*(1 - o)*K.t : 0) + (K.m === undefined ? 0 : ((HLS && HLS.planOn ? 0 : s.m)*K.m + s.k*K.c)*(1 - o)));
+  return K.r !== undefined && p.pth && a.inPTH ? v + PTF_OPS.hold.h*(s.h - rnH(s.h)*CFG.PTFS_UTIL)*(1 - PTH_HOUSING_CUT)*K.r : v; }
 function moYear(agents, yr, T, seed, HHON){ /* after the year is settled (the spending cut and pooling done): the household's twelve months */
   var S = MOS, G = S.G, idx = S.P[yr], A = S.a, add = function(k, v){ A[k] = (A[k] || 0) + v; };
   hlUnits(agents, HHON).forEach(function(u){ var n = u.a.length, nk = u.kids.length, C = 0, K = 0, BU = 0, H = 0, R = 0, cut = 0, L = 0, dv = 0, E = [], m, Y = 0;
@@ -5858,6 +5904,7 @@ function moYear(agents, yr, T, seed, HHON){ /* after the year is settled (the sp
     if (!isFinite(bw)){ bw = 365; pw = 365; }
     add('n', n); add('F0', n*f0/12); add('F0Y', f0 > 0 ? n : 0); if (yr === T - 1){ add('nE', n); add('F0E', n*f0/12); } add('B30', n*b30/12); add('B30W', bw < 30 ? n : 0); add('BW', n*Math.min(365, bw)); add('P30W', pw < 30 ? n : 0);
     add('Int', int/idx); add('Y', Y/idx); add('Bo', bo ? n : 0); add('Un', un/idx); add('k', nk); add('KF0', nk*f0/12); add('KB30W', bw < 30 ? nk : 0);
+    if (RNT && RNS) rnAcc(u, f0, C, Y, BU);
     u.a.forEach(function(a){ a._moInt = MON.int ? int/n : 0; a._mo = null; }); }); }
 function moRes(out){ var A = MOS ? MOS.a : {}, n = Math.max(1, A.n || 0), k = Math.max(1, A.k || 0), pc = function(x, d){ return (x || 0)/d*100; };
   out.moF0 = pc(A.F0, n); out.moF0Y = pc(A.F0Y, n); out.moF0E = pc(A.F0E, Math.max(1, A.nE || 0)); out.moB30 = pc(A.B30, n); out.moB30W = pc(A.B30W, n); out.moBW = (A.BW || 0)/n; out.moP30W = pc(A.P30W, n);
@@ -5894,10 +5941,10 @@ function poFree(a, M, cfP, fS, hS, p){ /* the part of the adult's PTF cut that c
   var cut = M*(1 - cfP); if (PTF_OPS.cost === 'hub' || poPrice()) return cut;
   if (LDS && LEND.ch > 0){ var x = ldChW(a), fu = hS*CFG.LEND_ELEC*x, fr = Math.max(0, Math.min(cut, M*(fS*poForg('f') + hS*poForg('u'))*paW(a) + M*fu*poForg('u')));  /* S94: the chartered part's free part reads the same share */
     a._chS = x > 0 ? Math.max(0, M*fu*(CFG.PTFS_UTIL*poCutParts(PAS.z[paZ(a)], poTZ(paZ(a)), p)[1] - poForg('u'))) : 0; return fr; }  /* chSub: the chartered part's cut less its free part */
-  return Math.max(0, Math.min(cut, M*(fS*poForg('f') + hS*poForg('u'))*paW(a))); }
+  return Math.max(0, Math.min(cut, M*(fS*poForg('f') + rnH(hS)*poForg('u'))*paW(a))); }
 function poPtfsCut(a, HHA, p, quiet, full, pct){ /* ptfsCut under PTF_OPS: the Hub's epsilon by the test's share (step or smooth), or prices at running cost */
   var s = ptfsShares(a, HHA), pr = poPrice(), eF = pr ? 1/Math.min(1, Math.max(1e-9, poCost('f'))) : poEps(poTZ(paZ(a))), eU = pr ? 1/Math.min(1, Math.max(1e-9, poCost('u'))) : CFG.PTFS_EPS_UTIL, o = pr ? 0 : PTFS.other;
-  var c = (PRICE && PRICE.sxF ? sxPtf(s.f, s.h, eF, eU) : s.f*(1 - 1/eF) + s.h*CFG.PTFS_UTIL*(1 - 1/eU)) + (s.t + (HLS && HLS.planOn ? 0 : s.m) + s.k)*o; if (p.szh && !pr) c *= (0.12 + p.szhCoh*0.04)/0.12;
+  var c = (PRICE && PRICE.sxF ? sxPtf(s.f, s.h, eF, eU) : s.f*(1 - 1/eF) + rnH(s.h)*CFG.PTFS_UTIL*(1 - 1/eU)) + (s.t + (HLS && HLS.planOn ? 0 : s.m) + s.k)*o; if (p.szh && !pr) c *= (0.12 + p.szhCoh*0.04)/0.12;
   if (POS.K && !pct){ var hg = p.szh ? (0.12 + p.szhCoh*0.04)/0.12 : 1; c = phCut(s, hg*(1 - 1/eF), hg*(1 - 1/eU), hg*o); }  /* held prices (pct: the percentage discount alone) */
   if (!full) c = paW(a)*Math.min(0.95, c); if (!full && LDS && LEND.ch > 0) c += ldChCut(a, s, p);  /* S94: charters of public operators (electricity) */
   if (PFS && !quiet){ PFS.cut += c; PFS.cn++; POS.eN += paW(a)*eF; POS.eD += paW(a); } return Math.min(0.95, c); }
@@ -6568,7 +6615,8 @@ function tbAccount(a, y, yr, mlc, cf, cfPreCCO, costUSD, E, tbG, tbPT){
   var spCut = a._spCutY || 0, buR = Math.max(0, mlc*(cfPreCCO - cf) - tbG - spCut); if (SLS) a._slBU = buR;  /* S82: BU spent at face value, for the 'bu' sharing rule */  /* plan step 1 (d105): the split's price cut is conversion premium, not BU relief */
   if (a._csFree){ C.cutFree += a._csFree; a._csFree = 0; }  /* plan step 5 */
   if (POS && a._poS !== undefined){ POS.sub += a._poS/idx; POS.fr += a._poF/idx; a._poS = undefined; if (POS.K){ C.hold = (C.hold || 0) + a._poH; a._poH = 0; } if (LDS && a._chS){ LDS.ch += a._chS/idx; a._chS = 0; } }  /* S94: chSub */  /* S62: the PTF subsidy and the free part (year-0 dollars, as cost) */
-  C.bu += buR; C.conv += conv + spCut; if (a._pdM){ if (OHS && OHS.bk) OHS.cur.pd += a._pdM; C.convM += a._pdM; if (LVS) LVS.pjM += a._pdM; a._pdM = 0; }  /* plan step 2: matched project output */ C.pjg += a.yrPjGift || 0; a.yrPjGift = 0; C.cutPT += tbPT; C.cutG += tbG; C.pthLiq += a._tbPthNow || 0;
+  C.bu += buR; C.conv += conv + spCut; if (a._pdM){ if (OHS && OHS.bk) OHS.cur.pd += a._pdM; C.convM += a._pdM; if (LVS) LVS.pjM += a._pdM; a._pdM = 0; }  /* plan step 2: matched project output */ C.pjg += a.yrPjGift || 0; a.yrPjGift = 0; C.cutPT += tbPT; C.cutG += tbG; if (a._rnHp !== undefined){ C.hold = (C.hold || 0) + a._rnHp; C.cutPT -= a._rnFg; if (RNS){ RNS.sub += a._rnHp/idx; RNS.fg += a._rnFg/idx; } a._rnHp = undefined; }  /* held rent */
+  if (HCAP && HCAP.even && HCS && a._rnCh > 0) HCS.hb += a._rnCh*(buR + conv + spCut + a.yrTbCash - (SNET && SNS && a._snB ? a._snB : 0));  /* hc.even */  C.pthLiq += a._tbPthNow || 0;
   /* Session 7 (A5 targeting share): program dollars this agent received this year (cash, the endowment's annuity value, BU relief,
    * conversion, price-cut dollars, PTH liquid appreciation; not capital), and the part that closes the agent's shortfall before
    * transfers: the gross basket less wage earnings. Reporting only. */
@@ -6616,7 +6664,7 @@ function runYear(agentSet,yr,p,recSt){
   var totalBU=0,totalConversion=0;recSt=recSt||{active:false,incomeMultiplier:1.0,yearsLeft:0};
   if(AGE&&AGS&&yr>0)ageYear(agentSet,yr,p);  // v5.2 step 4: deaths, new adults, a year older (own random stream)
   if(ACCT)acctYearStart(agentSet,yr);  // v5.3 B2: the accounting check (off by default; no RNG, nothing any rule reads)
-  var HHON=!!HOUSEHOLDS&&!!HHS&&(CONVERSION_MODEL==='framework'||!p.ccoOn),HHPOOL=HHON&&HOUSEHOLDS.pool!=='individual';if(HHON)hhYear(agentSet);  // v5.3 B3: households (no RNG)
+  var HHON=!!HOUSEHOLDS&&!!HHS&&(CONVERSION_MODEL==='framework'||!p.ccoOn),HHPOOL=HHON&&HOUSEHOLDS.pool!=='individual';if(HHON)hhYear(agentSet);if(RNT){if(yr===0||!RNS)rnInit(agentSet,HHON);RNS.n++;}  // v5.3 B3: households (no RNG)
   var pthApprBonus=p.szh?p.szhCoh*0.01:0;
   var szhThetaVal=p.szh?szhTheta(p.szhCoh):0;
   if(PAS)paYear(agentSet,yr,p);  // S55 open access: this year's PTF shares of essential sales (part 2: grown), before any test reads them
@@ -6735,7 +6783,7 @@ function runYear(agentSet,yr,p,recSt){
       var jnF=CFG.BASKET.food*(PRICE?PRICE.comp.food/PRICE.bIdx:1),jnH=CFG.BASKET.housing*(PRICE?PRICE.comp.housing/PRICE.bIdx:1),jnRs=PTH_MODE!=='basket'||DISC_BASE!=='basket';
       agentSet.forEach(function(a){var jHH=HHON&&a._hh&&!a._hh.single,ef=jHH?a._hhE:jnE,u=1,jF=jHH?a._hhFd:jnF,jH=jHH?a._hhH:jnH,jM=jHH?jnM*a._hhF:jnM,jB=jHH?buEff*a._hhBU:buEff;if(a._inel){a.inCCO=false;return;}if(a._ret&&AGE&&AGE.ret==='none'){a.inCCO=false;return;}/* S6: not eligible (C22.u) */ /* v5.2 step 4: under 'none' a retiree is outside the programme */  /* v5.3 B3: a household member's share of the household's essentials and BU */
         if(p.ptf&&(a.inPTF||PAS)){if(PTFS){var jnC=1-ptfsCut(a,jHH,p,true);ef=ef*jnC;if(jnRs)u=jnC;}else if(PTF_MODE==='shipped'){ef=ef*(1-(p.szh?0.12+p.szhCoh*0.04:0.12));if(jnRs)u=1-(p.szh?0.12+p.szhCoh*0.04:0.12);}else ef=ef-PTF_FOOD_CUT[PTF_MODE]*jF;}
-        if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')ef-=PTH_HOUSING_CUT*sxH(jH)*u;else ef*=0.65;}
+        if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')ef-=pthCutF(jH,u);else ef*=0.65;}if(RNT)ef-=rnOwnCut(a,jH,p);
         var use=Math.min(12*jB,jM*ef),cost=(JOIN.cost==='none'||(C22&&C22.auto))?0:12*p.bu*(typeof a.uCCO==='number'?a.uCCO:1)/Math.max(1e-9,p.partRate)*(JOIN.cost==='nominal'?1:jnIdx),want=p.bu>0&&use>=cost;if(LVS&&LVS.jn==='conv'&&p.bu>0&&cost>0){var lvX=lvConvX(a,p,jnIdx,clPCB(a)),lvK=cost/(12*p.bu*(JOIN.cost==='nominal'?1:jnIdx));want=use+lvX[0]>=cost+lvX[1]*lvK;}  /* S54: joining sees the expected conversion income after tax (o.lv.jn 'conv') */
         if(a.inCCO&&!want&&yr-a._jnY>=JOIN.stay){a.inCCO=false;a._jnY=yr;jnL++;}
         else if(!a.inCCO&&want){a.inCCO=true;a._jnY=yr;jnJ++;}});if(HHON)hhSync('cco');}  // v5.3 B3: partners follow the first adult
@@ -6854,10 +6902,10 @@ function runYear(agentSet,yr,p,recSt){
       var sHH=HHON&&a._hh&&!a._hh.single,sE=sHH?a._hhE:eShareCur,sF=sHH?a._hhFd:fShareCur,sH=sHH?a._hhH:hShareCur,sM=sHH?spMlc*a._hhF:spMlc;  // v5.3 B3: a household member's share of the household's essentials
       if(isC){var ef=sE,u=1;
         if(p.ptf&&(a.inPTF||PAS)){if(PTFS){var spC=1-ptfsCut(a,sHH,p,true,spPw);ef=ef*spC;if(rsAlt)u=spC;}else if(PTF_MODE==='shipped'){ef=ef*(1-(p.szh?0.12+p.szhCoh*0.04:0.12));if(rsAlt)u=1-(p.szh?0.12+p.szhCoh*0.04:0.12);}else ef=ef-PTF_FOOD_CUT[PTF_MODE]*sF;}
-        if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')ef-=PTH_HOUSING_CUT*sxH(sH)*u;else ef*=0.65;}
+        if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')ef-=pthCutF(sH,u);else ef*=0.65;}
         if(SURP_CUT_MARKUP&&bp&&HCAP&&HCS&&hcM>0&&!(p.pth&&a.inPTH))ef+=hcM*sH;  // v5.3 B2: the bill the cut is applied to (the agent loop adds hcX to a BU customer's essentials)
         e=sM*ef;if(SURP.bu==='cash'&&bp)e=Math.max(0,e-Math.min(12*(sHH?buEff*a._hhBU:buEff),e));if(spPw)e*=paW(a);}  // S55: the share of the essentials bought at PTF prices
-      if(spVOn){var vBu=PAS?(bp?Math.max(0,a._spBU||0)*(1-paW(a)):0):(bp&&!(p.ptf&&a.inPTF))?Math.max(0,a._spBU||0):0,vE=0;if(vBu>0){vE=sE;if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')vE-=PTH_HOUSING_CUT*sH;else vE*=0.65;}vE*=sM;if(PAS)vE*=1-paW(a);}a._spVw=vBu;a._spVE=vE;spVSum+=vBu;}  // S55: under open access, the BU and essentials outside the PTFs
+      if(spVOn){var vBu=PAS?(bp?Math.max(0,a._spBU||0)*(1-paW(a)):0):(bp&&!(p.ptf&&a.inPTF))?Math.max(0,a._spBU||0):0,vE=0;if(vBu>0){vE=sE;if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')vE-=POS&&POS.K&&POS.K.r!==undefined?pthCutF(sH,1):PTH_HOUSING_CUT*sH;else vE*=0.65;}vE*=sM;if(PAS)vE*=1-paW(a);}a._spVw=vBu;a._spVE=vE;spVSum+=vBu;}  // S55: under open access, the BU and essentials outside the PTFs
       a._spE=e;a._spPw=spPw;a._spCutY=0;a._spPay=0;a._spOwn=0;a._spBU=0;a._spWk=!!a._esWk&&(SURP.wk!=='espPart'||!!(p.ccoOn&&a.inCCO));
       spSum+=e;if(a._spWk)spWW+=Math.max(0,a._fwW||0);spWO+=spBase(a);
     });
@@ -6900,7 +6948,8 @@ function runYear(agentSet,yr,p,recSt){
     if(GATE_CURRENT&&FWON&&p.ccoOn&&a.inCCO&&p.bu>0&&!PATHWAY_OFF.relief){  // audit V5-02: the framework BLEI gate reads THIS year's BU spend, not last year's (same expression as fwB0 below)
       var gEss=eSA;
       if(p.ptf&&(a.inPTF||PAS))gEss=PTFS?gEss*(1-ptfsCut(a,HHA,p,true)):PTF_MODE==='shipped'?gEss*(1-(p.szh?0.12+p.szhCoh*0.04:0.12)):gEss-PTF_FOOD_CUT[PTF_MODE]*fSA;
-      if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')gEss-=PTH_HOUSING_CUT*sxH(hSA)*(rsAlt&&p.ptf&&(a.inPTF||PAS)&&(PTFS||PTF_MODE==='shipped')?(PTFS?1-ptfsCut(a,HHA,p,true):1-(p.szh?0.12+p.szhCoh*0.04:0.12)):1);else gEss*=0.65;}
+      if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')gEss-=pthCutF(hSA,rsAlt&&p.ptf&&(a.inPTF||PAS)&&(PTFS||PTF_MODE==='shipped')?(PTFS?1-ptfsCut(a,HHA,p,true):1-(p.szh?0.12+p.szhCoh*0.04:0.12)):1);else gEss*=0.65;}
+      if(RNT)gEss-=rnOwnCut(a,hSA,p);
       var gCost=CFG.LIVING_WAGE_ANNUAL*oIdx;if(PRICE)gCost*=PRICE.bIdx;if(HHA)gCost*=a._hhF;
       a._fwBUm=Math.min(12*buA,gCost*gEss)/12;
     }
@@ -6934,13 +6983,14 @@ function runYear(agentSet,yr,p,recSt){
     } else {  // session 5 (d4/d5): the same chain with PTH_MODE and DISC_BASE (harness-only)
     if(p.ptf&&(a.inPTF||PAS)){if(PTFS){rsPtfU=1-ptfsCut(a,HHA,p);cf=discMul(cf,rsPtfU);}else if(PTF_MODE==='shipped'){rsPtfU=1-(p.szh?0.12+p.szhCoh*0.04:0.12);cf=discMul(cf,rsPtfU);}else cf-=PTF_FOOD_CUT[PTF_MODE]*fSA;}
     var cfPTF=cf;
-    if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')cf-=PTH_HOUSING_CUT*sxH(hSA)*rsPtfU;else cf=discMul(cf,0.65);}
+    if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')cf-=pthCutF(hSA,rsPtfU);else cf=discMul(cf,0.65);}
     var cfPreCCO=cf;
     if(p.ccoOn&&a.inCCO&&p.bu>0){if(!PATHWAY_OFF.relief&&!FWON){cf=discMul(cf,ccoReliefF);rsRel=ccoReliefF;}}
     else if(emergLine>=0&&p.ccoOn&&p.bu>0&&!a.inCCO&&!a._inel&&typeof a.uCCO==='number'&&a.uCCO<emergLine){cf=discMul(cf,ccoReliefF);rsRel=ccoReliefF;emergN++;}
     }
     var lvRcT=!!(LVS&&LVS.rc&&FWON&&p.ccoOn&&a.inCCO&&p.bu>0&&!(p.pth&&a.inPTH)),lvRc=lvRcT&&PRICE&&PRICE.comp.housing>PRICE.comp.other?hSA*(1-PRICE.comp.other/PRICE.comp.housing):0;if(lvRc>0){cf-=lvRc;cfPreCCO-=lvRc;}  // S54: a BU tenant's rent rises no faster than the general price level (o.lv.rc; landlords bear it, not programme cost)
-    var hcOn=!lvRcT&&!!(HCAP&&HCS&&!(p.pth&&a.inPTH)&&(HCAP.all||(FWON&&p.ccoOn&&a.inCCO&&p.bu>0&&!PATHWAY_OFF.relief))),hcX=hcOn&&hcM>0?hcM*hSA:0,hcDone=false;  // v5.2 step 7: whose rent is marked up, and by how much (a share of the basket)
+    var rnO=RNT?rnOwnCut(a,hSA,p):0;if(rnO>0){cf-=rnO;cfPreCCO-=rnO;}  // rn: an owner does not face the extra rise in rents
+    var hcOn=!lvRcT&&!!(HCAP&&HCS&&!(p.pth&&a.inPTH)&&!(RNT&&a._rnOwn)&&(HCAP.all||(FWON&&p.ccoOn&&a.inCCO&&p.bu>0&&!PATHWAY_OFF.relief))),hcX=hcOn&&hcM>0?hcM*hSA:0,hcDone=false;  // v5.2 step 7: whose rent is marked up, and by how much (a share of the basket)
     var mainLoopCostUSD=CFG.LIVING_WAGE_ANNUAL*oIdx;
     if(PRICE)mainLoopCostUSD*=PRICE.bIdx;  // session 2: endogenous basket index
     if(HHA)mainLoopCostUSD*=a._hhF;  // v5.3 B3: this adult's share of the household's needs at the household's own prices
@@ -6951,8 +7001,8 @@ function runYear(agentSet,yr,p,recSt){
     if(FWON&&p.ccoOn&&a.inCCO&&p.bu>0&&!PATHWAY_OFF.relief){  // session 2, N3/N4: BU buy essentials at the agent's own prices, up to 12 x BU a year
       var essF=eSA;
       if(p.ptf&&(a.inPTF||PAS))essF=PTFS?essF*(1-ptfsCut(a,HHA,p,true)):PTF_MODE==='shipped'?essF*(1-(p.szh?0.12+p.szhCoh*0.04:0.12)):essF-PTF_FOOD_CUT[PTF_MODE]*fSA;
-      if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')essF-=PTH_HOUSING_CUT*sxH(hSA)*rsPtfU;else essF*=0.65;}  // session 5 (d4)
-      if(hcX>0)essF+=hcX;if(lvRc>0)essF-=lvRc;  // v5.2 step 7: BU pay the marked-up rent
+      if(p.pth&&a.inPTH&&!PATHWAY_OFF.pthCost){if(PTH_MODE==='housing')essF-=pthCutF(hSA,rsPtfU);else essF*=0.65;}  // session 5 (d4)
+      if(hcX>0)essF+=hcX;if(lvRc>0)essF-=lvRc;if(rnO>0)essF-=rnO;  // v5.2 step 7: BU pay the marked-up rent
       var fwBudget=12*buA,fwB=Math.min(fwBudget,mainLoopCostUSD*essF),spC=0,fwB0=fwB;if(tbY)TB.cur.buIss+=fwBudget;if(EDCS)a._edcBU=fwBudget;if(HEALTH)a._hlBU=fwBudget;  // plan step 3: BU the Source issues (reporting)
       if(SPON&&a._spE>0&&spDelta>0){var spE=mainLoopCostUSD*essF;  // plan step 1 (d99): the cut lowers essentials; BU buy the discounted essentials first
         if(SURP.bu==='cash')spC=a._spPw?spDelta*a._spE:spDelta*Math.max(0,spE-fwB);else{spC=a._spPw?spDelta*a._spE:spDelta*spE;fwB=Math.min(fwBudget,spE-spC);}  // S55: under open access the cut is on what is bought at PTFs (the split's own figure)
@@ -6963,7 +7013,7 @@ function runYear(agentSet,yr,p,recSt){
         if(vG>0&&vR>0){var vN=vR/(1+vG),vC=fwBudget>=vN?vR-vN:vG*fwBudget,vB=fwB;spC+=vC;fwB=Math.min(fwBudget,mainLoopCostUSD*essF-spC);a._spCutY=spC;SPS.carryV-=vC;
           var vY=SPS.y[yr];vY.cut+=vC;vY.cutV+=vC;vY.freed+=vB-fwB;SPS.acc.cut+=vC/spIdx;SPS.acc.cutP+=vC/spIdx;SPS.acc.cutV=(SPS.acc.cutV||0)+vC/spIdx;SPS.acc.freed+=(vB-fwB)/spIdx;SPS.acc.cash+=(vC-(vB-fwB))/spIdx;}}
       var fwLeft=fwBudget-fwB;
-      if(HCAP&&HCS&&!(p.pth&&a.inPTH)&&fwB>0)HCS.hb+=fwB*Math.min(1,(hSA+hcX)/Math.max(1e-9,essF));  // v5.2 step 7: BU spent on rent outside PTH (at shares of the essentials they buy)
+      if(HCAP&&HCS&&!HCAP.even&&!(p.pth&&a.inPTH)&&!(RNT&&a._rnOwn)&&fwB>0)HCS.hb+=fwB*Math.min(1,(hSA+hcX)/Math.max(1e-9,essF));  // v5.2 step 7: BU spent on rent outside PTH (at shares of the essentials they buy)
       cf=cfPreCCO+hcX-fwB/mainLoopCostUSD;hcDone=true;if(spC)cf-=spC/mainLoopCostUSD;a._fwBUm=fwB0/12;if(SXS)a._sxBU=fwB;  // S47: BU spent (reporting only)  // the neutral BLEI gate counts the BU that would be spent without the cut (no price cut enters it)
       if(SPON){a._spBU=fwB;if(PAS)FWS.next.bizBUptf=(FWS.next.bizBUptf||0)+fwB*paW(a);else if(p.ptf&&a.inPTF)FWS.next.bizBUptf=(FWS.next.bizBUptf||0)+fwB;}  // S55: under open access, the zone's share of every holder's BU  // plan step 1: BU accepted by PTFs (PTF members' purchases)
       if(SPON&&PJON)SPS.y[yr].pjFreed+=(fwB0-fwB)*PROJ.share;
@@ -6981,7 +7031,9 @@ function runYear(agentSet,yr,p,recSt){
     if(HEALTH&&OHS&&a._ohH===0&&OHS.O.f==='jobs')a._hlOut=1;  // S85: displaced for good: no employer cover
     if(dsOn)annualWageUSD*=1-Math.min(52,DIS.weeks)/52;  // v5.4 item 5: weeks of work lost to the disaster  // v5.2 step 4: a retiree earns no wage  // v5.2 step 6: mlNT = 0 unless the spending layer fills normal-times slack
     var tbG=0,tbPT=0;if(tbY&&POS&&p.ptf){a._csFree=poFree(a,mainLoopCostUSD,cfPTF,fSA,hSA,p);a._csFreeY=a._csFree;a._poS=Math.max(0,mainLoopCostUSD*(1-cfPTF)-a._csFree);a._poF=a._csFree;if(POS.K){var phX=Math.max(0,1-cfPTF-poPtfsCut(a,HHA,p,true,false,true));a._poH=Math.min(a._poS,mainLoopCostUSD*phX);POS.hc+=phX;POS.hn++;}}else if(tbY&&COST&&p.ptf&&(a.inPTF||PAS)){a._csFree=Math.min(mainLoopCostUSD*(1-cfPTF),PAS?mainLoopCostUSD*(fSA*COST.food+hSA*COST.util)*paW(a):mainLoopCostUSD*(fSA*COST.food+hSA*COST.util));a._csFreeY=a._csFree;}  // S55: under open access, on the share bought at PTFs  // plan step 5: the PTF discount a PTF funds from forgone profit (accounting only)
-    if(tbY){tbPT=mainLoopCostUSD*(1-cfPreCCO);if(lvRc>0)tbPT-=mainLoopCostUSD*lvRc;if(p.tb.groc&&a._tbU<p.tb.groc.cover)tbG=mainLoopCostUSD*p.tb.groc.cut*(fSA+(p.tb.groc.housing?hSA:0));}  // session 11: X-Cents Power of 1 on housing too (groc.housing)  // session 6: PTF/PTH price-cut dollars; public-grocery cut on the food component
+    if(tbY){tbPT=mainLoopCostUSD*(1-cfPreCCO);if(lvRc>0)tbPT-=mainLoopCostUSD*lvRc;if(rnO>0)tbPT-=mainLoopCostUSD*rnO;if(p.tb.groc&&a._tbU<p.tb.groc.cover)tbG=mainLoopCostUSD*p.tb.groc.cut*(fSA+(p.tb.groc.housing?hSA:0));}  // session 11: X-Cents Power of 1 on housing too (groc.housing)  // session 6: PTF/PTH price-cut dollars; public-grocery cut on the food component
+    if(tbY&&RNT&&RNS){a._rnP=!!(p.pth&&a.inPTH);a._rnHs=mainLoopCostUSD*(hSA+hcX-rnO-(a._rnP?pthCutF(hSA,rsPtfU):0));a._rnCh=hcOn?hSA:0;rnPaid(a,yr,cfPreCCO+hcX,oIdx*(PRICE?PRICE.bIdx:1),rnHeld(a,HHA,p));}  // rn: what the adult's housing costs (rent and utilities, before PTF's utilities cut and Basic Units)
+    if(tbY&&POS&&POS.K&&POS.K.r!==undefined&&p.pth&&a.inPTH){var rnG=mainLoopCostUSD*(pthCutF(hSA,rsPtfU)-PTH_HOUSING_CUT*hSA*rsPtfU);a._rnFg=(1-PTF_OPS.hold.rs)*rnG;a._rnHp=rnG-a._rnFg;}  // held rent: the gap over today's discount, paid by the programme (rs) or forgone by the trust
     if(LABOR){  // session 4 (A3): the labor-supply response replaces this year's wage earnings (no RNG)
       var lbE0=annualWageUSD,lbBU=0,lbR=0,lbC=a._labC||0,lbU=p.ubi||0;
       if(p.ccoOn&&a.inCCO&&p.bu>0&&!PATHWAY_OFF.relief){if(FWON){lbBU=fwB;lbR=fwLeft;}else lbBU=mainLoopCostUSD*(cfPreCCO-cf);}
@@ -7154,7 +7206,7 @@ function runYear(agentSet,yr,p,recSt){
       if(tbY)a._tbPthNow=appr*lqs;  // session 6
       if(LEDGER){ledAdd(yr,'pthEquityContrib',equityContrib);ledAdd(yr,'pthAppr',appr);ledAdd(yr,'pthApprLiquid',appr*lqs);}  // A1 ledger
       if(ACCT){a._acPc=equityContrib;a._acPa=appr;a._acPl=appr*lqs;}  // v5.3 B2
-      if(pbS){var pbR=hSA*(FX&&FX.hb?mainLoopCostUSD:dcA),pbI=((1+CFG.PTHB_RREAL)*(1+PBS.pi)-1)*pbS.D,pbU=CFG.PTHB_UPK*(1-CFG.PTHB_LAND)*pbV0,pbT=CFG.PTHB_TAX*pbV0,pbL=appr*lqs;  // v5.4 item 3: the trust's books for this home
+      if(pbS){var pbR=hSA*(FX&&FX.hb?mainLoopCostUSD:dcA)-(a._rnFg>0?a._rnFg:0),pbI=((1+CFG.PTHB_RREAL)*(1+PBS.pi)-1)*pbS.D,pbU=CFG.PTHB_UPK*(1-CFG.PTHB_LAND)*pbV0,pbT=CFG.PTHB_TAX*pbV0,pbL=appr*lqs;  // v5.4 item 3: the trust's books for this home
         pbS.D-=pbR+equityContrib-pbI-pbU-pbT-pbL;pbS.CE+=(pbVn-pbV0)+pbR-pbI-pbU-pbT-appr;pbS.V=pbVn;
         PBS.n++;if(pbR+equityContrib>=pbI-PBS.pi*(pbS.D+pbR+equityContrib-pbI-pbU-pbT-pbL)+pbU+pbT+pbL)PBS.cover++;PBS.aP+=pbV0*PBS.pi/PBS.P;PBS.aR+=pbV0*(1+PBS.pi)*CFG.PTHB_G/PBS.P;PBS.aC+=(pbVn-pbV0-appr)/PBS.P;
         if(ACCT)acctChk('pth-books',yr,(pbS.V-pbS.D)-a.acreEquity-pbS.CE,pbS.V,a._id!==undefined?a._id:null);}
@@ -7761,7 +7813,7 @@ var SPD = null, SP_PROG_OPTS = ['fin', 'a', 'aT', 'eP', 'X', 'tauMax', 'taxBase'
  * household type took the path of the row before them without it). Empty when all are off, so every key, and every run, is unchanged then; a row run
  * first in a fresh process is unchanged in any case (the cache was empty). */
 function rowKeyS93(){ var x = {};
-  if (EARN_HH) x.eh = EARN_HH; if (PRICE_RULE !== 'qt' || PR_OPTS) x.pr = [PRICE_RULE, PR_OPTS]; if (BARGAIN) x.bg = BARGAIN; if (GOV) x.gv = GOV; if (PTF_OPS) x.po = PTF_OPS; if (MON) x.mo = MON;
+  if (EARN_HH) x.eh = EARN_HH; if (PRICE_RULE !== 'qt' || PR_OPTS) x.pr = [PRICE_RULE, PR_OPTS]; if (BARGAIN) x.bg = BARGAIN; if (GOV) x.gv = GOV; if (PTF_OPS) x.po = PTF_OPS; if (MON) x.mo = MON; if (RNT) x.rn = RNT;
   return Object.keys(x).length ? '|s93' + JSON.stringify(x) : ''; }
 function tbBaseS(envP, seed, o){
   var bp = tbComp(envP, {}), oS = {};
@@ -8069,7 +8121,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
       /* d24: created money counted by one rule for every design. aT: output matched to transfer dollars (cash, BU spent at face
        * value, the endowment, capital spending); a: output matched to conversion rewards (H1); eP: price-cut efficiency. */
       /* Session 7 (d24 option b, o.buAtA): output matched at a to a converted BU's face value as well as its reward. */
-      if (C.hold){ POS.hs += C.hold/C.idx; POS.hsY = C.hold/C.idx; if (PTF_OPS.hold.fin === 'new' && (o.fin === 'source' || o.fin === 'money')){ nwH = C.hold; nwM = (PTF_OPS.hold.b === 'row' ? (o.fin === 'source' ? o.a : o.aT) : PTF_OPS.hold.b)*nwH; need -= (1 - o.eP)*nwH; } }  /* held prices: the added subsidy is new money (nwM its matched part) */
+      if (C.hold && POS){ POS.hs += C.hold/C.idx; POS.hsY = C.hold/C.idx; if (PTF_OPS.hold.fin === 'new' && (o.fin === 'source' || o.fin === 'money')){ nwH = C.hold; nwM = (PTF_OPS.hold.b === 'row' ? (o.fin === 'source' ? o.a : o.aT) : PTF_OPS.hold.b)*nwH; need -= (1 - o.eP)*nwH; } }  /* held prices: the added subsidy is new money (nwM its matched part) */
       else if (POS && POS.K) POS.hsY = 0;
       if (o.cn && o.fin === 'source'){ nwC = C.cash; need -= nwC; }  /* o.cn: the row's cash is new money at the share o.a */
       C.nwH = nwH; C.nwM = nwM; C.nwC = nwC;
@@ -8120,6 +8172,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
       CFG.BASKET_KEYS.forEach(function(k){ comp[k] = CFG.ESSENTIALS.indexOf(k) >= 0 ? PE[k]*(o.pgOnE ? PG : 1) : PG; });
       if (PRS && PRS.on) prComp(PRS, comp, PE, o.pgOnE);  /* S58: each essential at its own sector level under the capacity rule */
       if (SXp) sxApply(comp, SXp, yr + 1);  /* S52: the outside supply shock's factors for next year (only with p.sx) */
+      if (RNT) rnApply(comp, yr + 1);  /* rn: next year's rents */
       if (HXH) comp.medical *= Math.pow(1 + HXH, yr + 1);  /* S75 hx.H: next year's medical price at the era's real growth */
       PRICE.bIdx = pmBasketIdx(comp);
     }
@@ -8155,7 +8208,7 @@ function tbRunCore(p, seed, o, S, tau0, yMax){
   if (PTFS) emR = ptfsRes(emR || {});  /* v5.4 item 4 */
   if (COMM) emR = clRes(emR || {});  /* S37 */
   if (PAS) emR = paRes(emR || {});  /* S55 */
-  if (POS) emR = poRes(emR || {}, NY, L.cost/NY); if (POS && POS.K) emR = phRes(emR, NY, T);  /* S62 */ if (MON) emR = moRes(emR || {});
+  if (POS) emR = poRes(emR || {}, NY, L.cost/NY); if (POS && POS.K) emR = phRes(emR, NY, T);  /* S62 */ if (MON) emR = moRes(emR || {}); if (RNT) emR = rnRes(emR || {});
   if (LDS){ emR = ldRes(emR || {}, NY); LDS = null; }  /* S94 */
   if (FX && FX.fin) emR = finRes(emR || {}, L.fi, NY);  /* S68 */
   if (GVS){ emR = gvRes(emR || {}, GVS, NY, T); GVS = null; }  /* S72 (only with gv) */
@@ -8612,6 +8665,7 @@ function tbStudy(cfgs, N, envP, o0, lo){
       var lf0 = LF_SCOPE; if (c.lf) LF_SCOPE = Object.assign({}, LF_DEFAULTS, c.lf === true ? {} : c.lf);  /* S61: adults outside the labour force for this row (no programme rows too) */
       var ld0 = LEND; if (c.lend) LEND = ldOpts(c.lend);  /* S94: the Collectives' lending for this row (needs pa open; acts in the programme run only) */
       var mo0 = MON; MON = c.mo ? moOpts(c.mo) : null; MOS = null;  /* the months inside the year for this row (no programme rows too) */
+      var rn0 = RNT; RNT = c.rn ? rnOpts(c.rn) : null; RNS = null; if (RNT && (!MON || AGE || LEND || envP.sx)) throw new Error('rn: needs mo; not built with ageing, lend or the supply shock');  /* rents for this row (no programme rows too) */
       var po0 = PTF_OPS; if (c.po) PTF_OPS = poOpts(c.po);  /* S62: PTF realism for this row (needs pa open) */
       var oh0 = OH; if (c.oh) OH = ohOpts(c.oh);  /* S85: output per hour and automation for this row (both runs) */
       var cb0 = CB; if (c.cb) CB = cbOpts(c.cb);  /* S74: the policy-rate rule for this row (no programme rows too) */
@@ -8654,6 +8708,7 @@ function tbStudy(cfgs, N, envP, o0, lo){
         if (r.poSub !== undefined) PO_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S62 */
         if (r.phSub !== undefined) PH_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* held prices */
         if (r.moF0 !== undefined) MO_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* the months inside the year */
+        if (r.rnN !== undefined) RN_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* rents */
         if (r.stP1 !== undefined) ST74_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 */
         if (r.wgWq1 !== undefined) ST74W_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 part 3 */
         if (r.cbIy_0 !== undefined) CBY_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S74 part 3 */
@@ -8677,7 +8732,7 @@ function tbStudy(cfgs, N, envP, o0, lo){
         if (r.lfShare !== undefined) LF_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S61: adults outside the labour force (rows with lf only) */  /* S73 */
         if (r.lfOut !== undefined) LF_FLOW_KEYS.forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; });  /* S61: adults outside the labour force (rows with lf only) */
         if (r.hhPer !== undefined) HH_KEYS.concat(HH_REP_KEYS, r.hhBirthR !== undefined ? HH_LIFE_KEYS : []).forEach(function(k){ if (!out[i]._s[k]){ out[i][k] = 0; out[i]._s[k] = new Float64Array(M); } out[i][k] += r[k]/M; out[i]._s[k][sd - lo] = r[k]; }); }  /* v5.3 B3: the household reading's measures, where the row has households (B4: and children's lives, with ageing) */
-      finally { MON = mo0; MOS = null; EARN_HH = eh0; EHS = null; OH = oh0; OHS = null; CB = cb0; CBS = null; CBJ = null; CBDM = 0; RTY = null; GOV = gv0; GVS = null; PRICE_RULE = pr0[0]; PR_OPTS = pr0[1]; tbResetV54(v540); HEALTH = hl0; HLS = null; SNET = sn0; SNS = null; PREV = pv0; CONVERSION_MODEL = cm0; Object.assign(PATHWAY_OFF, pw0); tbSetG(g0); PROJ = pj0; ESP = es0; SURP = sp0; PROD = pd0; JOIN = jn0; COST = cs0; OCT = oc0; SURPLUS_CONSUMPTION_SHARE = sc0; MULT = ml0; GATE_CURRENT = gc0; SAVE = sv0; AGE = ag0; AGS = null; LATENT = lt0; HCAP = hc0; HCS = null; REVIEW = rv0; REVS = null; HOUSEHOLDS = hh0; HHS = null; BU_SCOPE = bs0; EDC_MEASURE = em0; EDCS = null; SPEND_GRADE = sg0; DEBT_READ = dr0; RETURNS = rt0; RTR = null; RTO = null; WEALTH_TAIL = wt0; WTS = null; LF_SCOPE = lf0; LFS = null; BARGAIN = bg0; BGS = null; PTF_OPS = po0; POS = null; LEND = ld0; LDS = null; DR_PL = 1; AUD = au0; FX = fx0; COMM = cl0; CMS = null; PTF_ACCESS = pa0[0]; PA = pa0[1]; PAS = null; C22 = c220; C22S = null; FBS50 = fb0; FBSS = null; lwReset(lw0); } });
+      finally { MON = mo0; MOS = null; RNT = rn0; RNS = null; EARN_HH = eh0; EHS = null; OH = oh0; OHS = null; CB = cb0; CBS = null; CBJ = null; CBDM = 0; RTY = null; GOV = gv0; GVS = null; PRICE_RULE = pr0[0]; PR_OPTS = pr0[1]; tbResetV54(v540); HEALTH = hl0; HLS = null; SNET = sn0; SNS = null; PREV = pv0; CONVERSION_MODEL = cm0; Object.assign(PATHWAY_OFF, pw0); tbSetG(g0); PROJ = pj0; ESP = es0; SURP = sp0; PROD = pd0; JOIN = jn0; COST = cs0; OCT = oc0; SURPLUS_CONSUMPTION_SHARE = sc0; MULT = ml0; GATE_CURRENT = gc0; SAVE = sv0; AGE = ag0; AGS = null; LATENT = lt0; HCAP = hc0; HCS = null; REVIEW = rv0; REVS = null; HOUSEHOLDS = hh0; HHS = null; BU_SCOPE = bs0; EDC_MEASURE = em0; EDCS = null; SPEND_GRADE = sg0; DEBT_READ = dr0; RETURNS = rt0; RTR = null; RTO = null; WEALTH_TAIL = wt0; WTS = null; LF_SCOPE = lf0; LFS = null; BARGAIN = bg0; BGS = null; PTF_OPS = po0; POS = null; LEND = ld0; LDS = null; DR_PL = 1; AUD = au0; FX = fx0; COMM = cl0; CMS = null; PTF_ACCESS = pa0[0]; PA = pa0[1]; PAS = null; C22 = c220; C22S = null; FBS50 = fb0; FBSS = null; lwReset(lw0); } });
   }
   HL_GOVREF = null;  /* session 2c */
   return out;

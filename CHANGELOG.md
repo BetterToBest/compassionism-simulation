@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Jan 1, 2027): an option for rents that outpace other prices, and for held rents
+
+No earlier figure changes; the options are off in every published run.
+- **Rents.** Until now rent moved with other prices, apart from supply limits and landlords' responses, and the price promise of the Public Trust Foundations covered food, utilities and public transportation only. With the options, market rents rise faster than other prices for the households that rent, community housing can keep its first-year rent, and landlords can raise rents in response to any programme money, cash included. New measures count households paying more than 30% and 50% of income for housing, and compare community housing with everyone else. A study of it is planned in research-update (`prereg/2027-01-held-rent.md`); there are no results yet.
+
 ## Between releases (Jan 1, 2027): held prices when pay and benefits lag behind prices
 
 The engine is unchanged and no earlier figure changes.
