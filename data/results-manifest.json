@@ -96,7 +96,9 @@
    "doi": "10.5281/zenodo.25854976",
    "url": "https://doi.org/10.5281/zenodo.25854976",
    "host": "zenodo",
-   "status": "draft, not yet published (CC BY 4.0)"
+   "status": "published Jan 1, 2027 (CC BY 4.0)",
+   "published": "2027-01-01",
+   "record_url": "https://zenodo.org/records/25854976"
   }
  },
  "folders": {
