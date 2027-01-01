@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Jan 1, 2027): held prices when pay and benefits lag behind prices
+
+The engine is unchanged and no earlier figure changes.
+- **The findings page has a section on late pay** (`dev/reports/lagging-pay.md`; plan fixed beforehand in research-update): prices rise month by month while pay and payments catch up monthly, quarterly, yearly, later still, or never. Even then the model does not show held prices protecting people better than the same money as cash. How quickly payments follow prices matters far more: quarterly rather than yearly adjustment keeps 0.2 to 0.9 points more people above the cost of living.
+
 ## Between releases (Dec 28, 2026): an option for prices that rise before pay does
 
 No earlier figure changes; the option is off in every published run.
