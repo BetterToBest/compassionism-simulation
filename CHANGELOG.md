@@ -11,7 +11,7 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 ## Between releases (Jan 2, 2027): an option for a company tax as households meet it
 
 No earlier figure changes; the option is off in every published run.
-- **Company tax.** The model has no companies. The option takes a change in the company tax that has already been divided between buyers, workers and owners, and applies it from the second year: dearer essentials, lower pay, and a one-time fall in the value of shares and private business with the income they pay. Tax money beyond today's can be returned equally to every adult. A study of it is planned in research-update (`prereg/2027-01-company-tax-households.md`); there are no results yet.
+- **Company tax.** The model has no companies. The option takes a change in the company tax that has already been divided between buyers, workers and owners, and applies it from the second year: dearer essentials, lower pay, and a one-time fall in the value of shares and private business with the income they pay. Tax money beyond today's can be returned equally to every adult. Results: `dev/reports/company-tax.md` (plan fixed beforehand in research-update, `prereg/2027-01-company-tax-households.md`). A tax of about 9% on the profit of every corporation, for today's money, is no worse for households; the same money from value added or revenue leaves slightly more children below the cost of living in the opt-in design. The division of the tax between buyers, workers and owners is an input.
 
 ## Between releases (Jan 1, 2027): an option for rents that outpace other prices, and for held rents
 
