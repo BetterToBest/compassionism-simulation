@@ -1984,7 +1984,7 @@ function rnUnitSuite(){
   var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20, inflRate:0.04});
   function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
     try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
-    finally { resetNR6(sv); tbSetG(g); RNT = null; RNS = null; POS = null; PRICE = null; REP_HOOK = null; } }
+    finally { resetNR6(sv); tbSetG(g); RNT = null; RNS = null; RETURNS = null; POS = null; PRICE = null; REP_HOOK = null; } }  /* RETURNS: a refused row throws after rt is set and leaves it on */
   function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
   function row(prog, v){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; c.au = {gate:true, sg:true, fbs:true, wOut:true}; c.mo = {w:0, b:0}; if (v.rn) c.rn = v.rn; if (v.hc) c.hc = v.hc; if (prog){ c.o = Object.assign({}, c.o, {a:1, yc:'cash', cn:true}); if (v.h) c.po = {hold:v.h}; if (v.x) c.p = Object.assign({}, c.p, {tb:{ubi:v.x}}); } return c; }
   function same(A, B){ var bad = []; Object.keys(A._s).forEach(function(k){ if (B._s[k] && !(near(A._s[k][0], B._s[k][0], 1e-9))) bad.push(k); }); return bad; }
@@ -2007,6 +2007,30 @@ function rnUnitSuite(){
   return out;
 }
 Object.assign(module.exports, { RN_KEYS, RN_DEFAULTS, rnOpts, rnUnitSuite });  /* rents */
+/* Jan 2, 2027 (research-update prereg/2027-01-company-tax-households.md): unit tests of ct (a company tax as households meet it). */
+function ctUnitSuite(){
+  var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20});
+  function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
+    try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
+    finally { resetNR6(sv); tbSetG(g); CTX = null; RETURNS = null; PRICE = null; REP_HOOK = null; } }  /* RETURNS: as in rnUnitSuite */
+  function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
+  function row(prog, v){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; if (v) c.ct = v; return c; }
+  t('ct by hand: prices rise once and stay up; shares and private business lose their part and nothing else does', function(){
+    var bad = [], c = {food:1.2, other:1}; CTX = ctOpts({px:{food:0.1}, e:0.2, b:0.1, y:2}); ctApply(c, 1); if (c.food !== 1.2) bad.push('early'); ctApply(c, 2); if (!near(c.food, 1.32) || c.other !== 1) bad.push('price');
+    var b = {r:[5, 4, 10, 20, 1], v:[5, 4, 10, 20, 1]}, L = ctOwn(b); if (!near(L, -4) || !near(b.r[2], 8) || !near(b.r[3], 18) || b.r[0] !== 5 || b.r[1] !== 4 || !near(b.v[3], 18)) bad.push('owners'); return {pass:!bad.length, detail:bad.join(', ')}; });
+  t('ct with nothing in it changes no figure of a row, with the design or without', function(){
+    var R = tbStudy([row(1), row(1, {}), row(0), row(0, {})], 1, P20, SO), d = []; [0, 2].forEach(function(i){ Object.keys(R[i]._s).forEach(function(k){ if (!Object.is(R[i]._s[k][0], R[i + 1]._s[k][0])) d.push(k); }); }); return {pass:!d.length, detail:d.slice(0, 6).join(', ')}; });
+  t('ct in a run: each part moves what it should and only that; the accounts balance, eight draws per adult-year, no draw added (probed)', function(){
+    var px = {}; CFG.BASKET_KEYS.forEach(function(k){ px[k] = 0.1; }); var V = [null, {px:px}, {w:0.1}, {e:0.2, b:0.2}, {u:1000}], L = V.map(function(v){ return row(0, v); }), R = tbStudy(L, 2, P20, SO), bad = [];
+    var x = acctDrawCheck(L.concat([row(1, {px:px, w:0.05, e:0.1, b:0.1, u:1000})]), 1, P20, SO); if (!x.pass) bad.push('accounts');
+    if (!(R[1].medWealthReal < R[0].medWealthReal && near(R[1].plv_19/R[0].plv_19, 1.1, 1e-3))) bad.push('price ' + R[1].plv_19/R[0].plv_19);
+    if (!(R[2].hrs < R[0].hrs && R[2].bNAPy > R[0].bNAPy && near(R[2].plv_19, R[0].plv_19, 1e-3))) bad.push('pay'); if (!(R[3].rtYkE < R[0].rtYkE && R[3].wtT1E < R[0].wtT1E && Math.abs(R[3].hrs - R[0].hrs) < 0.002)) bad.push('owners'); if (!(R[4].fgt2PY < R[0].fgt2PY && R[4].emp <= R[0].emp)) bad.push('cash');
+    var probe = function(c){ var v = []; REP_HOOK = function(){ v.push(RNG()); }; try { tbStudy([c], 1, P20, SO); } finally { REP_HOOK = null; } return v; }, a = probe(row(1)), b = probe(row(1, {px:px, w:0.1, e:0.1, b:0.1, u:500}));
+    if (!(a.length >= 20 && a.every(function(q, i){ return q === b[i]; }))) bad.push('draws'); return {pass:!bad.length, detail:bad.join(', ')}; });
+  t('ct: out-of-range settings are refused', function(){ var n = 0; [{w:1}, {e:2}, {b:'x'}, {u:-1}, {y:0}, {px:{bread:0.1}}, {px:{food:'x'}}].forEach(function(v){ try { ctOpts(v); } catch (e){ n++; } }); try { var c = row(0, {e:0.1}); delete c.rt; tbStudy([c], 1, P20, SO); } catch (e){ n++; } return {pass:n === 8, detail:n + ' of 8'}; });
+  return out;
+}
+Object.assign(module.exports, { CT_DEFAULTS, ctOpts, ctUnitSuite });  /* company tax */
 Object.assign(module.exports, { PO_KEYS, PO_DEFAULTS, poOpts, poEps, poCost, poForg, poUnitSuite });  /* S62 */
 /* S94 (Nov 20, 2026; research-update prereg/2026-11-s94-collectives-lending.md, checks 2-8 with Amendment 1's 3b, 4b and 6b): the Collectives' lending
  * (row option lend; index.html LEND, ldOpts, ldYear, ldCharge, ldChCut, ldRes). Harness-only; run by `unit`. */
@@ -4964,6 +4988,10 @@ if (require.main === module) {
     console.log('\n=== rnUnitSuite(): rents that outpace prices, held rent and landlords (harness-only) ===');
     RNU.forEach(function(x){ if (!x.pass) rnf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + RNU.length + ' run, ' + rnf + ' failed');
+    var CTU = ctUnitSuite(), ctf = 0;
+    console.log('\n=== ctUnitSuite(): a company tax as households meet it (harness-only) ===');
+    CTU.forEach(function(x){ if (!x.pass) ctf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
+    console.log('\n' + CTU.length + ' run, ' + ctf + ' failed');
     var CLU = clUnitSuite(), clf = 0;
     console.log('\n=== clUnitSuite(): S94, the Creative Collectives\' lending to community businesses and charters of public operators (harness-only) ===');
     CLU.forEach(function(x){ if (!x.pass) clf++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
@@ -4985,7 +5013,7 @@ if (require.main === module) {
     console.log('\n=== s85UnitSuite(): S85, output per hour and automation: the path, shorter hours, refusals, zero = identical, the identity, pairing, nesting, accounts and draws (harness-only) ===');
     S85U.forEach(function(x){ if (!x.pass) s85f++; console.log('  ' + (x.pass ? 'PASS' : 'FAIL') + '  ' + x.name + (x.detail ? '\n         ' + x.detail : '')); });
     console.log('\n' + S85U.length + ' run, ' + s85f + ' failed');
-    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || mof || rnf || s82f || s85f) process.exitCode = 1;
+    if (clf || nf || pf || lf || rf || tf || jf || ef || bf || zf || sf || pdf || srf || jnf || csf || ocf || spf || avf || pvf || v5f || mlf || awf || gcf || rpf || mxf || v52f || acf || hhf || v54f || hlf || bkf || fxf || s68f || s72f || s73f || s74f || s75f || sxf || sef || lvf || paf || lff || dmf || prf || rtf || wtf || crf || bgf || pof || mof || rnf || ctf || s82f || s85f) process.exitCode = 1;
     console.log = ulog;
     var wc = process.argv.indexOf('--write-counts') >= 0, cc = docCounts('unit', UC, wc);  /* audit E6 */
     console.log('\n' + UC + ' unit tests run in all; ' + (cc.found.length === 0 ? 'FAIL  no <!-- count:unit --> marker in README.md or CONTRIBUTING.md' : cc.stale.length === 0 ? 'the number quoted in the docs (' + cc.found.length + ' places) is current' : wc ? 'FIXED  the number quoted in the docs was ' + cc.stale.join(', ') + '; rewritten' : 'FAIL  the number quoted in the docs is stale (' + cc.stale.join(', ') + '); run node harness.js unit --write-counts'));

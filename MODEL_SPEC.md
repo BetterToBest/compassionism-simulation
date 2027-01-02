@@ -478,6 +478,14 @@ Open access, running costs, the price rule, the creditor side, bargaining, the b
 - **Limits.** Who rents is set once by wealth at the start. Number of homes, quality, moving and waiting lists do not respond to rents. Landlords' responses have a fixed strength. Needs `mo`; refused with ageing, lending and the supply shock.
 - Sources: `sources/held_rent.py`. No draw. Off, nothing above is read; the guard test is identical.
 
+### 14.20 A company tax as households meet it (option `ct`; `index.html` `CT_DEFAULTS`, `ctOpts`, `ctApply`, `ctOwn`)
+- **What it is.** The model has no companies, so the change in the company tax (the new tax less the present one it replaces) is divided outside the engine between buyers, workers and owners (research-hub `tools/build_company_tax_households.py`) and enters here, in both runs of a pair.
+- **Buyers (`px`).** From year `y` (1) each part of the basket costs `1 + px` times what it otherwise would. Basic Units and payments follow it as they follow any rise in essentials; wages do not.
+- **Workers (`w`).** The wage rate is cut by `w`. Hours answer it at the one elasticity (`eps - rho`), as they answer any change in the return to work.
+- **Owners (`e`, `b`; need `rt`).** In year `y` shares lose the part `e` of their value and private business the part `b`, once; the income they pay falls with them. Savings are never put into shares in the release setting, so later savers do not buy at the lower price.
+- **Money returned (`u`).** Dollars a year to every adult, in year-0 dollars, raised with the basket price level. They go through `p.ubi`, so hours answer them like any unconditional dollar.
+- **Limits.** Companies do not invest less, close, move or hire differently. Retired households are outside the model. Tax money kept by the government changes nothing for households here. Refused with ageing, lending and `oh`. No draw; off, nothing above is read and the guard test is identical.
+
 ## 15. The central-bank study: a policy-rate rule in both runs (row option `cb`; preset key `hx`; `index.html` `CB_DEFAULTS`, `cbYear`, `cbRefi`, `cbJob`, `cbSell`, `cbSettle`; report `dev/reports/s74-central-bank.md`)
 
 Added Nov 15-16, 2026, behind its own switches (off = identical, guard test). The study runs v5.9's main row (section 10) in both designs, each against its no-programme run, with and without the rule, on **100 paired seeds** (seeds 1-100; the forward sweep and the discount readings 20). Results: compassionism-sim-results `s74-final-3beb5ff` (the study), `s74-sweep-d94b73c` (the sweep), `s74-fd-e5649ef` (the discount readings). The first runs (`s74-final-a60ecd1`, `s74-sweep-a60ecd1`, `s74-fd-a60ecd1`) left out the two global settings of section 10, so their no-central-bank arm was not v5.9's main row; they are superseded and kept as published (dated correction in the report, Nov 16). The corrected runs reproduce v5.9's main row per seed in their no-central-bank arm.
