@@ -39,7 +39,9 @@ def load(folder):
 
 
 def boot(d):
-    d = np.asarray(d, float); ok = np.isfinite(d); b = W @ d / 500 if ok.all() else W @ np.where(ok, d, 0) / (W @ ok)      # a seed with no value is left out
+    d = np.asarray(d, float); ok = np.isfinite(d)
+    if not ok.any(): return None      # participation, where there is nothing to take part in
+    b = W @ d / 500 if ok.all() else W @ np.where(ok, d, 0) / (W @ ok)      # a seed with no value is left out
     x = d[ok]; p = 1.0 if np.ptp(x) == 0 and x[0] == 0 else 0.0 if np.ptp(x) == 0 else float(stats.ttest_1samp(x, 0).pvalue)
     return {"est": float(x.mean()), "lo": float(np.percentile(b, 2.5)), "hi": float(np.percentile(b, 97.5)), "p": p, "sd": float(x.std())}
 
@@ -54,7 +56,7 @@ def holm(ts):
 def tables(D):
     means, diff, cost = {}, {}, {}
     for (e, y), R in D.items():
-        c = f"{e}.{y}"; means[c] = {r: {k: float(np.nanmean(v)) for k, v in R[r].items()} for r in R}
+        c = f"{e}.{y}"; means[c] = {r: {k: float(np.nanmean(v)) if np.isfinite(v).any() else None for k, v in R[r].items()} for r in R}
         for q, pairs in Q.items():
             fam = []
             for a, b in pairs:
@@ -86,6 +88,7 @@ def made_up():
         for s in sets(*c):
             z = {k: rng.normal(50, 5, 500) for k in PRIMARY + NAMED}
             for r in ROWS: D[c][f"{r}.{s}"] = {k: x + rng.normal(0, .5, 500) + (gain.get(r, 0) if k in PRIMARY else 0) for k, x in z.items()}
+            for r in ('none', 'ubi.t5', 'ubi.yr'): D[c][f'{r}.{s}']['paSh'] = np.full(500, np.nan)
     D[("ref", 40)]["yr.low.f4"]["cost"] *= 1.05
     return D
 
