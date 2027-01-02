@@ -1,8 +1,8 @@
-# Kaggle notebook (script) for one slice of the payment raises study (research-update prereg/2027-01-payment-raises.md):
-# one environment and length, in pieces of 50 seeds. It stops itself after LIMIT hours so finished pieces are saved to
+# Kaggle notebook (script) for the payment raises study (research-update prereg/2027-01-payment-raises.md):
+# the pieces still missing, 50 seeds each. It stops itself after LIMIT hours so finished pieces are saved to
 # /kaggle/working. manage.py fills the @VALUES@ below. The engine and the runner are one commit.
 import os, platform, shutil, subprocess, sys, time
-ENV, YEARS, FIRST, RUNNER, LIMIT = "@ENV@", "@YEARS@", int("@FIRST@"), "@RUNNER@", float("@LIMIT@") * 3600
+PIECES, RUNNER, LIMIT = "@PIECES@".split(), "@RUNNER@", float("@LIMIT@") * 3600
 ENGINE = RUNNER
 NODE, SHA = "node-v22.22.0-linux-x64", "9aa8e9d2298ab68c600bd6fb86a6c13bce11a4eca1ba9b39d79fa021755d7c37"
 T0, OUT, W = time.time(), "/kaggle/working", "/tmp/cp"
@@ -23,14 +23,14 @@ git -C git archive {ENGINE} index.html harness.js package.json data dev/tools | 
 git -C git archive {RUNNER} runner/jobs | tar -x -C eng
 echo 'engine {ENGINE} runner {RUNNER}' > {OUT}/run.txt; sha256sum eng/index.html eng/harness.js eng/runner/jobs/payment-raises.js eng/runner/jobs/payment-raises-amounts.json >> {OUT}/run.txt""")
 os.environ["PATH"] = f"{W}/{NODE}/bin:" + os.environ["PATH"]
-tag = f"praise-{ENV}-{YEARS}"
 longest = 0
-for a in range(FIRST, 501, 50):
+for piece in PIECES:
+    ENV, YEARS, a = piece.split("-")[0], piece.split("-")[1], int(piece.split("-")[2])
     if time.time() - T0 + 1.3 * longest > LIMIT:
-        print("time limit: stopping before seeds", a)
+        print("time limit: stopping before", piece)
         break
     t = time.time()
-    name = f"{tag}-{a:03d}.json"
+    name = f"praise-{piece}.json"
     try:
         sh(f"cd {W}/eng && node runner/jobs/payment-raises.js --env={ENV} --years={YEARS} --amounts=runner/jobs/payment-raises-amounts.json --seeds={a}-{a + 49} --procs=4 --out={W}/{name} && gzip -n {W}/{name}",
            timeout=max(60, LIMIT - (time.time() - T0)))

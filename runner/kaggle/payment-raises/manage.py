@@ -1,12 +1,13 @@
-"""manage.py RUNNER_COMMIT [--dry] [--max=N] [--hold] --keep DIR: the payment raises study as private Kaggle notebooks (praise-<env>-<years>-<first seed>).
+"""manage.py RUNNER_COMMIT [--dry] [--hold] --keep DIR: the payment raises study as private Kaggle notebooks, praise-1, praise-2 and so on, one at a time.
 
-The held-rent study's runner (../held-rent/manage.py) with seven slices: three environments at 20 and 40 years, and U.S. prices. It counts only its own notebooks; Kaggle allows two at once in all."""
+Each notebook takes every piece still missing, in the plan's order, until its time limit; the next one takes the rest. Kaggle allows two notebooks at once in all,
+and this study uses one."""
 import json, os, re, sys, time, urllib.error, urllib.request
 
-API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3", 1, 4
+API, USER, LIMIT = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3"
 SLICES = [("adv", 20), ("str", 20), ("his", 21), ("ref", 20), ("adv", 40), ("str", 40), ("ref", 40)]
+PIECES = [f"{e}-{y}-{a:03d}" for e, y in SLICES for a in range(1, 501, 50)]
 RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
-MAX_RUNNING = min(2, max([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")]))
 HOLD = "--hold" in sys.argv      # make no output call at all (another study is using the account's allowance)
 KEEP = sys.argv[sys.argv.index("--keep") + 1]
 assert re.fullmatch(r"[0-9a-f]{40}", RUNNER)
@@ -66,58 +67,40 @@ def fetch(slug):
         return json.load(i)
 
 
-def push(e, y, first, slug):
+def push(slug, todo):
     text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "notebook.py")).read()
-    for k, v in dict(ENV=e, YEARS=str(y), FIRST=str(first), RUNNER=RUNNER, LIMIT=LIMIT).items():
+    for k, v in dict(PIECES=" ".join(todo), RUNNER=RUNNER, LIMIT=LIMIT).items():
         text = text.replace(f"@{k}@", v)
     return call("/kernels/push", {"slug": f"{USER}/{slug}", "newTitle": slug, "text": text, "language": "python", "kernelType": "script", "isPrivate": True,
                                   "enableGpu": False, "enableTpu": False, "enableInternet": True, "datasetDataSources": [], "competitionDataSources": [],
                                   "kernelDataSources": [], "categoryIds": []})
 
 
-running, todo, halt, done_all = 0, [], [], 0
-for e, y in SLICES:
-    done, busy, refused, first, empty = set(), False, False, 1, 0
-    while True:   # follow the slice's notebooks in the order they were started: each begins at the first missing seed
-        slug, st, r = "", None, 0
-        for r in range(1, TRIES + 1):
-            slug = f"praise-{e}-{y}-{first}" + (f"-r{r}" if r > 1 else "")
-            st = status(slug)
-            if st is None:
-                break
-            if st in ("queued", "running"):
-                busy = True
-                break
-            names = fetch(slug)
-            if names is None:
-                refused = True
-                break
-            got = {int(m.group(1)) for f in names if (m := re.search(rf"praise-{e}-{y}-(\d+)\.json\.gz$", f))}
-            if got:
-                done |= got
-                break
-            empty += 1
-        left = [a for a in range(1, 501, 50) if a not in done]
-        if busy or refused or st is None or not left or empty >= 2 or left[0] == first:
-            break
-        first = left[0]
-    done_all += len(done)
-    running += busy
-    print(f"{e} {y}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else f", {slug} finished; its output is not listed yet (refused by Kaggle, or --hold)" if refused else ""))
-    if empty >= 2:
-        halt.append(f"{e} {y}: two notebooks from seed {first} saved nothing")
-    elif len(done) < 10 and not busy and not refused:
-        todo.append((e, y, first, slug))
-print(f"pieces {done_all} of 70; notebooks running {running}")
-if halt:
-    print("HALT, nothing pushed:", "; ".join(halt))
-    sys.exit(3)
-if done_all == 70:
-    print("ALL DONE")
-for e, y, first, slug in todo[:max(0, MAX_RUNNING - running)]:
-    print("would push" if DRY else "push", slug)
-    if not DRY:
-        r = push(e, y, first, slug)
-        print("  ", {k: r.get(k) for k in ("ref", "url", "versionNumber", "error")})
-        if r.get("error"):
-            sys.exit(4)
+done, empty, n = set(), 0, 0
+while True:   # the notebooks in the order they were started
+    n += 1
+    slug = f"praise-{n}"
+    st = status(slug)
+    if st is None:
+        break
+    if st in ("queued", "running"):
+        sys.exit(print(f"{len(done)} of {len(PIECES)} pieces; {slug} {st}"))
+    names = fetch(slug)
+    if names is None:
+        sys.exit(print(f"{slug} {st}; its output is not listed yet (refused by Kaggle, or --hold)"))
+    got = {m.group(1) for f in names if (m := re.search(r"praise-([a-z]+-\d+-\d+)\.json\.gz$", f))}
+    empty = 0 if got else empty + 1
+    done |= got
+    print(f"{slug} {st}: {len(got)} pieces")
+todo = [p for p in PIECES if p not in done]
+print(f"{len(done)} of {len(PIECES)} pieces")
+if not todo:
+    sys.exit(print("ALL DONE"))
+if empty >= 2:
+    sys.exit("HALT, nothing pushed: the last two notebooks saved nothing")
+print("would push" if DRY else "push", slug, "from", todo[0])
+if not DRY:
+    r = push(slug, todo)
+    print("  ", {k: r.get(k) for k in ("ref", "url", "versionNumber", "error")})
+    if r.get("error"):
+        sys.exit(4)
