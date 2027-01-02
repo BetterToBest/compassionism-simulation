@@ -1984,7 +1984,7 @@ function rnUnitSuite(){
   var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20, inflRate:0.04});
   function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
     try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
-    finally { resetNR6(sv); tbSetG(g); RNT = null; RNS = null; POS = null; PRICE = null; REP_HOOK = null; } }
+    finally { resetNR6(sv); tbSetG(g); RNT = null; RNS = null; RETURNS = null; POS = null; PRICE = null; REP_HOOK = null; } }  /* RETURNS: a refused row throws after rt is set and leaves it on */
   function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
   function row(prog, v){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; c.au = {gate:true, sg:true, fbs:true, wOut:true}; c.mo = {w:0, b:0}; if (v.rn) c.rn = v.rn; if (v.hc) c.hc = v.hc; if (prog){ c.o = Object.assign({}, c.o, {a:1, yc:'cash', cn:true}); if (v.h) c.po = {hold:v.h}; if (v.x) c.p = Object.assign({}, c.p, {tb:{ubi:v.x}}); } return c; }
   function same(A, B){ var bad = []; Object.keys(A._s).forEach(function(k){ if (B._s[k] && !(near(A._s[k][0], B._s[k][0], 1e-9))) bad.push(k); }); return bad; }
@@ -2012,7 +2012,7 @@ function ctUnitSuite(){
   var out = [], SO = r2MainStudy(), P20 = Object.assign({}, FULL_INTEGRATION, {nAgents:500, years:20});
   function t(name, fn){ var sv = applyNR6(), g = tbSetG(TB_PROFILE_G);
     try { var r = fn(); out.push({name:name, pass:!!r.pass, detail:r.detail || ''}); } catch (e){ out.push({name:name, pass:false, detail:'threw: ' + e.message}); }
-    finally { resetNR6(sv); tbSetG(g); CTX = null; PRICE = null; REP_HOOK = null; } }
+    finally { resetNR6(sv); tbSetG(g); CTX = null; RETURNS = null; PRICE = null; REP_HOOK = null; } }  /* RETURNS: as in rnUnitSuite */
   function near(a, b, tol){ return Math.abs(a - b) <= (tol || 1e-9)*Math.max(1, Math.abs(a), Math.abs(b)); }
   function row(prog, v){ var c = r2FreezePair(P20, 'c22')[prog ? 1 : 0]; if (v) c.ct = v; return c; }
   t('ct by hand: prices rise once and stay up; shares and private business lose their part and nothing else does', function(){
