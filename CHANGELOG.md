@@ -8,6 +8,11 @@ The "Unreleased" sections were written between v4.22 and v5.0 for harness-only w
 
 ---
 
+## Between releases (Jan 2, 2027): an option for a company tax as households meet it
+
+No earlier figure changes; the option is off in every published run.
+- **Company tax.** The model has no companies. The option takes a change in the company tax that has already been divided between buyers, workers and owners, and applies it from the second year: dearer essentials, lower pay, and a one-time fall in the value of shares and private business with the income they pay. Tax money beyond today's can be returned equally to every adult. A study of it is planned in research-update (`prereg/2027-01-company-tax-households.md`); there are no results yet.
+
 ## Between releases (Jan 1, 2027): an option for rents that outpace other prices, and for held rents
 
 No earlier figure changes; the options are off in every published run.

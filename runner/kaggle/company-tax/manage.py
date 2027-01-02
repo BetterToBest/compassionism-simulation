@@ -1,0 +1,123 @@
+"""manage.py RUNNER_COMMIT [--dry] [--max=N] [--hold] --keep DIR: the company tax study of households as private Kaggle notebooks (ctax-<part>-<env>-<first seed>).
+
+The held-rent study's runner (../held-rent/manage.py) with six slices: part M and part S in three environments. It counts only its own notebooks; Kaggle allows two at once in all."""
+import json, os, re, sys, time, urllib.error, urllib.request
+
+API, USER, LIMIT, MAX_RUNNING, TRIES = "https://www.kaggle.com/api/v1", "bettertobestresearch", "11.3", 1, 4
+SLICES = [(p, e) for p in "MS" for e in ("ref", "adv", "str")]
+RUNNER, DRY = sys.argv[1], "--dry" in sys.argv
+MAX_RUNNING = min(2, max([MAX_RUNNING] + [int(a[6:]) for a in sys.argv if a.startswith("--max=")]))
+HOLD = "--hold" in sys.argv      # make no output call at all (another study is using the account's allowance)
+KEEP = sys.argv[sys.argv.index("--keep") + 1]
+assert re.fullmatch(r"[0-9a-f]{40}", RUNNER)
+
+
+def call(path, body=None):
+    req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body else None, headers={"Content-Type": "application/json"})
+    for i in range(5):
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=60).read())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and "/kernels/output" not in path and i < 4 and body is None:
+                time.sleep(20 * (i + 1))
+                continue
+            raise
+
+
+def status(slug):
+    """the notebook's status, or None where Kaggle has no such notebook (it answers 403 or 404)"""
+    try:
+        return call(f"/kernels/status?userName={USER}&kernelSlug={slug}").get("status", "").lower().split(".")[-1]
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):
+            return None
+        raise
+
+
+def outputs(slug):
+    files, token = [], ""
+    while True:
+        r = call(f"/kernels/output?userName={USER}&kernelSlug={slug}&pageSize=100" + (f"&pageToken={token}" if token else ""))
+        files += r.get("files", [])
+        token = r.get("nextPageToken") or ""
+        if not token:
+            return files
+
+
+def fetch(slug):
+    """the names of a finished notebook's output files, downloaded into KEEP the first time; None where Kaggle refuses the listing"""
+    d, mark = os.path.join(KEEP, slug), os.path.join(KEEP, slug, "FILES.json")
+    if not os.path.exists(mark):
+        if HOLD:
+            return None
+        try:
+            files = outputs(slug)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                return None
+            raise
+        os.makedirs(d, exist_ok=True)
+        for f in files:
+            with open(os.path.join(d, os.path.basename(f["fileName"])), "wb") as o:
+                o.write(urllib.request.urlopen(f["url"], timeout=300).read())
+        with open(mark, "w") as o:      # written last: a download that was cut off is done again
+            json.dump([f["fileName"] for f in files], o)
+    with open(mark) as i:
+        return json.load(i)
+
+
+def push(p, e, first, slug):
+    text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "notebook.py")).read()
+    for k, v in dict(PART=p, ENV=e, FIRST=str(first), RUNNER=RUNNER, LIMIT=LIMIT).items():
+        text = text.replace(f"@{k}@", v)
+    return call("/kernels/push", {"slug": f"{USER}/{slug}", "newTitle": slug, "text": text, "language": "python", "kernelType": "script", "isPrivate": True,
+                                  "enableGpu": False, "enableTpu": False, "enableInternet": True, "datasetDataSources": [], "competitionDataSources": [],
+                                  "kernelDataSources": [], "categoryIds": []})
+
+
+running, todo, halt, done_all = 0, [], [], 0
+for p, e in SLICES:
+    done, busy, refused, first, empty = set(), False, False, 1, 0
+    while True:   # follow the slice's notebooks in the order they were started: each begins at the first missing seed
+        slug, st, r = "", None, 0
+        for r in range(1, TRIES + 1):
+            slug = f"ctax-{p.lower()}-{e}-{first}" + (f"-r{r}" if r > 1 else "")
+            st = status(slug)
+            if st is None:
+                break
+            if st in ("queued", "running"):
+                busy = True
+                break
+            names = fetch(slug)
+            if names is None:
+                refused = True
+                break
+            got = {int(m.group(1)) for f in names if (m := re.search(rf"ctax-{p}-{e}-(\d+)\.json\.gz$", f))}
+            if got:
+                done |= got
+                break
+            empty += 1
+        left = [a for a in range(1, 501, 50) if a not in done]
+        if busy or refused or st is None or not left or empty >= 2 or left[0] == first:
+            break
+        first = left[0]
+    done_all += len(done)
+    running += busy
+    print(f"{p} {e}: {len(done)}/10 pieces" + (f", {slug} {st}" if busy else f", {slug} finished; its output is not listed yet (refused by Kaggle, or --hold)" if refused else ""))
+    if empty >= 2:
+        halt.append(f"{p} {e}: two notebooks from seed {first} saved nothing")
+    elif len(done) < 10 and not busy and not refused:
+        todo.append((p, e, first, slug))
+print(f"pieces {done_all} of 60; notebooks running {running}")
+if halt:
+    print("HALT, nothing pushed:", "; ".join(halt))
+    sys.exit(3)
+if done_all == 60:
+    print("ALL DONE")
+for p, e, first, slug in todo[:max(0, MAX_RUNNING - running)]:
+    print("would push" if DRY else "push", slug)
+    if not DRY:
+        r = push(p, e, first, slug)
+        print("  ", {k: r.get(k) for k in ("ref", "url", "versionNumber", "error")})
+        if r.get("error"):
+            sys.exit(4)

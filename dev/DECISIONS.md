@@ -1448,3 +1448,10 @@ Preregistration: research-update `prereg/2026-11-s90-private-price-at-sale.md`, 
 - **Who pays the gap.** The programme, as new money matched by no output (the cautious case). A second reading pays only the part that is running cost and has the trust go without the rest.
 - **Alternatives.** Holding private rents (rent control: not in the design, and its main harm, fewer homes, is outside the model). A supply response of homes (no basis yet for its size here; a stated limit).
 - **Where.** `runner/jobs/held-rent.js`, `runner/kaggle/held-rent/`; rules fixed in research-update `prereg/2027-01-held-rent.md` before the study's runs.
+
+## A company tax as households meet it (Jan 2, 2027)
+- **Question.** The owner asked what a company tax does to households, after the tests on industry accounts. The simulation has no companies.
+- **Choice.** Option `ct` (MODEL_SPEC 14.20) takes the division of the tax between buyers, workers and owners from outside and follows it through each household. The division is the plan's: 26% of a profit tax and 65% of a tax on sales reach prices, a quarter is borne by pay (none and half are the other readings), and owners bear the rest.
+- **Owners.** A lasting tax that takes x% of after-tax income is read as x% off the value of the shares, at once. Private business is mostly partnerships and sole owners, which the tax does not reach, so only the S corporation part of its income is charged.
+- **Alternatives.** Building companies that set prices and hire (many more assumptions with no data here to check them); a yearly charge on dividends (would leave wealth unchanged, which is not what studies of share prices find).
+- **Where.** `runner/jobs/company-tax.js`, `runner/kaggle/company-tax/`; rules fixed in research-update before the study's runs.
