@@ -7,7 +7,7 @@
 const path = require('path'), fs = require('fs'), ROOT = path.join(__dirname, '..', '..');
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const H = require(path.join(ROOT, 'harness.js')), O = JSON.parse(fs.readFileSync(path.join(ROOT, 'runner/jobs/company-tax.json'), 'utf8')).options;
-H.applyNR6(); H.tbSetG(H.TB_PROFILE_G);
+H.startRelease();
 const env = arg('env', 'ref'), n = +arg('seeds', 100), P = Object.assign({}, H[{ref: 'FULL_INTEGRATION', adv: 'ADVERSE_REFERENCE', str: 'STRESS_TEST'}[env]], {years: 20, nAgents: 500});
 const KEYS = ['bNAPy', 'pov', 'hhCostKidPY', 'medWealthReal', 'emp', 'cost'], ROWS = [['today'], ['profit9'], ['value4'], ['revenue1'], ['revenue2'], ['revenue2', 1], ['value7'], ['value7', 1]];
 const run = (th, k, back) => { const c = H.r2FreezePair(P, 'rel')[1]; c.p = Object.assign({}, c.p, {colaThresh: th});
